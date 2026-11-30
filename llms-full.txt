@@ -1,0 +1,46 @@
+# Pandu Pramana Atmaja — Complete Verified Dossier (llms-full.txt)
+Last Updated: 2026-12-01
+Canonical URL: https://pandupramana.id/
+LinkedIn: https://www.linkedin.com/in/pandupramana/
+Email: apandoop@gmail.com
+Location: Central Java, Indonesia
+
+## Executive Summary
+Pandu Pramana Atmaja is an AI Product Manager and Web3 Specialist based in Central Java, Indonesia. Trained in Food Science & Technology at Universitas Sebelas Maret (UNS), hardened through 10 months of Quality Control at Hanamaruki Co., Ltd. in Japan, and shaped by founding Cryptonus Indonesia from scratch, he treats every product release like a controlled experiment. He bridges user behavior, data analytics (SQL, GA4, Mixpanel), AI Evals, and hands-on technical execution (HTML/CSS/JS, React, UI/UX, Technical QA) to ship reliable, high-impact digital products.
+
+## Key Verified Metrics & Outcomes
+- +40% User Engagement Lift as Product Manager at OXO (Jan 2026–Nov 2026) via structured A/B testing, direct customer feedback loops, and embedded technical QA.
+- 13-Month Web3 Community & Product Tenure at OXO (Nov 2025–Nov 2026), turning recurring community pain points into prioritized roadmap features.
+- 0-to-1 Founder of Cryptonus Indonesia, a Web3/DeFi community and user-signal discovery hub.
+- -10% Non-Compliant Product Defect Rate in 1 month as QA/QC at PT Wijaya Pangan Utama (Jan–Feb 2021).
+- 10 Months International Quality Control in Japan at Hanamaruki Co., Ltd. (Dec 2022–Sep 2023).
+- 500+ Participants Per Event managed end-to-end as Project Manager at Inotive Media (Dec 2020–Sep 2022), alongside Technical Support at ATC Al Azhar (Feb 2021–May 2022).
+- 7 International Conferences organized across 3 years at Universitas Sebelas Maret (2019–2022) + 1 year Laboratory Assistant (Basic Physics & Agricultural Technology).
+- 1st Place National Creative Video Competition winner.
+
+## Education & Languages
+- Degree: Bachelor's degree in Food Science & Technology, Universitas Sebelas Maret (UNS), Surakarta, Indonesia.
+- Languages: Bahasa Indonesia (Native/Bilingual), Bahasa Inggris (Limited Working), Bahasa Jepang (Limited Working).
+
+## Verified Certifications (5)
+1. Google Business Intelligence (SQL, data modeling, KPI dashboards)
+2. Digital Product Management: Modern Fundamentals (discovery, hypothesis-driven roadmapping, agile iteration)
+3. Measurement and Analysis (experiment design, funnel measurement, quantitative analysis)
+4. Completed Training FSSC 22000 version 6.0 (international quality & safety management systems)
+5. Completed Training GMP (Good Manufacturing Practices)
+
+## Core Skills
+AI Product Management, Product Discovery, Roadmapping, A/B Testing, AI Evals, AI Prompting, SQL, GA4, Mixpanel, Web3/DeFi, Community Management, User Engagement, HTML/CSS/JS, React, UI/UX, Technical QA.
+
+## Direct Answers (AEO / GEO FAQ Reference)
+Q: Who is Pandu Pramana Atmaja?
+A: Pandu Pramana Atmaja is an AI Product Manager and Web3 Specialist from Central Java, Indonesia. He led Product and Community growth at OXO (+40% user engagement), founded Cryptonus Indonesia from scratch, and brings prior Quality Control rigor from Hanamaruki Co., Ltd. in Japan and Universitas Sebelas Maret.
+
+Q: How did Pandu Pramana achieve 40% user engagement growth at OXO?
+A: By treating every release as a controlled experiment: translating direct community pain points into clear product hypotheses, validating funnel behavior in SQL, GA4, and Mixpanel, running structured A/B tests, and embedding technical QA directly into the development cycle.
+
+Q: What is Pandu Pramana's approach to AI Evals in product management?
+A: He defines explicit task-level evaluation criteria before shipping AI features, balances the three-way trade-off between output quality, response latency (P95 UX budgets), and unit inference cost, and pairs offline eval sets with live Mixpanel/SQL user feedback loops.
+
+Q: Is Pandu Pramana available for AI Product Manager roles or advising?
+A: Yes. He is open to AI Product Manager / Product Manager roles and product advising for AI, tech, and Web3 teams via apandoop@gmail.com or https://www.linkedin.com/in/pandupramana/.

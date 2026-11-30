@@ -1,0 +1,10 @@
+# Local QA screenshots & debug cache
+.antislop-pixel/
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

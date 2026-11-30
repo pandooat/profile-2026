@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pandu Pramana Atmaja — AI Product Management, Data &amp; Web3 Blog</title>
+    <link>https://pandupramana.id/blog/</link>
+    <atom:link href="https://pandupramana.id/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Practical breakdowns on AI Product Management, A/B testing, AI Evals, SQL/GA4/Mixpanel analytics, and Web3 community growth by Pandu Pramana Atmaja.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0700</lastBuildDate>
+    <item>
+      <title>Treating Every Product Release Like a Controlled Experiment (+40% Engagement)</title>
+      <link>https://pandupramana.id/blog/controlled-experiment-product-growth.html</link>
+      <guid isPermaLink="true">https://pandupramana.id/blog/controlled-experiment-product-growth.html</guid>
+      <pubDate>Mon, 01 Dec 2026 08:00:00 +0700</pubDate>
+      <category>Product Growth</category>
+      <description>How scientific rigor from Food Science and Quality Control translates into structured A/B testing, direct customer feedback loops, and +40% engagement growth at OXO.</description>
+    </item>
+    <item>
+      <title>AI Evals in Practice: Balancing Cost, Quality, and Latency Trade-Offs</title>
+      <link>https://pandupramana.id/blog/ai-evals-cost-quality-latency.html</link>
+      <guid isPermaLink="true">https://pandupramana.id/blog/ai-evals-cost-quality-latency.html</guid>
+      <pubDate>Fri, 20 Nov 2026 08:00:00 +0700</pubDate>
+      <category>AI Systems</category>
+      <description>A practical AI Product Manager framework for defining clear evaluation criteria, tightening user feedback loops, and shipping reliable AI features beyond flashy demos.</description>
+    </item>
+    <item>
+      <title>From Food Science &amp; Quality Control in Japan to AI Product Management</title>
+      <link>https://pandupramana.id/blog/food-science-japan-qc-to-ai-pm.html</link>
+      <guid isPermaLink="true">https://pandupramana.id/blog/food-science-japan-qc-to-ai-pm.html</guid>
+      <pubDate>Tue, 10 Nov 2026 08:00:00 +0700</pubDate>
+      <category>Career &amp; Craft</category>
+      <description>How B.Sc. Food Science at UNS, a 10% QA defect reduction at PT Wijaya Pangan Utama, and 10 months of Quality Control in Japan shaped technical QA and AI PM execution.</description>
+    </item>
+    <item>
+      <title>Building Cryptonus Indonesia from Scratch: Web3 Community-Led Discovery</title>
+      <link>https://pandupramana.id/blog/building-cryptonus-indonesia-web3.html</link>
+      <guid isPermaLink="true">https://pandupramana.id/blog/building-cryptonus-indonesia-web3.html</guid>
+      <pubDate>Thu, 15 Oct 2026 08:00:00 +0700</pubDate>
+      <category>Web3 &amp; Community</category>
+      <description>Lessons from founding Cryptonus Indonesia and architecting Web3 community engagement loops that turn user pain points into prioritized roadmap features.</description>
+    </item>
+  </channel>
+</rss>

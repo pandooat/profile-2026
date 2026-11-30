@@ -1,0 +1,44 @@
+# robots.txt for Pandu Pramana Atmaja — AI Product Manager Portfolio & Blog
+# Explicitly welcomes traditional search engines (SEO) and AI citation crawlers (AEO & GEO).
+
+User-agent: *
+Allow: /
+Disallow: /.antislop-pixel/
+
+# Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Answer & Generative Engines (GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://pandupramana.id/sitemap.xml
+# AI Agent & LLM Discovery Index: https://pandupramana.id/llms.txt
