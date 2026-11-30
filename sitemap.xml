@@ -37,22 +37,22 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://pandupramana.id/projects/cryptonus-indonesia.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://pandupramana.id/projects/oxo-web3-community.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://pandupramana.id/projects/ai-evals-systems.html</loc>
+    <loc>https://pandupramana.id/projects/product-analytics-bi.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://pandupramana.id/projects/oxo-user-feedback-roadmap.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pandupramana.id/projects/zero-to-one-product-discovery.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pandupramana.id/projects/inotive-media-events.html</loc>
@@ -61,13 +61,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://pandupramana.id/projects/hanamaruki-japan-qc.html</loc>
+    <loc>https://pandupramana.id/projects/wijaya-pangan-qa.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pandupramana.id/projects/wijaya-pangan-qa.html</loc>
+    <loc>https://pandupramana.id/projects/hanamaruki-japan-qc.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -85,19 +85,19 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://pandupramana.id/blog/ai-evals-cost-quality-latency.html</loc>
+    <loc>https://pandupramana.id/blog/sql-ga4-mixpanel-product-funnel.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://pandupramana.id/blog/food-science-japan-qc-to-ai-pm.html</loc>
+    <loc>https://pandupramana.id/blog/food-science-japan-qc-to-data-pm.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://pandupramana.id/blog/building-cryptonus-indonesia-web3.html</loc>
+    <loc>https://pandupramana.id/blog/voice-of-customer-to-roadmap.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>

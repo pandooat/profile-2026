@@ -1,6 +1,6 @@
-# Pandu Pramana Atmaja — AI Product Manager & Web3 Specialist
+# Pandu Pramana Atmaja — Data Analyst & Product Manager
 
-> Official portfolio, case studies, credentials, and product engineering blog of Pandu Pramana Atmaja (Central Java, Indonesia). Verified experience across OXO (+40% user engagement), Cryptonus Indonesia (Founder), Hanamaruki Co., Ltd. Japan (Quality Control), Inotive Media (500+ participants/event), PT Wijaya Pangan Utama (-10% non-compliant defect rate), and Universitas Sebelas Maret (B.Sc. Food Science & Technology).
+> Official portfolio, case studies, credentials, and product analytics blog of Pandu Pramana Atmaja (Central Java, Indonesia). Verified experience across OXO (+40% user engagement via A/B testing & SQL/Mixpanel funnels), Google Business Intelligence certification, PT Wijaya Pangan Utama (-10% non-compliant defect rate), Hanamaruki Co., Ltd. Japan (10 months Quality Control), Inotive Media (500+ attendee event funnels), Cryptonus Indonesia (0->1 Founder), and Universitas Sebelas Maret (B.Sc. Food Science & Technology).
 
 - Canonical Site: https://pandupramana.id/
 - LinkedIn: https://www.linkedin.com/in/pandupramana/
@@ -10,24 +10,24 @@
 - Sitemap: https://pandupramana.id/sitemap.xml
 
 ## Core Pages
-- [Home — AI Product Manager Portfolio](https://pandupramana.id/): Overview of Pandu Pramana Atmaja, selected case studies, career track record, education, and direct contact.
-- [About Pandu Pramana Atmaja](https://pandupramana.id/about/): Full career narrative from B.Sc. Food Science at UNS and Quality Control in Japan to Web3 Founder and AI Product Manager.
-- [Projects & Case Studies](https://pandupramana.id/projects/): 8 verified case studies spanning AI Product Management, Web3 community growth, digital operations, and quality assurance.
+- [Home — Data Analyst & Product Manager Portfolio](https://pandupramana.id/): Overview of Pandu Pramana Atmaja, selected case studies, career track record, education, and direct contact.
+- [About Pandu Pramana Atmaja](https://pandupramana.id/about/): Full career narrative from B.Sc. Food Science at UNS and Quality Control in Japan to Product Analytics and Product Management.
+- [Projects & Case Studies](https://pandupramana.id/projects/): 8 verified case studies across Product Management, Growth Experimentation, Data Analytics, Business Intelligence, and Quality Control.
 - [Credentials & Certifications](https://pandupramana.id/credentials/): University education (UNS), 1st Place National Creative Video Competition, trilingual profile (ID/EN/JP), and 5 verified certifications.
-- [Blog & Insights](https://pandupramana.id/blog/): Practical essays on controlled product experiments, AI Evals trade-offs, QA-to-PM craft, and Web3 discovery.
+- [Blog & Insights](https://pandupramana.id/blog/): Practical essays on controlled A/B experiments, SQL/GA4/Mixpanel analytics stacks, Japan QC to Data & PM craft, and Voice-of-Customer roadmapping.
 
 ## Selected Case Studies
-- [OXO Product & Growth (+40% Engagement)](https://pandupramana.id/projects/oxo-product-growth.html): Product Manager (Jan 2026–Nov 2026); boosted user engagement by 40% via structured A/B testing, funnel optimization, and embedded technical QA.
-- [Cryptonus Indonesia (Founder)](https://pandupramana.id/projects/cryptonus-indonesia.html): Built a Web3/DeFi community and experimental product discovery ecosystem from scratch in Indonesia.
-- [OXO Web3 Community Architecture](https://pandupramana.id/projects/oxo-web3-community.html): Community Manager (Nov 2025–Nov 2026); translated direct user pain points into prioritized roadmap features.
-- [AI Evals & Product Systems](https://pandupramana.id/projects/ai-evals-systems.html): Practical AI PM frameworks balancing quality rubrics, inference cost, and response latency with SQL, GA4, and Mixpanel.
-- [Inotive Media Digital Operations](https://pandupramana.id/projects/inotive-media-events.html): Project Manager (Dec 2020–Sep 2022); managed end-to-end digital events for 500+ participants per session.
-- [Hanamaruki Co., Ltd. Quality Control (Japan)](https://pandupramana.id/projects/hanamaruki-japan-qc.html): 10 months executing Japanese precision quality control standards (Dec 2022–Sep 2023).
-- [PT Wijaya Pangan Utama QA/QC (-10% Defect Rate)](https://pandupramana.id/projects/wijaya-pangan-qa.html): Reduced non-compliant product rate by 10% in one month through stricter evaluation criteria.
-- [UNS International Conferences & National Award](https://pandupramana.id/projects/uns-conferences.html): Organizing Committee across 7 international conferences (2019–2022), Lab Assistant, and 1st Place National Creative Video Competition.
+- [OXO Product & Growth (+40% Engagement)](https://pandupramana.id/projects/oxo-product-growth.html): Product Manager (Jan–Nov 2026); boosted user engagement by 40% via structured A/B testing, funnel optimization, and embedded technical QA.
+- [Product Analytics & BI Stack](https://pandupramana.id/projects/product-analytics-bi.html): SQL cohort queries, GA4 & Mixpanel event tracking, and Google BI executive KPI dashboards.
+- [OXO User Feedback & Roadmap Pipeline](https://pandupramana.id/projects/oxo-user-feedback-roadmap.html): 13-month Voice-of-Customer workflow converting qualitative user pain points into prioritized roadmap features.
+- [0 → 1 Product Discovery (Cryptonus Indonesia)](https://pandupramana.id/projects/zero-to-one-product-discovery.html): Founded from scratch via user interviews, onboarding friction analysis, and retention tracking.
+- [Inotive Media Funnel & Event Ops (500+ Scale)](https://pandupramana.id/projects/inotive-media-events.html): Project Manager (Dec 2020–Sep 2022); managed registration funnels and live operations for 500+ participants per session.
+- [PT Wijaya Pangan Quality Data & QA (-10% Defects)](https://pandupramana.id/projects/wijaya-pangan-qa.html): Reduced non-compliant product rate by 10% in one month through stricter evaluation criteria and compliance reporting.
+- [Hanamaruki Japan Process Measurement & QC](https://pandupramana.id/projects/hanamaruki-japan-qc.html): 10 months executing Japanese statistical quality control and FSSC/GMP protocols (Dec 2022–Sep 2023).
+- [UNS Experimental Research & 7 Conferences](https://pandupramana.id/projects/uns-conferences.html): Organizing Committee across 7 international conferences (2019–2022), Physics & AgTech Lab Assistant, and 1st Place National Creative Video Competition.
 
-## Blog Essays (AEO / GEO Guides)
+## Blog Essays
 - [Treating Every Product Release Like a Controlled Experiment (+40% Engagement)](https://pandupramana.id/blog/controlled-experiment-product-growth.html)
-- [AI Evals in Practice: Balancing Cost, Quality, and Latency Trade-Offs](https://pandupramana.id/blog/ai-evals-cost-quality-latency.html)
-- [From Food Science & Quality Control in Japan to AI Product Management](https://pandupramana.id/blog/food-science-japan-qc-to-ai-pm.html)
-- [Building Cryptonus Indonesia from Scratch: Web3 Community-Led Discovery](https://pandupramana.id/blog/building-cryptonus-indonesia-web3.html)
+- [Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel for Funnel Decisions](https://pandupramana.id/blog/sql-ga4-mixpanel-product-funnel.html)
+- [From Food Science & Quality Control in Japan to Data Analytics & Product Management](https://pandupramana.id/blog/food-science-japan-qc-to-data-pm.html)
+- [Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps](https://pandupramana.id/blog/voice-of-customer-to-roadmap.html)
