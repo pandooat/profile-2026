@@ -171,24 +171,115 @@
 
         /* Clean ATS White Single-Page A4 Print Stylesheet */
         @media print {
-            @page { size: A4; margin: 12mm 14mm; }
-            html, body { background: #ffffff !important; color: #111827 !important; padding: 0 !important; min-height: 0 !important; }
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+            html, body {
+                width: 210mm !important;
+                height: 297mm !important;
+                background: #ffffff !important;
+                background-color: #ffffff !important;
+                background-image: none !important;
+                color: #111827 !important;
+                color-scheme: light !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                min-height: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                overflow: hidden !important;
+            }
             .toolbar { display: none !important; }
             .cv-sheet {
-                max-width: none; background: #ffffff !important; color: #111827 !important;
-                border: none !important; border-radius: 0 !important; box-shadow: none !important;
-                padding: 0 !important;
+                width: 210mm !important;
+                max-width: none !important;
+                min-height: 297mm !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+                color: #111827 !important;
+                border: none !important;
+                border-top: 4px solid #047857 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                padding: 11mm 14mm 10mm !important;
             }
-            .cv-head { border-bottom-color: #d1d5db !important; padding-bottom: 10px !important; margin-bottom: 12px !important; }
-            .cv-avatar { width: 52px !important; height: 52px !important; border-color: #d1d5db !important; }
-            .cv-name { color: #09090b !important; font-size: 1.45rem !important; }
-            .cv-role { color: #047857 !important; font-size: 0.85rem !important; }
-            .cv-contact, .cv-contact a, .cv-item-org, .cv-item-date { color: #4b5563 !important; }
-            .cv-sec { margin-bottom: 11px !important; }
-            .cv-sec h2 { color: #047857 !important; border-bottom-color: #e5e7eb !important; margin-bottom: 6px !important; padding-bottom: 3px !important; }
-            .cv-summary, .cv-bullets, .skill-line { color: #1f2937 !important; font-size: 0.78rem !important; line-height: 1.48 !important; }
-            .cv-item { margin-bottom: 7px !important; }
-            .cv-item-title, .cv-bullets strong, .skill-line strong { color: #09090b !important; }
+            .cv-head {
+                border-bottom: 1.5px solid #e5e7eb !important;
+                padding-bottom: 9px !important;
+                margin-bottom: 10px !important;
+                gap: 12px !important;
+            }
+            .cv-identity { gap: 12px !important; }
+            .cv-avatar {
+                width: 50px !important;
+                height: 50px !important;
+                border: 1.5px solid #d1d5db !important;
+            }
+            .cv-name {
+                color: #09090b !important;
+                font-size: 18pt !important;
+                line-height: 1.12 !important;
+                letter-spacing: -0.02em !important;
+            }
+            .cv-role {
+                color: #047857 !important;
+                font-size: 9.5pt !important;
+                font-weight: 700 !important;
+                margin-top: 2px !important;
+            }
+            .cv-contact {
+                font-size: 8pt !important;
+                line-height: 1.48 !important;
+                color: #374151 !important;
+            }
+            .cv-contact a { color: #111827 !important; font-weight: 500 !important; }
+            .cv-sec { margin-bottom: 9.5px !important; }
+            .cv-sec:last-child { margin-bottom: 0 !important; }
+            .cv-sec h2 {
+                color: #047857 !important;
+                font-size: 8pt !important;
+                letter-spacing: 0.11em !important;
+                border-bottom: 1px solid #e5e7eb !important;
+                margin-bottom: 5px !important;
+                padding-bottom: 2.5px !important;
+            }
+            .cv-summary {
+                color: #1f2937 !important;
+                font-size: 8.6pt !important;
+                line-height: 1.44 !important;
+            }
+            .cv-item { margin-bottom: 6.5px !important; }
+            .cv-item:last-child { margin-bottom: 0 !important; }
+            .cv-item-top { margin-bottom: 2px !important; }
+            .cv-item-title {
+                color: #09090b !important;
+                font-size: 9.2pt !important;
+                font-weight: 700 !important;
+            }
+            .cv-item-org { color: #4b5563 !important; font-weight: 500 !important; }
+            .cv-item-date {
+                color: #4b5563 !important;
+                font-size: 7.8pt !important;
+                font-weight: 500 !important;
+            }
+            .cv-bullets {
+                padding-left: 14px !important;
+                color: #1f2937 !important;
+                font-size: 8.4pt !important;
+                line-height: 1.41 !important;
+            }
+            .cv-bullets li { margin-bottom: 2px !important; }
+            .cv-bullets strong { color: #09090b !important; }
+            .cv-2col { gap: 16px !important; margin-bottom: 6px !important; }
+            .skill-line {
+                color: #1f2937 !important;
+                font-size: 8.3pt !important;
+                line-height: 1.44 !important;
+                margin-bottom: 3px !important;
+            }
+            .skill-line:last-child { margin-bottom: 0 !important; }
+            .skill-line strong { color: #09090b !important; }
         }
     </style>
 </head>
