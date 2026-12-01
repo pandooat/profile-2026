@@ -7,20 +7,20 @@
     <meta name="description" content="Data Analyst framework connecting SQL cohort analysis, GA4 acquisition, Mixpanel funnels, and Google BI dashboards for product decisions. Explore now.">
     <meta name="author" content="Pandu Pramana Atmaja">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <link rel="canonical" href="https://pandupramana.id/projects/product-analytics-bi.html">
+    <link rel="canonical" href="https://pandooat.github.io/profile-2026/projects/product-analytics-bi.html">
     <link rel="alternate" type="application/rss+xml" title="Pandu Pramana — Data Analytics &amp; Product Management RSS" href="../rss.xml">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Building a Decision-Ready Product Analytics Stack With SQL, GA4 &amp; Mixpanel">
     <meta property="og:description" content="Clean event schemas, SQL retention queries, and Google Business Intelligence dashboards built so product teams stop guessing and ship with clarity.">
-    <meta property="og:url" content="https://pandupramana.id/projects/product-analytics-bi.html">
+    <meta property="og:url" content="https://pandooat.github.io/profile-2026/projects/product-analytics-bi.html">
     <meta property="og:site_name" content="Pandu Pramana Atmaja">
-    <meta property="og:image" content="https://pandupramana.id/assets/images/pandu-ai-evals.png">
+    <meta property="og:image" content="https://pandooat.github.io/profile-2026/assets/images/pandu-ai-evals.webp">
     <meta property="article:published_time" content="2026-11-22">
     <meta property="article:modified_time" content="2026-12-01">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Product Analytics &amp; BI Stack: SQL, GA4, Mixpanel &amp; BI">
     <meta name="twitter:description" content="How I structure event taxonomies, SQL cohorts, and executive KPI dashboards to prioritize high-impact product experiments.">
-    <meta name="twitter:image" content="https://pandupramana.id/assets/images/pandu-ai-evals.png">
+    <meta name="twitter:image" content="https://pandooat.github.io/profile-2026/assets/images/pandu-ai-evals.webp">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +47,50 @@
         .geo-author-card { margin-top: 2em; padding: 16px 18px; border-radius: 12px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: #a1a1aa; }
         .geo-author-card strong { color: #ffffff; }
         .geo-author-card a { color: #e4e4e7; text-decoration: underline; }
+        /* Interactive Proof-of-Work Lab Widgets */
+        .pow-lab { margin: 2em 0; border-radius: 16px; border: 1px solid rgba(255,255,255,0.11); background: linear-gradient(180deg, rgba(255,255,255,0.032), rgba(255,255,255,0.012)); overflow: hidden; }
+        .pow-head { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.02); }
+        .pow-eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #34d399; font-weight: 700; display: block; margin-bottom: 3px; }
+        .pow-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #ffffff; margin: 0; }
+        .pow-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.09); }
+        .pow-tab { padding: 6px 12px; border-radius: 999px; border: 0; background: transparent; color: #a1a1aa; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
+        .pow-tab:hover { color: #ffffff; }
+        .pow-tab.is-active { background: #ffffff; color: #050505; }
+        .pow-body { padding: 18px 20px; }
+        .pow-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+        .pow-kpi { padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.075); }
+        .pow-kpi-val { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: #ffffff; line-height: 1.15; }
+        .pow-kpi-val.is-emerald { color: #34d399; }
+        .pow-kpi-lbl { font-family: ui-monospace, monospace; font-size: 10px; color: #71717a; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+        .pow-funnel-list { display: flex; flex-direction: column; gap: 11px; }
+        .pow-funnel-row { display: flex; flex-direction: column; gap: 5px; }
+        .pow-funnel-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
+        .pow-funnel-stage { color: #e4e4e7; font-weight: 600; }
+        .pow-funnel-pct { font-family: ui-monospace, monospace; font-size: 12px; color: #34d399; font-weight: 600; }
+        .pow-bar-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; position: relative; }
+        .pow-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.45s cubic-bezier(0.16,1,0.3,1); }
+        .pow-bar-fill.is-control { background: linear-gradient(90deg, #52525b, #71717a); }
+        .pow-bar-ghost { position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px; background: rgba(255,255,255,0.18); border-right: 2px dashed rgba(255,255,255,0.55); transition: width 0.45s ease; pointer-events: none; }
+        .pow-note { margin-top: 14px; font-size: 11.5px; color: #71717a; line-height: 1.5; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; }
+        .pow-prd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .pow-prd-box { padding: 13px 14px; border-radius: 11px; background: rgba(255,255,255,0.022); border: 1px solid rgba(255,255,255,0.08); }
+        .pow-prd-box.is-full { grid-column: 1 / -1; }
+        .pow-prd-k { font-family: ui-monospace, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin-bottom: 5px; display: block; }
+        .pow-prd-v { font-size: 12.8px; color: #e4e4e7; line-height: 1.55; margin: 0; }
+        .pow-sql-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: rgba(0,0,0,0.45); border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .pow-copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.34); color: #34d399; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
+        .pow-copy-btn:hover { background: rgba(52,211,153,0.22); }
+        .pow-sql-pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.62; color: #e4e4e7; background: #050608; }
+        .pow-heatmap-wrap { overflow-x: auto; }
+        .pow-heatmap { width: 100%; border-collapse: separate; border-spacing: 5px; font-size: 12px; text-align: center; }
+        .pow-heatmap th { font-family: ui-monospace, monospace; font-size: 11px; color: #a1a1aa; font-weight: 600; padding: 6px 8px; }
+        .pow-heatmap td { padding: 9px 10px; border-radius: 8px; font-family: ui-monospace, monospace; font-weight: 600; color: #ffffff; }
+        .pow-heatmap td.hm-cohort { text-align: left; color: #d4d4d8; background: rgba(255,255,255,0.03); font-weight: 500; }
+        .pow-insight-bar { margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: rgba(16,185,129,0.07); border: 1px solid rgba(52,211,153,0.25); font-size: 12.5px; color: #d4d4d8; line-height: 1.55; }
+        @media (max-width: 720px) {
+            .pow-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .pow-prd-grid { grid-template-columns: 1fr; }
+        }
     </style>
     <script type="application/ld+json">
 {
@@ -56,19 +100,19 @@
             "@type": "Article",
             "headline": "Product Analytics & BI Stack",
             "description": "Data Analyst framework connecting SQL cohort analysis, GA4 acquisition, Mixpanel funnels, and Google BI dashboards for product decisions. Explore now.",
-            "image": "https://pandupramana.id/assets/images/pandu-ai-evals.png",
-            "url": "https://pandupramana.id/projects/product-analytics-bi.html",
+            "image": "https://pandooat.github.io/profile-2026/assets/images/pandu-ai-evals.webp",
+            "url": "https://pandooat.github.io/profile-2026/projects/product-analytics-bi.html",
             "datePublished": "2026-11-22",
             "dateModified": "2026-12-01",
             "author": {
                 "@type": "Person",
                 "name": "Pandu Pramana Atmaja",
-                "url": "https://pandupramana.id/about/"
+                "url": "https://pandooat.github.io/profile-2026/about/"
             },
             "publisher": {
                 "@type": "Person",
                 "name": "Pandu Pramana Atmaja",
-                "url": "https://pandupramana.id/"
+                "url": "https://pandooat.github.io/profile-2026/"
             },
             "keywords": "SQL, Google BI, GA4 & Mixpanel"
         },
@@ -79,19 +123,19 @@
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://pandupramana.id/"
+                    "item": "https://pandooat.github.io/profile-2026/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Projects",
-                    "item": "https://pandupramana.id/projects/"
+                    "item": "https://pandooat.github.io/profile-2026/projects/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "Product Analytics & BI Stack",
-                    "item": "https://pandupramana.id/projects/product-analytics-bi.html"
+                    "item": "https://pandooat.github.io/profile-2026/projects/product-analytics-bi.html"
                 }
             ]
         },
@@ -133,10 +177,11 @@
                 </a>
             </div>
             <div class="header-right">
-                <a href="mailto:apandoop@gmail.com" class="header-icon-link" aria-label="Email Pandu Pramana">
+                <a href="../resume/index.html" class="btn-back" data-track="case_nav_cv" title="ATS Resume &amp; PDF CV">CV</a>
+                <a href="mailto:apandoop@gmail.com" class="header-icon-link" aria-label="Email Pandu Pramana" data-track="case_header_email">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
                 </a>
-                <a href="https://www.linkedin.com/in/pandupramana/" class="header-icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <a href="https://www.linkedin.com/in/pandupramana/" class="header-icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" data-track="case_header_linkedin">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 </a>
             </div>
@@ -163,6 +208,7 @@
                 <span class="sidebar-group-label">Navigation</span>
                 <a class="sidebar-link" href="index.html">Projects Overview</a>
                 <a class="sidebar-link" href="../about/index.html">About Me</a>
+                <a class="sidebar-link" href="../resume/index.html">Resume / CV (PDF)</a>
                 <a class="sidebar-link" href="../credentials/index.html">Credentials</a>
                 <a class="sidebar-link" href="../blog/index.html">Blog</a>
                 <a class="sidebar-link" href="../index.html">Portfolio Home</a>
@@ -207,7 +253,7 @@
 
                 <div class="evidence-block not-typeset">
                     <div class="evidence-frame">
-                        <img src="../assets/images/pandu-ai-evals.png" alt="Product Analytics &amp; BI Stack">
+                        <img src="../assets/images/pandu-ai-evals.webp" alt="Product Analytics &amp; BI Stack">
                     </div>
                 </div>
 
@@ -233,6 +279,261 @@
                         <div class="stat-label">KPI Dashboards</div>
                     </div>
                 </div>
+
+                <section class="pow-lab not-typeset" id="sql-workbench" aria-label="Interactive SQL Query Workbench">
+                    <div class="pow-head">
+                        <div>
+                            <span class="pow-eyebrow">Interactive Proof of Work &bull; SQL Workbench</span>
+                            <h3 class="pow-title">Production Product Analytics SQL Templates (BigQuery / Postgres)</h3>
+                        </div>
+                        <div class="pow-tabs" role="tablist" aria-label="SQL query selector">
+                            <button type="button" class="pow-tab is-active" data-sql-tab="cohort" role="tab" aria-selected="true">Cohort Retention</button>
+                            <button type="button" class="pow-tab" data-sql-tab="funnel" role="tab" aria-selected="false">Funnel Drop-Off</button>
+                            <button type="button" class="pow-tab" data-sql-tab="abtest" role="tab" aria-selected="false">A/B Lift &amp; QA</button>
+                        </div>
+                    </div>
+                    <div class="pow-sql-bar">
+                        <span id="sql-file-label" style="font-family:ui-monospace,monospace;font-size:11.5px;color:#94a3b8;">01_weekly_cohort_retention.sql &bull; Standard SQL</span>
+                        <button type="button" class="pow-copy-btn" id="copy-sql-btn">Copy SQL</button>
+                    </div>
+                    <pre class="pow-sql-pre"><code id="sql-code-display"></code></pre>
+                </section>
+
+                <section class="pow-lab not-typeset" id="cohort-heatmap" aria-label="Interactive Cohort Retention Heatmap">
+                    <div class="pow-head">
+                        <div>
+                            <span class="pow-eyebrow">Interactive BI Preview &bull; Cohort Retention Heatmap</span>
+                            <h3 class="pow-title">Weekly User Retention Matrix (Week 0 &rarr; Week 4)</h3>
+                        </div>
+                        <div class="pow-tabs" role="tablist" aria-label="Channel segment filter">
+                            <button type="button" class="pow-tab is-active" data-hm-seg="all" role="tab" aria-selected="true">All Users</button>
+                            <button type="button" class="pow-tab" data-hm-seg="organic" role="tab" aria-selected="false">Organic</button>
+                            <button type="button" class="pow-tab" data-hm-seg="referral" role="tab" aria-selected="false">Referral / Community</button>
+                        </div>
+                    </div>
+                    <div class="pow-body">
+                        <div class="pow-heatmap-wrap">
+                            <table class="pow-heatmap">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align:left;">Signup Cohort</th>
+                                        <th>Users</th>
+                                        <th>Week 0</th>
+                                        <th>Week 1</th>
+                                        <th>Week 2</th>
+                                        <th>Week 3</th>
+                                        <th>Week 4</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="heatmap-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="pow-insight-bar" id="heatmap-insight"></div>
+                        <p class="pow-note">Note: Illustrative cohort retention dashboard modeling how Pandu combines GA4 acquisition channels, Mixpanel behavioral events, and SQL cohort tables inside Google Business Intelligence.</p>
+                    </div>
+                </section>
+
+                <script>
+                (function () {
+                    var SQL_QUERIES = {
+                        cohort: {
+                            label: "01_weekly_cohort_retention.sql • Standard SQL (BigQuery / Postgres)",
+                            code: [
+                                "-- Weekly Cohort Retention by Acquisition Channel (GA4 + Mixpanel)",
+                                "WITH user_cohorts AS (",
+                                "    SELECT",
+                                "        user_id,",
+                                "        DATE_TRUNC(MIN(event_date), WEEK) AS cohort_week,",
+                                "        ANY_VALUE(acquisition_channel)     AS channel",
+                                "    FROM analytics.product_events",
+                                "    WHERE event_name = 'signup_completed'",
+                                "    GROUP BY user_id",
+                                "),",
+                                "weekly_activity AS (",
+                                "    SELECT",
+                                "        e.user_id,",
+                                "        c.cohort_week,",
+                                "        DATE_DIFF(DATE_TRUNC(e.event_date, WEEK), c.cohort_week, WEEK) AS week_num",
+                                "    FROM analytics.product_events e",
+                                "    JOIN user_cohorts c ON e.user_id = c.user_id",
+                                "    WHERE e.event_name = 'core_action_completed'",
+                                "    GROUP BY 1, 2, 3",
+                                ")",
+                                "SELECT",
+                                "    cohort_week,",
+                                "    COUNT(DISTINCT CASE WHEN week_num = 0 THEN user_id END) AS w0_users,",
+                                "    ROUND(100.0 * COUNT(DISTINCT CASE WHEN week_num = 1 THEN user_id END) / NULLIF(COUNT(DISTINCT CASE WHEN week_num = 0 THEN user_id END), 0), 1) AS w1_pct,",
+                                "    ROUND(100.0 * COUNT(DISTINCT CASE WHEN week_num = 4 THEN user_id END) / NULLIF(COUNT(DISTINCT CASE WHEN week_num = 0 THEN user_id END), 0), 1) AS w4_pct",
+                                "FROM weekly_activity",
+                                "WHERE week_num BETWEEN 0 AND 4",
+                                "GROUP BY cohort_week",
+                                "ORDER BY cohort_week DESC;"
+                            ].join("\n")
+                        },
+                        funnel: {
+                            label: "02_activation_funnel_dropoff.sql • Step-by-Step Conversion Diagnostics",
+                            code: [
+                                "-- 4-Step Activation Funnel & Step-to-Step Drop-Off Audit",
+                                "WITH funnel_flags AS (",
+                                "    SELECT",
+                                "        user_id,",
+                                "        MAX(CASE WHEN event_name = 'session_start'         THEN 1 ELSE 0 END) AS s1_entry,",
+                                "        MAX(CASE WHEN event_name = 'onboarding_started'    THEN 1 ELSE 0 END) AS s2_onboard,",
+                                "        MAX(CASE WHEN event_name = 'core_action_completed' THEN 1 ELSE 0 END) AS s3_core,",
+                                "        MAX(CASE WHEN event_name = 'day7_return_session'   THEN 1 ELSE 0 END) AS s4_retained",
+                                "    FROM analytics.product_events",
+                                "    WHERE event_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)",
+                                "    GROUP BY user_id",
+                                ")",
+                                "SELECT",
+                                "    SUM(s1_entry)                                                 AS step_1_entry,",
+                                "    SUM(s2_onboard)                                               AS step_2_onboard,",
+                                "    ROUND(100.0 * SUM(s2_onboard) / NULLIF(SUM(s1_entry), 0), 1)  AS conv_1_to_2_pct,",
+                                "    ROUND(100.0 * SUM(s3_core)    / NULLIF(SUM(s2_onboard),0), 1) AS conv_2_to_3_pct,",
+                                "    ROUND(100.0 * SUM(s4_retained)/ NULLIF(SUM(s1_entry), 0), 1)  AS end_to_end_pct",
+                                "FROM funnel_flags;"
+                            ].join("\n")
+                        },
+                        abtest: {
+                            label: "03_ab_experiment_lift_and_qa.sql • Variant Comparison + SRM Check",
+                            code: [
+                                "-- Controlled A/B Experiment Lift + Sample Ratio Mismatch (QA Guardrail)",
+                                "WITH exp_users AS (",
+                                "    SELECT",
+                                "        variant,",
+                                "        user_id,",
+                                "        MAX(CASE WHEN event_name = 'core_action_completed' THEN 1 ELSE 0 END) AS engaged,",
+                                "        COUNTIF(event_name = 'client_error')                                  AS error_events",
+                                "    FROM analytics.experiment_telemetry",
+                                "    WHERE experiment_id = 'oxo_onboarding_v2'",
+                                "    GROUP BY variant, user_id",
+                                ")",
+                                "SELECT",
+                                "    variant,",
+                                "    COUNT(*)                                       AS exposed_users,",
+                                "    ROUND(100.0 * AVG(engaged), 2)                 AS engagement_rate_pct,",
+                                "    ROUND(100.0 * COUNTIF(error_events > 0) / COUNT(*), 3) AS qa_error_rate_pct",
+                                "FROM exp_users",
+                                "GROUP BY variant",
+                                "ORDER BY variant;"
+                            ].join("\n")
+                        }
+                    };
+
+                    var currentSqlKey = 'cohort';
+                    var codeEl = document.getElementById('sql-code-display');
+                    var labelEl = document.getElementById('sql-file-label');
+                    var copyBtn = document.getElementById('copy-sql-btn');
+
+                    function renderSql(key) {
+                        currentSqlKey = key;
+                        if (codeEl) codeEl.textContent = SQL_QUERIES[key].code;
+                        if (labelEl) labelEl.textContent = SQL_QUERIES[key].label;
+                    }
+                    renderSql('cohort');
+
+                    document.querySelectorAll('[data-sql-tab]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var k = btn.getAttribute('data-sql-tab');
+                            document.querySelectorAll('[data-sql-tab]').forEach(function (b) {
+                                var active = b === btn;
+                                b.classList.toggle('is-active', active);
+                                b.setAttribute('aria-selected', active ? 'true' : 'false');
+                            });
+                            renderSql(k);
+                            if (typeof window.trackPortfolioEvent === 'function') {
+                                window.trackPortfolioEvent('sql_tab_switch', { query: k });
+                            }
+                        });
+                    });
+
+                    if (copyBtn) {
+                        copyBtn.addEventListener('click', function () {
+                            var sqlText = SQL_QUERIES[currentSqlKey].code;
+                            var finish = function () {
+                                copyBtn.textContent = 'Copied ✓';
+                                setTimeout(function () { copyBtn.textContent = 'Copy SQL'; }, 1800);
+                            };
+                            if (navigator.clipboard && navigator.clipboard.writeText) {
+                                navigator.clipboard.writeText(sqlText).then(finish).catch(finish);
+                            } else {
+                                finish();
+                            }
+                            if (typeof window.trackPortfolioEvent === 'function') {
+                                window.trackPortfolioEvent('copy_sql', { query: currentSqlKey });
+                            }
+                        });
+                    }
+
+                    var HEATMAP_DATA = {
+                        all: {
+                            insight: '<strong>PM Actionable Takeaway (All Users):</strong> Biggest retention cliff occurs between Week 0 and Week 1 (-38pp). Shipping guided onboarding in Cohort W4 lifted Week-1 retention from 60% to 71% and Week-4 from 31% to 41%.',
+                            rows: [
+                                ['Sep W1 (Pre-Release)', '1,240', 100, 60, 44, 36, 31],
+                                ['Sep W3 (VoC Audit)',   '1,310', 100, 62, 46, 38, 33],
+                                ['Oct W1 (A/B Ramp)',    '1,480', 100, 68, 52, 44, 38],
+                                ['Oct W3 (Variant B)',   '1,620', 100, 71, 56, 48, 41]
+                            ]
+                        },
+                        organic: {
+                            insight: '<strong>PM Actionable Takeaway (Organic Search):</strong> High-intent search visitors retain consistently (+4pp above blended average by Week 4), validating SEO &amp; educational content as a durable acquisition channel.',
+                            rows: [
+                                ['Sep W1 (Pre-Release)', '540', 100, 63, 48, 40, 35],
+                                ['Sep W3 (VoC Audit)',   '590', 100, 65, 50, 42, 37],
+                                ['Oct W1 (A/B Ramp)',    '640', 100, 70, 55, 47, 41],
+                                ['Oct W3 (Variant B)',   '710', 100, 74, 59, 51, 45]
+                            ]
+                        },
+                        referral: {
+                            insight: '<strong>PM Actionable Takeaway (Referral / Community):</strong> Community-referred users show the strongest Week-1 activation (78% post-Variant B), proving why pairing Voice-of-Customer community loops with onboarding UX compounds retention.',
+                            rows: [
+                                ['Sep W1 (Pre-Release)', '390', 100, 66, 51, 43, 38],
+                                ['Sep W3 (VoC Audit)',   '420', 100, 69, 54, 46, 40],
+                                ['Oct W1 (A/B Ramp)',    '495', 100, 74, 60, 52, 46],
+                                ['Oct W3 (Variant B)',   '560', 100, 78, 64, 56, 49]
+                            ]
+                        }
+                    };
+
+                    function cellColor(pct) {
+                        var alpha = Math.max(0.12, Math.min(0.68, (pct / 100) * 0.65));
+                        return 'rgba(16, 185, 129, ' + alpha.toFixed(2) + ')';
+                    }
+
+                    function renderHeatmap(seg) {
+                        var d = HEATMAP_DATA[seg];
+                        var tbody = document.getElementById('heatmap-tbody');
+                        var ins = document.getElementById('heatmap-insight');
+                        if (!d || !tbody) return;
+                        tbody.innerHTML = d.rows.map(function (r) {
+                            return '<tr>' +
+                                '<td class="hm-cohort">' + r[0] + '</td>' +
+                                '<td style="background:rgba(255,255,255,0.03);color:#a1a1aa;">' + r[1] + '</td>' +
+                                r.slice(2).map(function (v) {
+                                    return '<td style="background:' + cellColor(v) + ';border:1px solid rgba(52,211,153,0.18);">' + v + '%</td>';
+                                }).join('') +
+                                '</tr>';
+                        }).join('');
+                        if (ins) ins.innerHTML = d.insight;
+                    }
+                    renderHeatmap('all');
+
+                    document.querySelectorAll('[data-hm-seg]').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var seg = btn.getAttribute('data-hm-seg');
+                            document.querySelectorAll('[data-hm-seg]').forEach(function (b) {
+                                var active = b === btn;
+                                b.classList.toggle('is-active', active);
+                                b.setAttribute('aria-selected', active ? 'true' : 'false');
+                            });
+                            renderHeatmap(seg);
+                            if (typeof window.trackPortfolioEvent === 'function') {
+                                window.trackPortfolioEvent('heatmap_segment_switch', { segment: seg });
+                            }
+                        });
+                    });
+                })();
+                </script>
 
                 <h2>Key Contributions &amp; Impact</h2>
                 <ul>
@@ -268,5 +569,6 @@
     </div>
 
     <script src="../assets/js/docs-shell.js"></script>
+    <script src="../assets/js/analytics.js" defer></script>
 </body>
 </html>

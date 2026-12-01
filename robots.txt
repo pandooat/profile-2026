@@ -38,5 +38,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://pandupramana.id/sitemap.xml
-# AI Agent & LLM Discovery Index: https://pandupramana.id/llms.txt
+Sitemap: https://pandooat.github.io/profile-2026/sitemap.xml
+# AI Agent & LLM Discovery Index: https://pandooat.github.io/profile-2026/llms.txt

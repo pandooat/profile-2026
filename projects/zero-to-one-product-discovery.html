@@ -7,20 +7,20 @@
     <meta name="description" content="Product Discovery case study: built Cryptonus Indonesia from scratch using user interviews, onboarding experiments, and retention signals. Read details.">
     <meta name="author" content="Pandu Pramana Atmaja">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <link rel="canonical" href="https://pandupramana.id/projects/zero-to-one-product-discovery.html">
+    <link rel="canonical" href="https://pandooat.github.io/profile-2026/projects/zero-to-one-product-discovery.html">
     <link rel="alternate" type="application/rss+xml" title="Pandu Pramana — Data Analytics &amp; Product Management RSS" href="../rss.xml">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Zero-to-One Product Discovery: What Building From Scratch Taught Me">
     <meta property="og:description" content="Founding Cryptonus Indonesia forced me to validate every assumption with live user behavior, simplify onboarding friction, and measure true repeat usage.">
-    <meta property="og:url" content="https://pandupramana.id/projects/zero-to-one-product-discovery.html">
+    <meta property="og:url" content="https://pandooat.github.io/profile-2026/projects/zero-to-one-product-discovery.html">
     <meta property="og:site_name" content="Pandu Pramana Atmaja">
-    <meta property="og:image" content="https://pandupramana.id/assets/images/pandu-cryptonus.png">
+    <meta property="og:image" content="https://pandooat.github.io/profile-2026/assets/images/pandu-cryptonus.webp">
     <meta property="article:published_time" content="2026-10-18">
     <meta property="article:modified_time" content="2026-12-01">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="0 → 1 Product Discovery: Founder Lessons From Cryptonus">
     <meta name="twitter:description" content="Turning raw onboarding friction into structured user hypotheses, guided activation flows, and repeat engagement.">
-    <meta name="twitter:image" content="https://pandupramana.id/assets/images/pandu-cryptonus.png">
+    <meta name="twitter:image" content="https://pandooat.github.io/profile-2026/assets/images/pandu-cryptonus.webp">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +47,50 @@
         .geo-author-card { margin-top: 2em; padding: 16px 18px; border-radius: 12px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: #a1a1aa; }
         .geo-author-card strong { color: #ffffff; }
         .geo-author-card a { color: #e4e4e7; text-decoration: underline; }
+        /* Interactive Proof-of-Work Lab Widgets */
+        .pow-lab { margin: 2em 0; border-radius: 16px; border: 1px solid rgba(255,255,255,0.11); background: linear-gradient(180deg, rgba(255,255,255,0.032), rgba(255,255,255,0.012)); overflow: hidden; }
+        .pow-head { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.02); }
+        .pow-eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #34d399; font-weight: 700; display: block; margin-bottom: 3px; }
+        .pow-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #ffffff; margin: 0; }
+        .pow-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.09); }
+        .pow-tab { padding: 6px 12px; border-radius: 999px; border: 0; background: transparent; color: #a1a1aa; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
+        .pow-tab:hover { color: #ffffff; }
+        .pow-tab.is-active { background: #ffffff; color: #050505; }
+        .pow-body { padding: 18px 20px; }
+        .pow-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+        .pow-kpi { padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.075); }
+        .pow-kpi-val { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: #ffffff; line-height: 1.15; }
+        .pow-kpi-val.is-emerald { color: #34d399; }
+        .pow-kpi-lbl { font-family: ui-monospace, monospace; font-size: 10px; color: #71717a; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+        .pow-funnel-list { display: flex; flex-direction: column; gap: 11px; }
+        .pow-funnel-row { display: flex; flex-direction: column; gap: 5px; }
+        .pow-funnel-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
+        .pow-funnel-stage { color: #e4e4e7; font-weight: 600; }
+        .pow-funnel-pct { font-family: ui-monospace, monospace; font-size: 12px; color: #34d399; font-weight: 600; }
+        .pow-bar-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; position: relative; }
+        .pow-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.45s cubic-bezier(0.16,1,0.3,1); }
+        .pow-bar-fill.is-control { background: linear-gradient(90deg, #52525b, #71717a); }
+        .pow-bar-ghost { position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px; background: rgba(255,255,255,0.18); border-right: 2px dashed rgba(255,255,255,0.55); transition: width 0.45s ease; pointer-events: none; }
+        .pow-note { margin-top: 14px; font-size: 11.5px; color: #71717a; line-height: 1.5; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; }
+        .pow-prd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .pow-prd-box { padding: 13px 14px; border-radius: 11px; background: rgba(255,255,255,0.022); border: 1px solid rgba(255,255,255,0.08); }
+        .pow-prd-box.is-full { grid-column: 1 / -1; }
+        .pow-prd-k { font-family: ui-monospace, monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin-bottom: 5px; display: block; }
+        .pow-prd-v { font-size: 12.8px; color: #e4e4e7; line-height: 1.55; margin: 0; }
+        .pow-sql-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: rgba(0,0,0,0.45); border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .pow-copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.34); color: #34d399; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
+        .pow-copy-btn:hover { background: rgba(52,211,153,0.22); }
+        .pow-sql-pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.62; color: #e4e4e7; background: #050608; }
+        .pow-heatmap-wrap { overflow-x: auto; }
+        .pow-heatmap { width: 100%; border-collapse: separate; border-spacing: 5px; font-size: 12px; text-align: center; }
+        .pow-heatmap th { font-family: ui-monospace, monospace; font-size: 11px; color: #a1a1aa; font-weight: 600; padding: 6px 8px; }
+        .pow-heatmap td { padding: 9px 10px; border-radius: 8px; font-family: ui-monospace, monospace; font-weight: 600; color: #ffffff; }
+        .pow-heatmap td.hm-cohort { text-align: left; color: #d4d4d8; background: rgba(255,255,255,0.03); font-weight: 500; }
+        .pow-insight-bar { margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: rgba(16,185,129,0.07); border: 1px solid rgba(52,211,153,0.25); font-size: 12.5px; color: #d4d4d8; line-height: 1.55; }
+        @media (max-width: 720px) {
+            .pow-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .pow-prd-grid { grid-template-columns: 1fr; }
+        }
     </style>
     <script type="application/ld+json">
 {
@@ -56,19 +100,19 @@
             "@type": "Article",
             "headline": "0 → 1 Product Discovery (Cryptonus Indonesia)",
             "description": "Product Discovery case study: built Cryptonus Indonesia from scratch using user interviews, onboarding experiments, and retention signals. Read details.",
-            "image": "https://pandupramana.id/assets/images/pandu-cryptonus.png",
-            "url": "https://pandupramana.id/projects/zero-to-one-product-discovery.html",
+            "image": "https://pandooat.github.io/profile-2026/assets/images/pandu-cryptonus.webp",
+            "url": "https://pandooat.github.io/profile-2026/projects/zero-to-one-product-discovery.html",
             "datePublished": "2026-10-18",
             "dateModified": "2026-12-01",
             "author": {
                 "@type": "Person",
                 "name": "Pandu Pramana Atmaja",
-                "url": "https://pandupramana.id/about/"
+                "url": "https://pandooat.github.io/profile-2026/about/"
             },
             "publisher": {
                 "@type": "Person",
                 "name": "Pandu Pramana Atmaja",
-                "url": "https://pandupramana.id/"
+                "url": "https://pandooat.github.io/profile-2026/"
             },
             "keywords": "Zero-to-One, User Interviews, Onboarding UX"
         },
@@ -79,19 +123,19 @@
                     "@type": "ListItem",
                     "position": 1,
                     "name": "Home",
-                    "item": "https://pandupramana.id/"
+                    "item": "https://pandooat.github.io/profile-2026/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Projects",
-                    "item": "https://pandupramana.id/projects/"
+                    "item": "https://pandooat.github.io/profile-2026/projects/"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "0 → 1 Product Discovery (Cryptonus Indonesia)",
-                    "item": "https://pandupramana.id/projects/zero-to-one-product-discovery.html"
+                    "item": "https://pandooat.github.io/profile-2026/projects/zero-to-one-product-discovery.html"
                 }
             ]
         },
@@ -133,10 +177,11 @@
                 </a>
             </div>
             <div class="header-right">
-                <a href="mailto:apandoop@gmail.com" class="header-icon-link" aria-label="Email Pandu Pramana">
+                <a href="../resume/index.html" class="btn-back" data-track="case_nav_cv" title="ATS Resume &amp; PDF CV">CV</a>
+                <a href="mailto:apandoop@gmail.com" class="header-icon-link" aria-label="Email Pandu Pramana" data-track="case_header_email">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
                 </a>
-                <a href="https://www.linkedin.com/in/pandupramana/" class="header-icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <a href="https://www.linkedin.com/in/pandupramana/" class="header-icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" data-track="case_header_linkedin">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 </a>
             </div>
@@ -163,6 +208,7 @@
                 <span class="sidebar-group-label">Navigation</span>
                 <a class="sidebar-link" href="index.html">Projects Overview</a>
                 <a class="sidebar-link" href="../about/index.html">About Me</a>
+                <a class="sidebar-link" href="../resume/index.html">Resume / CV (PDF)</a>
                 <a class="sidebar-link" href="../credentials/index.html">Credentials</a>
                 <a class="sidebar-link" href="../blog/index.html">Blog</a>
                 <a class="sidebar-link" href="../index.html">Portfolio Home</a>
@@ -207,7 +253,7 @@
 
                 <div class="evidence-block not-typeset">
                     <div class="evidence-frame">
-                        <img src="../assets/images/pandu-cryptonus.png" alt="0 → 1 Product Discovery (Cryptonus Indonesia)">
+                        <img src="../assets/images/pandu-cryptonus.webp" alt="0 → 1 Product Discovery (Cryptonus Indonesia)">
                     </div>
                 </div>
 
@@ -233,6 +279,7 @@
                         <div class="stat-label">Retention Loop</div>
                     </div>
                 </div>
+
 
                 <h2>Key Contributions &amp; Impact</h2>
                 <ul>
@@ -268,5 +315,6 @@
     </div>
 
     <script src="../assets/js/docs-shell.js"></script>
+    <script src="../assets/js/analytics.js" defer></script>
 </body>
 </html>

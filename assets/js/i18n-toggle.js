@@ -1,0 +1,93 @@
+/**
+ * Bilingual EN / ID Toggle for Pandu Pramana Atmaja Portfolio
+ * Default: English (global SEO/AEO/GEO). Persists preference in localStorage.
+ */
+(function () {
+    var DICT = {
+        id: {
+            "hero.subtitle": "DATA ANALYST & PRODUCT MANAGER",
+            "about.p1": "Data Analyst & Product Manager berbasis di Jawa Tengah, Indonesia yang menjembatani perilaku pengguna, analitik SQL/GA4/Mixpanel, dan eksekusi teknis untuk merilis produk berdampak tinggi. Berlatar belakang Ilmu & Teknologi Pangan UNS serta Quality Control di Jepang, saya memperlakukan setiap rilis produk seperti eksperimen terkontrol.",
+            "about.p2": "Tersertifikasi Google Business Intelligence dan Digital Product Management, saya memimpin pertumbuhan produk di OXO (+40% user engagement) dan membangun Cryptonus Indonesia dari nol—serta rutin berbagi studi kasus Product Analytics, A/B Testing, dan Roadmapping.",
+            "about.mobile": "Data Analyst & Product Manager dari Jawa Tengah, Indonesia yang menggabungkan SQL, GA4, Mixpanel, Google BI, A/B testing, dan technical QA untuk pertumbuhan produk terukur.",
+            "about.focus.title": "Fokus Utama",
+            "about.focus.1.t": "Product Analytics & Business Intelligence",
+            "about.focus.1.d": "Analisis kohort SQL, diagnostik funnel GA4 & Mixpanel, serta dashboard KPI siap keputusan.",
+            "about.focus.2.t": "Eksperimen A/B & Pertumbuhan Produk",
+            "about.focus.2.d": "Meningkatkan user engagement OXO sebesar 40% lewat roadmap berbasis hipotesis dan optimasi funnel.",
+            "about.focus.3.t": "Jembatan Data, Produk & Technical QA",
+            "about.focus.3.d": "Mengubah sinyal Voice-of-Customer menjadi spesifikasi produk jelas dengan HTML/CSS/JS, React, UI/UX, dan QA.",
+            "btn.readall": "Baca Selengkapnya",
+            "btn.downloadcv": "Unduh CV (PDF)",
+            "btn.viewprojects": "Lihat Semua Proyek",
+            "contact.avail": "[OK] Terbuka untuk posisi Data Analyst, Product Analyst & Product Manager, serta konsultasi product analytics.",
+            "contact.send": "Kirim Pesan",
+            "aboutpage.lead": "Pandu Pramana Atmaja — Data Analyst & Product Manager yang menghubungkan telemetri SQL/BI, perilaku pengguna, dan eksperimen terkontrol dari Jawa Tengah, Indonesia.",
+            "aboutpage.status": "Terbuka untuk Peran Data Analyst & PM",
+            "aboutpage.tldr": "Singkatnya, Pandu Pramana Atmaja menggabungkan ketelitian eksperimen Ilmu Pangan (UNS), analitik Google Business Intelligence, dan 10 bulan Quality Control di Jepang dengan Product Management—mendorong +40% engagement di OXO dan penurunan cacat produk -10%.",
+            "projects.intro": "Kumpulan studi kasus Product Management, eksperimen A/B, product analytics SQL/BI, dan pengukuran kualitas oleh Pandu Pramana Atmaja.",
+            "credentials.intro": "Sertifikasi terverifikasi Data Analytics, Business Intelligence, Product Management, dan Quality Assurance milik Pandu Pramana Atmaja.",
+            "blog.intro": "Ulasan praktis seputar Data Analytics (SQL, GA4, Mixpanel, Google BI), A/B testing, dan Product Management oleh Pandu Pramana Atmaja."
+        }
+    };
+
+    var originals = {};
+    function captureOriginals() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+            var k = el.getAttribute("data-i18n");
+            if (k && !(k in originals)) {
+                originals[k] = el.textContent;
+            }
+        });
+    }
+
+    function applyLang(lang) {
+        captureOriginals();
+        document.documentElement.setAttribute("data-lang", lang);
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+            var k = el.getAttribute("data-i18n");
+            if (lang === "id" && DICT.id[k]) {
+                el.textContent = DICT.id[k];
+            } else if (originals[k] !== undefined) {
+                el.textContent = originals[k];
+            }
+        });
+        document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
+            var isId = lang === "id";
+            btn.setAttribute("aria-pressed", isId ? "true" : "false");
+            var enSpan = btn.querySelector(".lang-en");
+            var idSpan = btn.querySelector(".lang-id");
+            if (enSpan && idSpan) {
+                enSpan.style.opacity = isId ? "0.45" : "1";
+                enSpan.style.fontWeight = isId ? "400" : "700";
+                idSpan.style.opacity = isId ? "1" : "0.45";
+                idSpan.style.fontWeight = isId ? "700" : "400";
+            }
+        });
+        try { localStorage.setItem("pandu_lang", lang); } catch (e) {}
+    }
+
+    function init() {
+        captureOriginals();
+        var saved = "en";
+        try { saved = localStorage.getItem("pandu_lang") || "en"; } catch (e) {}
+        if (saved === "id") applyLang("id");
+        else applyLang("en");
+
+        document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var cur = document.documentElement.getAttribute("data-lang") || "en";
+                var next = cur === "en" ? "id" : "en";
+                applyLang(next);
+                if (typeof window.trackPortfolioEvent === "function") {
+                    window.trackPortfolioEvent("lang_toggle", { language: next });
+                }
+            });
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();

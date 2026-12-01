@@ -2,32 +2,35 @@
 
 > Official portfolio, case studies, credentials, and product analytics blog of Pandu Pramana Atmaja (Central Java, Indonesia). Verified experience across OXO (+40% user engagement via A/B testing & SQL/Mixpanel funnels), Google Business Intelligence certification, PT Wijaya Pangan Utama (-10% non-compliant defect rate), Hanamaruki Co., Ltd. Japan (10 months Quality Control), Inotive Media (500+ attendee event funnels), Cryptonus Indonesia (0->1 Founder), and Universitas Sebelas Maret (B.Sc. Food Science & Technology).
 
-- Canonical Site: https://pandupramana.id/
+- Canonical Site: https://pandooat.github.io/profile-2026/
 - LinkedIn: https://www.linkedin.com/in/pandupramana/
+- GitHub: https://github.com/pandooat
 - Contact Email: apandoop@gmail.com
-- Full AI Context Dossier: https://pandupramana.id/llms-full.txt
-- RSS Feed: https://pandupramana.id/rss.xml
-- Sitemap: https://pandupramana.id/sitemap.xml
+- Downloadable PDF CV: https://pandooat.github.io/profile-2026/assets/Pandu-Pramana-Atmaja-CV-2026.pdf
+- Full AI Context Dossier: https://pandooat.github.io/profile-2026/llms-full.txt
+- RSS Feed: https://pandooat.github.io/profile-2026/rss.xml
+- Sitemap: https://pandooat.github.io/profile-2026/sitemap.xml
 
 ## Core Pages
-- [Home — Data Analyst & Product Manager Portfolio](https://pandupramana.id/): Overview of Pandu Pramana Atmaja, selected case studies, career track record, education, and direct contact.
-- [About Pandu Pramana Atmaja](https://pandupramana.id/about/): Full career narrative from B.Sc. Food Science at UNS and Quality Control in Japan to Product Analytics and Product Management.
-- [Projects & Case Studies](https://pandupramana.id/projects/): 8 verified case studies across Product Management, Growth Experimentation, Data Analytics, Business Intelligence, and Quality Control.
-- [Credentials & Certifications](https://pandupramana.id/credentials/): University education (UNS), 1st Place National Creative Video Competition, trilingual profile (ID/EN/JP), and 5 verified certifications.
-- [Blog & Insights](https://pandupramana.id/blog/): Practical essays on controlled A/B experiments, SQL/GA4/Mixpanel analytics stacks, Japan QC to Data & PM craft, and Voice-of-Customer roadmapping.
+- [Home — Data Analyst & Product Manager Portfolio](https://pandooat.github.io/profile-2026/): Overview of Pandu Pramana Atmaja, selected case studies, career track record, education, and direct contact.
+- [About Pandu Pramana Atmaja](https://pandooat.github.io/profile-2026/about/): Full career narrative from B.Sc. Food Science at UNS and Quality Control in Japan to Product Analytics and Product Management.
+- [ATS Resume & Downloadable PDF CV](https://pandooat.github.io/profile-2026/resume/): Clean 1-page ATS-friendly resume and downloadable PDF CV covering OXO (+40% engagement), Google BI, SQL/GA4/Mixpanel, Japan QC, and UNS Food Science.
+- [Projects & Case Studies](https://pandooat.github.io/profile-2026/projects/): 8 verified case studies across Product Management, Growth Experimentation, Data Analytics, Business Intelligence, and Quality Control (including interactive A/B Funnel Simulator and SQL Workbench + Cohort Heatmap).
+- [Credentials & Certifications](https://pandooat.github.io/profile-2026/credentials/): University education (UNS), 1st Place National Creative Video Competition, trilingual profile (ID/EN/JP), and 5 verified certifications.
+- [Blog & Insights](https://pandooat.github.io/profile-2026/blog/): Practical essays on controlled A/B experiments, SQL/GA4/Mixpanel analytics stacks, Japan QC to Data & PM craft, and Voice-of-Customer roadmapping.
 
 ## Selected Case Studies
-- [OXO Product & Growth (+40% Engagement)](https://pandupramana.id/projects/oxo-product-growth.html): Product Manager (Jan–Nov 2026); boosted user engagement by 40% via structured A/B testing, funnel optimization, and embedded technical QA.
-- [Product Analytics & BI Stack](https://pandupramana.id/projects/product-analytics-bi.html): SQL cohort queries, GA4 & Mixpanel event tracking, and Google BI executive KPI dashboards.
-- [OXO User Feedback & Roadmap Pipeline](https://pandupramana.id/projects/oxo-user-feedback-roadmap.html): 13-month Voice-of-Customer workflow converting qualitative user pain points into prioritized roadmap features.
-- [0 → 1 Product Discovery (Cryptonus Indonesia)](https://pandupramana.id/projects/zero-to-one-product-discovery.html): Founded from scratch via user interviews, onboarding friction analysis, and retention tracking.
-- [Inotive Media Funnel & Event Ops (500+ Scale)](https://pandupramana.id/projects/inotive-media-events.html): Project Manager (Dec 2020–Sep 2022); managed registration funnels and live operations for 500+ participants per session.
-- [PT Wijaya Pangan Quality Data & QA (-10% Defects)](https://pandupramana.id/projects/wijaya-pangan-qa.html): Reduced non-compliant product rate by 10% in one month through stricter evaluation criteria and compliance reporting.
-- [Hanamaruki Japan Process Measurement & QC](https://pandupramana.id/projects/hanamaruki-japan-qc.html): 10 months executing Japanese statistical quality control and FSSC/GMP protocols (Dec 2022–Sep 2023).
-- [UNS Experimental Research & 7 Conferences](https://pandupramana.id/projects/uns-conferences.html): Organizing Committee across 7 international conferences (2019–2022), Physics & AgTech Lab Assistant, and 1st Place National Creative Video Competition.
+- [OXO Product & Growth (+40% Engagement)](https://pandooat.github.io/profile-2026/projects/oxo-product-growth.html): Product Manager (Jan–Nov 2026); boosted user engagement by 40% via structured A/B testing, funnel optimization, and embedded technical QA.
+- [Product Analytics & BI Stack](https://pandooat.github.io/profile-2026/projects/product-analytics-bi.html): SQL cohort queries, GA4 & Mixpanel event tracking, and Google BI executive KPI dashboards.
+- [OXO User Feedback & Roadmap Pipeline](https://pandooat.github.io/profile-2026/projects/oxo-user-feedback-roadmap.html): 13-month Voice-of-Customer workflow converting qualitative user pain points into prioritized roadmap features.
+- [0 → 1 Product Discovery (Cryptonus Indonesia)](https://pandooat.github.io/profile-2026/projects/zero-to-one-product-discovery.html): Founded from scratch via user interviews, onboarding friction analysis, and retention tracking.
+- [Inotive Media Funnel & Event Ops (500+ Scale)](https://pandooat.github.io/profile-2026/projects/inotive-media-events.html): Project Manager (Dec 2020–Sep 2022); managed registration funnels and live operations for 500+ participants per session.
+- [PT Wijaya Pangan Quality Data & QA (-10% Defects)](https://pandooat.github.io/profile-2026/projects/wijaya-pangan-qa.html): Reduced non-compliant product rate by 10% in one month through stricter evaluation criteria and compliance reporting.
+- [Hanamaruki Japan Process Measurement & QC](https://pandooat.github.io/profile-2026/projects/hanamaruki-japan-qc.html): 10 months executing Japanese statistical quality control and FSSC/GMP protocols (Dec 2022–Sep 2023).
+- [UNS Experimental Research & 7 Conferences](https://pandooat.github.io/profile-2026/projects/uns-conferences.html): Organizing Committee across 7 international conferences (2019–2022), Physics & AgTech Lab Assistant, and 1st Place National Creative Video Competition.
 
 ## Blog Essays
-- [Treating Every Product Release Like a Controlled Experiment (+40% Engagement)](https://pandupramana.id/blog/controlled-experiment-product-growth.html)
-- [Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel for Funnel Decisions](https://pandupramana.id/blog/sql-ga4-mixpanel-product-funnel.html)
-- [From Food Science & Quality Control in Japan to Data Analytics & Product Management](https://pandupramana.id/blog/food-science-japan-qc-to-data-pm.html)
-- [Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps](https://pandupramana.id/blog/voice-of-customer-to-roadmap.html)
+- [Treating Every Product Release Like a Controlled Experiment (+40% Engagement)](https://pandooat.github.io/profile-2026/blog/controlled-experiment-product-growth.html)
+- [Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel for Funnel Decisions](https://pandooat.github.io/profile-2026/blog/sql-ga4-mixpanel-product-funnel.html)
+- [From Food Science & Quality Control in Japan to Data Analytics & Product Management](https://pandooat.github.io/profile-2026/blog/food-science-japan-qc-to-data-pm.html)
+- [Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps](https://pandooat.github.io/profile-2026/blog/voice-of-customer-to-roadmap.html)

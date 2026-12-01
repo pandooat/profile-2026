@@ -2,39 +2,39 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Pandu Pramana Atmaja — Data Analytics &amp; Product Management Blog</title>
-    <link>https://pandupramana.id/blog/</link>
-    <atom:link href="https://pandupramana.id/rss.xml" rel="self" type="application/rss+xml" />
+    <link>https://pandooat.github.io/profile-2026/blog/</link>
+    <atom:link href="https://pandooat.github.io/profile-2026/rss.xml" rel="self" type="application/rss+xml" />
     <description>Practical breakdowns on Data Analytics (SQL, GA4, Mixpanel, Google BI), A/B experimentation, Voice-of-Customer discovery, and Product Management by Pandu Pramana Atmaja.</description>
     <language>en</language>
     <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0700</lastBuildDate>
     <item>
       <title>Treating Every Product Release Like a Controlled Experiment (+40% Engagement)</title>
-      <link>https://pandupramana.id/blog/controlled-experiment-product-growth.html</link>
-      <guid isPermaLink="true">https://pandupramana.id/blog/controlled-experiment-product-growth.html</guid>
+      <link>https://pandooat.github.io/profile-2026/blog/controlled-experiment-product-growth.html</link>
+      <guid isPermaLink="true">https://pandooat.github.io/profile-2026/blog/controlled-experiment-product-growth.html</guid>
       <pubDate>Mon, 01 Dec 2026 08:00:00 +0700</pubDate>
       <category>Product Growth</category>
       <description>How scientific rigor from Food Science and Quality Control translates into structured A/B testing, direct customer feedback loops, and +40% engagement growth at OXO.</description>
     </item>
     <item>
       <title>Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel for Funnel Decisions</title>
-      <link>https://pandupramana.id/blog/sql-ga4-mixpanel-product-funnel.html</link>
-      <guid isPermaLink="true">https://pandupramana.id/blog/sql-ga4-mixpanel-product-funnel.html</guid>
+      <link>https://pandooat.github.io/profile-2026/blog/sql-ga4-mixpanel-product-funnel.html</link>
+      <guid isPermaLink="true">https://pandooat.github.io/profile-2026/blog/sql-ga4-mixpanel-product-funnel.html</guid>
       <pubDate>Fri, 20 Nov 2026 08:00:00 +0700</pubDate>
       <category>Data Analytics &amp; BI</category>
       <description>A practical Data Analyst and Product Manager framework for event taxonomy, SQL cohort modeling, GA4 acquisition tracking, and Mixpanel funnel diagnostics.</description>
     </item>
     <item>
       <title>From Food Science &amp; Quality Control in Japan to Data Analytics &amp; Product Management</title>
-      <link>https://pandupramana.id/blog/food-science-japan-qc-to-data-pm.html</link>
-      <guid isPermaLink="true">https://pandupramana.id/blog/food-science-japan-qc-to-data-pm.html</guid>
+      <link>https://pandooat.github.io/profile-2026/blog/food-science-japan-qc-to-data-pm.html</link>
+      <guid isPermaLink="true">https://pandooat.github.io/profile-2026/blog/food-science-japan-qc-to-data-pm.html</guid>
       <pubDate>Tue, 10 Nov 2026 08:00:00 +0700</pubDate>
       <category>Career &amp; Craft</category>
       <description>How B.Sc. Food Science at UNS, a 10% QA defect reduction at PT Wijaya Pangan Utama, and 10 months of Quality Control in Japan built data and product execution rigor.</description>
     </item>
     <item>
       <title>Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps</title>
-      <link>https://pandupramana.id/blog/voice-of-customer-to-roadmap.html</link>
-      <guid isPermaLink="true">https://pandupramana.id/blog/voice-of-customer-to-roadmap.html</guid>
+      <link>https://pandooat.github.io/profile-2026/blog/voice-of-customer-to-roadmap.html</link>
+      <guid isPermaLink="true">https://pandooat.github.io/profile-2026/blog/voice-of-customer-to-roadmap.html</guid>
       <pubDate>Thu, 15 Oct 2026 08:00:00 +0700</pubDate>
       <category>Product Discovery</category>
       <description>Lessons from OXO and Cryptonus Indonesia on pairing qualitative user pain points with funnel metrics to build high-retention product roadmaps.</description>
