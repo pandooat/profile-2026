@@ -1,43 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Pandu Pramana Atmaja — Data Analytics &amp; Product Management Blog</title>
-    <link>https://pandooat.github.io/profile-2026/blog/</link>
-    <atom:link href="https://pandooat.github.io/profile-2026/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Practical breakdowns on Data Analytics (SQL, GA4, Mixpanel, Google BI), A/B experimentation, Voice-of-Customer discovery, and Product Management by Pandu Pramana Atmaja.</description>
+    <title>Pandu Pramana Atmaja — Product, Data, AI, Marketing &amp; Book Notes Blog</title>
+    <link>https://pandupramana.my.id/blog/</link>
+    <atom:link href="https://pandupramana.my.id/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Practical breakdowns on Product Management, Data Analyst (SQL, GA4, Mixpanel), Data Science, AI Engineering, Marketing funnels, and Ebook mindmap notes by Pandu Pramana Atmaja.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0700</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 +0700</lastBuildDate>
+    <item>
+      <title>Book Note: The Mom Test — Ask Better Questions, Get Honest Answers</title>
+      <link>https://pandupramana.my.id/blog/book-note-the-mom-test.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/book-note-the-mom-test.html</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
+      <category>Ebook &amp; Book Notes</category>
+      <description>An original-words summary of Rob Fitzpatrick's The Mom Test: three rules for customer conversations, how to spot compliments, fluff and feature requests, and a mindmap of the whole book.</description>
+    </item>
+    <item>
+      <title>RICE vs ICE: How to Pick a Prioritization Model Your Team Will Actually Use</title>
+      <link>https://pandupramana.my.id/blog/product-prioritization-rice-vs-ice.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/product-prioritization-rice-vs-ice.html</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
+      <category>Product Management</category>
+      <description>Both frameworks turn a messy backlog into a ranked list. Here is the formula behind each, a worked example, and a simple rule for choosing between them.</description>
+    </item>
+    <item>
+      <title>SQL Cohort Retention Analysis, Step by Step (Copy-Paste Query)</title>
+      <link>https://pandupramana.my.id/blog/sql-cohort-retention-analysis.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/sql-cohort-retention-analysis.html</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
+      <category>Data Analyst</category>
+      <description>Build a weekly retention table in plain SQL: define cohorts, count activity per week, and read the result like an analyst. Includes a PostgreSQL query.</description>
+    </item>
+    <item>
+      <title>Where Data Science Actually Helps a Product Team (and Where It Doesn't)</title>
+      <link>https://pandupramana.my.id/blog/data-science-for-product-teams.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/data-science-for-product-teams.html</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
+      <category>Data Science</category>
+      <description>Forecasting, experimentation, segmentation and ranking are strong fits. Here is a checklist to decide if a problem needs a model or just a good query.</description>
+    </item>
+    <item>
+      <title>Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist</title>
+      <link>https://pandupramana.my.id/blog/ai-evals-for-llm-features.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/ai-evals-for-llm-features.html</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
+      <category>AI Engineer</category>
+      <description>Before shipping an AI feature, build a small golden dataset, define rubrics, track cost per request and p95 latency, and gate releases on regressions.</description>
+    </item>
+    <item>
+      <title>Marketing Funnel Metrics That Matter: From Click to Payback</title>
+      <link>https://pandupramana.my.id/blog/marketing-funnel-metrics-that-matter.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/marketing-funnel-metrics-that-matter.html</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
+      <category>Marketing</category>
+      <description>Which numbers to track at each stage of the funnel, how CAC, ROAS and payback period relate, and the common traps that make dashboards lie.</description>
+    </item>
     <item>
       <title>Treating Every Product Release Like a Controlled Experiment (+40% Engagement)</title>
-      <link>https://pandooat.github.io/profile-2026/blog/controlled-experiment-product-growth.html</link>
-      <guid isPermaLink="true">https://pandooat.github.io/profile-2026/blog/controlled-experiment-product-growth.html</guid>
-      <pubDate>Mon, 01 Dec 2026 08:00:00 +0700</pubDate>
+      <link>https://pandupramana.my.id/blog/controlled-experiment-product-growth.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/controlled-experiment-product-growth.html</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0700</pubDate>
       <category>Product Growth</category>
       <description>How scientific rigor from Food Science and Quality Control translates into structured A/B testing, direct customer feedback loops, and +40% engagement growth at OXO.</description>
     </item>
     <item>
       <title>Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel for Funnel Decisions</title>
-      <link>https://pandooat.github.io/profile-2026/blog/sql-ga4-mixpanel-product-funnel.html</link>
-      <guid isPermaLink="true">https://pandooat.github.io/profile-2026/blog/sql-ga4-mixpanel-product-funnel.html</guid>
+      <link>https://pandupramana.my.id/blog/sql-ga4-mixpanel-product-funnel.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/sql-ga4-mixpanel-product-funnel.html</guid>
       <pubDate>Fri, 20 Nov 2026 08:00:00 +0700</pubDate>
       <category>Data Analytics &amp; BI</category>
       <description>A practical Data Analyst and Product Manager framework for event taxonomy, SQL cohort modeling, GA4 acquisition tracking, and Mixpanel funnel diagnostics.</description>
     </item>
     <item>
       <title>From Food Science &amp; Quality Control in Japan to Data Analytics &amp; Product Management</title>
-      <link>https://pandooat.github.io/profile-2026/blog/food-science-japan-qc-to-data-pm.html</link>
-      <guid isPermaLink="true">https://pandooat.github.io/profile-2026/blog/food-science-japan-qc-to-data-pm.html</guid>
+      <link>https://pandupramana.my.id/blog/food-science-japan-qc-to-data-pm.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/food-science-japan-qc-to-data-pm.html</guid>
       <pubDate>Tue, 10 Nov 2026 08:00:00 +0700</pubDate>
       <category>Career &amp; Craft</category>
-      <description>How B.Sc. Food Science at UNS, a 10% QA defect reduction at PT Wijaya Pangan Utama, and 10 months of Quality Control in Japan built data and product execution rigor.</description>
+      <description>How a B.Sc. in Food Science, -10% defect reduction, and 10 months of Quality Control at Hanamaruki in Japan built a data and product discipline.</description>
     </item>
     <item>
       <title>Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps</title>
-      <link>https://pandooat.github.io/profile-2026/blog/voice-of-customer-to-roadmap.html</link>
-      <guid isPermaLink="true">https://pandooat.github.io/profile-2026/blog/voice-of-customer-to-roadmap.html</guid>
+      <link>https://pandupramana.my.id/blog/voice-of-customer-to-roadmap.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/voice-of-customer-to-roadmap.html</guid>
       <pubDate>Thu, 15 Oct 2026 08:00:00 +0700</pubDate>
       <category>Product Discovery</category>
-      <description>Lessons from OXO and Cryptonus Indonesia on pairing qualitative user pain points with funnel metrics to build high-retention product roadmaps.</description>
+      <description>Lessons from OXO and Cryptonus Indonesia on combining direct customer discovery with funnel data to prioritize features that drive lasting retention.</description>
     </item>
   </channel>
 </rss>

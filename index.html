@@ -11,7 +11,7 @@
     <meta name="author" content="Pandu Pramana Atmaja">
     <meta name="keywords" content="Data Analyst, Product Manager, Pandu Pramana Atmaja, SQL, GA4, Mixpanel, Google Business Intelligence, A/B Testing, Funnel Optimization, Product Analytics, KPI Dashboard">
     <meta name="theme-color" content="#010102">
-    <link rel="canonical" href="https://pandooat.github.io/profile-2026/">
+    <link rel="canonical" href="https://pandupramana.my.id/">
     <link rel="alternate" type="application/rss+xml" title="Pandu Pramana — Data Analytics &amp; Product Management RSS" href="rss.xml">
     <link rel="manifest" href="site.webmanifest">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -23,18 +23,18 @@
         content="See how I combine SQL, GA4, Mixpanel, and Google BI with structured A/B testing and technical QA to drive measurable growth—including +40% engagement at OXO.">
     <meta property="og:site_name" content="Pandu Pramana Atmaja">
     <meta property="og:locale" content="en_US">
-    <meta property="og:image" content="https://pandooat.github.io/profile-2026/assets/images/pandu-oxo-growth.webp">
+    <meta property="og:image" content="https://pandupramana.my.id/assets/images/pandu-oxo-growth.webp">
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="720">
     <meta property="og:image:alt" content="Pandu Pramana Atmaja Data Analyst and Product Manager portfolio and OXO +40% engagement case study">
-    <meta property="og:url" content="https://pandooat.github.io/profile-2026/">
+    <meta property="og:url" content="https://pandupramana.my.id/">
 
     <!-- Twitter Card (Distinct Social Copy) -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pandu Pramana | Data Analyst &amp; Product Manager">
     <meta name="twitter:description"
         content="SQL, GA4, Mixpanel, Google BI &amp; A/B experimentation. From -10% QA defects and Japan QC to +40% engagement growth at OXO.">
-    <meta name="twitter:image" content="https://pandooat.github.io/profile-2026/assets/images/pandu-oxo-growth.webp">
+    <meta name="twitter:image" content="https://pandupramana.my.id/assets/images/pandu-oxo-growth.webp">
     <meta name="twitter:image:alt" content="Pandu Pramana Atmaja Data Analyst and Product Manager portfolio preview">
     <!-- Favicon -->
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -71,20 +71,20 @@
         "@graph": [
             {
                 "@type": "WebSite",
-                "@id": "https://pandooat.github.io/profile-2026/#website",
-                "url": "https://pandooat.github.io/profile-2026/",
+                "@id": "https://pandupramana.my.id/#website",
+                "url": "https://pandupramana.my.id/",
                 "name": "Pandu Pramana Atmaja — Data Analyst & Product Manager",
                 "description": "Portfolio, verified case studies, and practical essays on Data Analytics (SQL, GA4, Mixpanel, Google BI), A/B testing, and Product Management.",
                 "inLanguage": "en",
-                "publisher": { "@id": "https://pandooat.github.io/profile-2026/#person" }
+                "publisher": { "@id": "https://pandupramana.my.id/#person" }
             },
             {
                 "@type": "Person",
-                "@id": "https://pandooat.github.io/profile-2026/#person",
+                "@id": "https://pandupramana.my.id/#person",
                 "name": "Pandu Pramana Atmaja",
                 "alternateName": "Pandu Pramana",
                 "jobTitle": "Data Analyst & Product Manager",
-                "url": "https://pandooat.github.io/profile-2026/",
+                "url": "https://pandupramana.my.id/",
                 "email": "mailto:apandoop@gmail.com",
                 "nationality": "Indonesia",
                 "address": {
@@ -123,7 +123,7 @@
             },
             {
                 "@type": "FAQPage",
-                "@id": "https://pandooat.github.io/profile-2026/#faq",
+                "@id": "https://pandupramana.my.id/#faq",
                 "mainEntity": [
                     {
                         "@type": "Question",
@@ -163,6 +163,7 @@
     }
     </script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/site-shell.css">
 </head>
 
 <body class="js-loading">
@@ -363,9 +364,10 @@
             <div class="nav-divider" aria-hidden="true"></div>
 
             <!-- Bilingual EN / ID Toggle -->
-            <button type="button" data-lang-toggle aria-label="Switch language English / Indonesian" title="Toggle EN / ID" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#ffffff;font-family:ui-monospace,monospace;font-size:11px;cursor:pointer;">
-                <span class="lang-en">EN</span><span style="opacity:0.35;">/</span><span class="lang-id" style="opacity:0.45;">ID</span>
-            </button>
+            <div class="lang-switch" role="group" aria-label="Language / Bahasa" style="height:30px;padding:2px;">
+                <button type="button" data-lang-set="en" aria-pressed="true" title="English" style="height:24px;min-width:30px;padding:0 8px;">EN</button>
+                <button type="button" data-lang-set="id" aria-pressed="false" title="Bahasa Indonesia" style="height:24px;min-width:30px;padding:0 8px;">ID</button>
+            </div>
         </div>
     </header>
 
@@ -2283,7 +2285,7 @@
                     name: name,
                     email: email,
                     message: message,
-                    _subject: 'Portfolio Inquiry from ' + name + ' (pandooat.github.io/profile-2026)'
+                    _subject: 'Portfolio Inquiry from ' + name + ' (pandupramana.my.id)'
                 })
             }).then(function (r) { return r.json(); }).then(function (data) {
                 if (data && (data.success === 'true' || data.success === true)) {

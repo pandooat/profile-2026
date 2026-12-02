@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mom Test — Interactive Book Mindmap | Pandu Pramana</title>
+    <meta name="description" content="Interactive collapsible mindmap of The Mom Test by Rob Fitzpatrick — key concepts summarized by Pandu Pramana Atmaja.">
+    <meta name="author" content="Pandu Pramana Atmaja">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://pandupramana.my.id/blog/mindmaps/the-mom-test.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The Mom Test — Interactive Book Mindmap">
+    <meta property="og:description" content="Explore key takeaways from The Mom Test (Rob Fitzpatrick) as an interactive mindmap.">
+    <meta property="og:url" content="https://pandupramana.my.id/blog/mindmaps/the-mom-test.html">
+    <meta property="og:image" content="https://pandupramana.my.id/assets/images/blog-ebook-mom-test.webp">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="../../assets/images/favicon-48x48.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/site-shell.css">
+    <style>
+        html, body { background: #010102; color: #fff; margin: 0; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .mm-wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 16px 24px 64px; box-sizing: border-box; }
+        @media (min-width: 768px) { .mm-wrap { padding-left: 48px; padding-right: 48px; } }
+        .mm-hero { margin: 8px 0 20px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+        .mm-kicker { font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #fbbf24; margin-bottom: 8px; }
+        .mm-hero h1 { font-family: 'Helvetica Neue', 'Sora', sans-serif; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin: 0 0 6px; letter-spacing: -.02em; }
+        .mm-sub { color: #a1a1aa; font-size: 14px; margin: 0; }
+        .mm-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .mm-btn { height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #e4e4e7; font: 500 12px/1 ui-monospace, Menlo, monospace; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .mm-btn:hover, .mm-btn:focus-visible { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.09); color: #fff; outline: none; }
+        .mm-btn.is-primary { background: #fff; color: #050505; border-color: #fff; font-weight: 700; }
+        .mm-canvas { position: relative; width: 100%; overflow: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: radial-gradient(circle at 18% 50%, rgba(251,191,36,.08), transparent 45%), #06080d; min-height: 460px; }
+        #mm-svg { display: block; min-width: 100%; height: auto; }
+        .mm-node { cursor: pointer; }
+        .mm-node:focus-visible rect { stroke: #fff; stroke-width: 2.2; }
+        .mm-hint { font: 11.5px/1.5 ui-monospace, Menlo, monospace; color: #71717a; margin-top: 10px; }
+        .mm-outline { margin-top: 28px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); }
+        .mm-outline summary { cursor: pointer; font-weight: 600; font-size: 14px; color: #f4f4f5; }
+        .mm-outline ul { margin: 10px 0 0; padding-left: 20px; color: #a1a1aa; font-size: 13.5px; line-height: 1.7; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a href="../book-note-the-mom-test.html" class="hdr-back" aria-label="Read the book note">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
+            <span>Read the book note</span>
+        </a>
+        <div class="header-actions">
+            <div class="header-group">
+                <a href="../../resume/index.html" class="hdr-btn" data-track="nav_resume" title="ATS Resume &amp; PDF CV" aria-label="Resume and CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="hdr-label">CV</span></a>
+                <a href="../../rss.xml" class="hdr-btn" title="Subscribe via RSS" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg><span class="hdr-label">RSS</span></a>
+            </div>
+            <span class="header-sep" aria-hidden="true"></span>
+            <div class="header-group">
+                <a href="mailto:apandoop@gmail.com" class="hdr-btn hdr-icon" aria-label="Email Pandu Pramana" title="Email" data-track="header_email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+                <a href="https://www.linkedin.com/in/pandupramana/" target="_blank" rel="noopener noreferrer" class="hdr-btn hdr-icon" aria-label="LinkedIn Profile" title="LinkedIn" data-track="header_linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+            </div>
+            <span class="header-sep" aria-hidden="true"></span>
+            <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+                <button type="button" data-lang-set="en" aria-pressed="true" title="English">EN</button>
+                <button type="button" data-lang-set="id" aria-pressed="false" title="Bahasa Indonesia">ID</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mm-wrap">
+        <div class="mm-hero">
+            <div>
+                <div class="mm-kicker">Interactive Book Mindmap &middot; Ebook Notes</div>
+                <h1>The Mom Test</h1>
+                <p class="mm-sub">By Rob Fitzpatrick &bull; Original paraphrased structure by Pandu Pramana Atmaja</p>
+            </div>
+            <a href="../index.html?topic=ebook" class="mm-btn">All Ebook Notes &rarr;</a>
+        </div>
+
+        <div class="mm-toolbar" role="toolbar" aria-label="Mindmap controls">
+            <button type="button" class="mm-btn" id="btn-expand">Expand All</button>
+            <button type="button" class="mm-btn" id="btn-collapse">Collapse Branches</button>
+            <button type="button" class="mm-btn" id="btn-zoom-in">Zoom +</button>
+            <button type="button" class="mm-btn" id="btn-zoom-out">Zoom &minus;</button>
+            <button type="button" class="mm-btn" id="btn-reset">Reset</button>
+            <button type="button" class="mm-btn is-primary" id="btn-download">Download PNG</button>
+        </div>
+
+        <div class="mm-canvas" id="mm-canvas">
+            <svg id="mm-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mindmap of The Mom Test"></svg>
+        </div>
+        <p class="mm-hint">Tip: Click any branch node (or Tab + Enter) to expand or collapse its children. Scroll horizontally on smaller screens.</p>
+
+        <details class="mm-outline">
+            <summary>Text Outline (Accessible &amp; Printable View)</summary>
+            <ul><li><strong>The Mom Test</strong><ul><li><strong>Three rules</strong><ul><li>Talk about their life, not your idea</li><li>Past specifics over future opinions</li><li>Talk less, listen more</li></ul></li><li><strong>Bad data</strong><ul><li><strong>Compliments</strong><ul><li>Thank them, steer back to facts</li></ul></li><li><strong>Fluff</strong><ul><li>Generic claims</li><li>Hypotheticals: 'I would...'</li></ul></li><li><strong>Ideas</strong><ul><li>Ask why they want it</li></ul></li></ul></li><li><strong>Good questions</strong><ul><li>Talk me through the last time...</li><li>What else have you tried?</li><li>What does this cost you?</li><li>Why does that matter?</li></ul></li><li><strong>Commitment &amp; advancement</strong><ul><li>Time</li><li>Reputation: an introduction</li><li>Money: a pre-order</li><li>No next step = a polite no</li></ul></li><li><strong>Apply it</strong><ul><li>Pair interviews with funnel data</li><li>Write down what you learned</li><li>Share notes with the team</li></ul></li></ul></li></ul>
+        </details>
+    </main>
+
+    <script>
+    (function () {
+        var TREE = {"t":"The Mom Test","c":[{"t":"Three rules","c":[{"t":"Talk about their life, not your idea"},{"t":"Past specifics over future opinions"},{"t":"Talk less, listen more"}]},{"t":"Bad data","c":[{"t":"Compliments","c":[{"t":"Thank them, steer back to facts"}]},{"t":"Fluff","c":[{"t":"Generic claims"},{"t":"Hypotheticals: 'I would...'"}]},{"t":"Ideas","c":[{"t":"Ask why they want it"}]}]},{"t":"Good questions","c":[{"t":"Talk me through the last time..."},{"t":"What else have you tried?"},{"t":"What does this cost you?"},{"t":"Why does that matter?"}]},{"t":"Commitment & advancement","c":[{"t":"Time"},{"t":"Reputation: an introduction"},{"t":"Money: a pre-order"},{"t":"No next step = a polite no"}]},{"t":"Apply it","c":[{"t":"Pair interviews with funnel data"},{"t":"Write down what you learned"},{"t":"Share notes with the team"}]}]};
+        var COLORS = ["#fbbf24", "#34d399", "#38bdf8", "#c084fc", "#fb7185", "#fb923c"];
+        var collapsed = {};
+        var scale = 1;
+        var svg = document.getElementById("mm-svg");
+
+        function assignIds(node, path, branchIdx) {
+            node._id = path;
+            node._branch = branchIdx;
+            if (node.c) node.c.forEach(function (ch, i) {
+                assignIds(ch, path + "." + i, branchIdx < 0 ? i : branchIdx);
+            });
+        }
+        assignIds(TREE, "0", -1);
+
+        function nodeWidth(text, depth) {
+            var charW = depth === 0 ? 9.5 : 7.4;
+            return Math.max(depth === 0 ? 170 : 140, Math.min(310, Math.ceil(text.length * charW + 34)));
+        }
+
+        function layout(node, depth, x) {
+            var w = nodeWidth(node.t, depth);
+            var h = depth === 0 ? 44 : 34;
+            var kids = (node.c && !collapsed[node._id]) ? node.c : [];
+            var gapX = depth === 0 ? 58 : 44;
+            var gapY = 14;
+            if (!kids.length) {
+                return { node: node, depth: depth, x: x, y: 0, w: w, h: h, subtreeH: h, children: [] };
+            }
+            var laid = kids.map(function (k) { return layout(k, depth + 1, x + w + gapX); });
+            var totalH = laid.reduce(function (acc, c) { return acc + c.subtreeH; }, 0) + gapY * (laid.length - 1);
+            return { node: node, depth: depth, x: x, y: 0, w: w, h: h, subtreeH: Math.max(h, totalH), children: laid };
+        }
+
+        function placeY(item, topY) {
+            if (!item.children.length) {
+                item.y = topY + (item.subtreeH - item.h) / 2;
+                return;
+            }
+            var cur = topY;
+            item.children.forEach(function (ch) {
+                placeY(ch, cur);
+                cur += ch.subtreeH + 14;
+            });
+            var first = item.children[0];
+            var last = item.children[item.children.length - 1];
+            item.y = (first.y + last.y + last.h) / 2 - item.h / 2;
+        }
+
+        function maxRight(item) {
+            var m = item.x + item.w;
+            item.children.forEach(function (c) { m = Math.max(m, maxRight(c)); });
+            return m;
+        }
+
+        function el(tag, attrs, text) {
+            var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+            Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+            if (text !== undefined) n.textContent = text;
+            return n;
+        }
+
+        function render() {
+            var pad = 32;
+            var rootLayout = layout(TREE, 0, pad);
+            placeY(rootLayout, pad);
+            var W = maxRight(rootLayout) + pad;
+            var H = rootLayout.subtreeH + pad * 2;
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+            svg.setAttribute("width", Math.round(W * scale));
+            svg.setAttribute("height", Math.round(H * scale));
+            svg.innerHTML = "";
+
+            svg.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#06080d" }));
+            var gLinks = el("g", { fill: "none", "stroke-width": 1.7 });
+            var gNodes = el("g", {});
+            svg.appendChild(gLinks);
+            svg.appendChild(gNodes);
+
+            function draw(item) {
+                var color = item.depth === 0 ? "#fbbf24" : COLORS[item.node._branch % COLORS.length];
+                item.children.forEach(function (ch) {
+                    var x1 = item.x + item.w;
+                    var y1 = item.y + item.h / 2;
+                    var x2 = ch.x;
+                    var y2 = ch.y + ch.h / 2;
+                    var mx = (x1 + x2) / 2;
+                    gLinks.appendChild(el("path", {
+                        d: "M" + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2,
+                        stroke: color,
+                        "stroke-opacity": item.depth === 0 ? "0.65" : "0.42"
+                    }));
+                    draw(ch);
+                });
+
+                var hasKids = !!(item.node.c && item.node.c.length);
+                var isCol = !!collapsed[item.node._id];
+                var g = el("g", {
+                    class: "mm-node",
+                    tabindex: hasKids ? "0" : "-1",
+                    role: hasKids ? "button" : "presentation",
+                    "aria-expanded": hasKids ? String(!isCol) : undefined
+                });
+                if (!hasKids) g.removeAttribute("aria-expanded");
+
+                g.appendChild(el("rect", {
+                    x: item.x, y: item.y, width: item.w, height: item.h,
+                    rx: item.depth === 0 ? 12 : 9,
+                    fill: item.depth === 0 ? "#fbbf24" : (item.depth === 1 ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.035)"),
+                    stroke: color,
+                    "stroke-opacity": item.depth === 0 ? "1" : (item.depth === 1 ? "0.7" : "0.35"),
+                    "stroke-width": item.depth === 0 ? 0 : 1.2
+                }));
+
+                var label = item.node.t + (hasKids && isCol ? " (+" + item.node.c.length + ")" : "");
+                g.appendChild(el("text", {
+                    x: item.x + 14,
+                    y: item.y + item.h / 2 + 4.5,
+                    fill: item.depth === 0 ? "#050505" : "#f4f4f5",
+                    "font-family": item.depth === 0 ? "Sora, Inter, sans-serif" : "Inter, sans-serif",
+                    "font-size": item.depth === 0 ? "15" : "12.5",
+                    "font-weight": item.depth <= 1 ? "700" : "500"
+                }, label));
+
+                if (hasKids && item.depth > 0) {
+                    var toggle = function () {
+                        collapsed[item.node._id] = !collapsed[item.node._id];
+                        render();
+                    };
+                    g.addEventListener("click", toggle);
+                    g.addEventListener("keydown", function (e) {
+                        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+                    });
+                }
+                gNodes.appendChild(g);
+            }
+            draw(rootLayout);
+        }
+
+        document.getElementById("btn-expand").onclick = function () { collapsed = {}; render(); };
+        document.getElementById("btn-collapse").onclick = function () {
+            collapsed = {};
+            if (TREE.c) TREE.c.forEach(function (b) { collapsed[b._id] = true; });
+            render();
+        };
+        document.getElementById("btn-zoom-in").onclick = function () { scale = Math.min(1.8, +(scale + 0.15).toFixed(2)); render(); };
+        document.getElementById("btn-zoom-out").onclick = function () { scale = Math.max(0.6, +(scale - 0.15).toFixed(2)); render(); };
+        document.getElementById("btn-reset").onclick = function () { collapsed = {}; scale = 1; render(); };
+        document.getElementById("btn-download").onclick = function () {
+            var clone = svg.cloneNode(true);
+            var vb = svg.getAttribute("viewBox").split(" ").map(Number);
+            clone.setAttribute("width", vb[2] * 2);
+            clone.setAttribute("height", vb[3] * 2);
+            var xml = new XMLSerializer().serializeToString(clone);
+            var url = URL.createObjectURL(new Blob([xml], { type: "image/svg+xml;charset=utf-8" }));
+            var img = new Image();
+            img.onload = function () {
+                var c = document.createElement("canvas");
+                c.width = vb[2] * 2; c.height = vb[3] * 2;
+                var ctx = c.getContext("2d");
+                ctx.fillStyle = "#06080d";
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.drawImage(img, 0, 0);
+                URL.revokeObjectURL(url);
+                var a = document.createElement("a");
+                a.download = "the-mom-test-mindmap.png";
+                a.href = c.toDataURL("image/png");
+                a.click();
+            };
+            img.src = url;
+        };
+
+        render();
+    })();
+    </script>
+    <script src="../../assets/js/analytics.js" defer></script>
+    <script src="../../assets/js/i18n-toggle.js" defer></script>
+</body>
+</html>
