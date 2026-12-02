@@ -190,13 +190,18 @@
                 </button>
                 <a href="index.html" class="btn-back" aria-label="Back to Blog">
                     <svg class="btn-back-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
-                    <span>Back to Blog</span>
+                    <span data-i18n="article.back">Back to Blog</span>
                 </a>
             </div>
             <div class="header-right">
                 <div class="hdr-group">
                     <a href="mailto:apandoop@gmail.com" class="hdr-pill hdr-pill--icon" aria-label="Email Pandu Pramana" title="Email" data-track="header_email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
                     <a href="https://www.linkedin.com/in/pandupramana/" class="hdr-pill hdr-pill--icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" data-track="header_linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                </div>
+                <span class="hdr-sep" aria-hidden="true"></span>
+                <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+                    <button type="button" data-lang-set="en" aria-pressed="true" title="English">EN</button>
+                    <button type="button" data-lang-set="id" aria-pressed="false" title="Bahasa Indonesia">ID</button>
                 </div>
             </div>
         </div>
@@ -211,7 +216,7 @@
             </div>
             <div class="sidebar-divider" aria-hidden="true"></div>
             <nav class="sidebar-group toc-group" aria-label="On this page">
-                <span class="sidebar-group-label">On This Page &middot; Daftar Isi</span>
+                <span class="sidebar-group-label" data-i18n="article.toc">On This Page &middot; Daftar Isi</span>
                 <ul class="toc-list">
                     <li><a class="toc-link" href="#what-are-llm-evaluations-ai-evals">What Are LLM Evaluations (AI Evals)?</a></li>
                     <li><a class="toc-link" href="#why-vibe-checking-demos-fails-in-production">Why Vibe-Checking Demos Fails in Production</a></li>
@@ -248,7 +253,7 @@
             <article class="typeset typeset-docs article-measure">
                 <blockquote class="geo-tldr not-typeset">
                     <div class="geo-tldr-label">TL;DR &middot; Direct Answer</div>
-                    <p><dfn>LLM evaluation (AI evals)</dfn> is the systematic practice of testing an AI feature against a versioned golden dataset before and after every prompt, retrieval, or model change. Tracking quality rubrics alongside cost per request and p95 latency turns unpredictable demos into production software you can iterate on safely.</p>
+                    <p class="geo-tldr-body"><dfn>LLM evaluation (AI evals)</dfn> is the systematic practice of testing an AI feature against a versioned golden dataset before and after every prompt, retrieval, or model change. Tracking quality rubrics alongside cost per request and p95 latency turns unpredictable demos into production software you can iterate on safely.</p>
                 </blockquote>
 
                 <div class="evidence-block not-typeset">
@@ -256,6 +261,7 @@
                         <img src="../assets/images/blog-ai-engineer.webp" alt="Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist">
                     </div>
                 </div>
+                <div id="article-content-flow" class="typeset typeset-docs article-measure">
 <h2 id="what-are-llm-evaluations-ai-evals">What Are LLM Evaluations (AI Evals)?</h2>
 <p><dfn>LLM evaluations</dfn> are automated and human-calibrated test suites that measure how accurately, safely, cheaply, and quickly a language-model feature performs across a fixed set of representative inputs. Because large language models are non-deterministic—and small edits to prompts, system instructions, or retrieval pipelines can cause silent regressions—evals act as the regression test suite for AI engineering.</p>
 
@@ -412,9 +418,10 @@
         <li>Combine this engineering discipline with product experimentation (<a href="data-science-for-product-teams.html">Where Data Science Actually Helps a Product Team</a>) to verify offline eval wins translate into real user retention.</li>
     </ul>
 </div>
+                </div>
 
                 <div class="geo-author-card not-typeset">
-                    <div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>
+                    <div><span data-i18n="article.writtenby">Written by</span> <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>
                     <div>Published <time datetime="2026-12-02">Dec 2, 2026</time> &bull; Updated <time datetime="2026-12-02">Dec 2, 2026</time></div>
                 </div>
             </article>
@@ -427,6 +434,8 @@
     </div>
 
     <script src="../assets/js/docs-shell.js"></script>
+    <script src="../assets/js/articles-id/ai-evals-for-llm-features.js" defer></script>
+    <script src="../assets/js/i18n-toggle.js" defer></script>
     <script src="../assets/js/analytics.js" defer></script>
 </body>
 </html>

@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE, CATEGORIES, POSTS, CONTENT, LEGACY_EXTRA_FAQS, MINDMAPS } from "./blog-data.mjs";
+import { ARTICLES_ID } from "./blog-data-id.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OLD_ORIGIN = "https://pandooat.github.io/profile-2026";
@@ -118,13 +119,18 @@ function articleTopHeader() {
                 </button>
                 <a href="index.html" class="btn-back" aria-label="Back to Blog">
                     <svg class="btn-back-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
-                    <span>Back to Blog</span>
+                    <span data-i18n="article.back">Back to Blog</span>
                 </a>
             </div>
             <div class="header-right">
                 <div class="hdr-group">
                     <a href="mailto:apandoop@gmail.com" class="hdr-pill hdr-pill--icon" aria-label="Email Pandu Pramana" title="Email" data-track="header_email">${icons.mail}</a>
                     <a href="https://www.linkedin.com/in/pandupramana/" class="hdr-pill hdr-pill--icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" data-track="header_linkedin">${icons.li}</a>
+                </div>
+                <span class="hdr-sep" aria-hidden="true"></span>
+                <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+                    <button type="button" data-lang-set="en" aria-pressed="true" title="English">EN</button>
+                    <button type="button" data-lang-set="id" aria-pressed="false" title="Bahasa Indonesia">ID</button>
                 </div>
             </div>
         </div>
@@ -206,7 +212,7 @@ function renderSidebar(post, tocItems) {
   const tocHtml = tocItems.length
     ? `            <div class="sidebar-divider" aria-hidden="true"></div>
             <nav class="sidebar-group toc-group" aria-label="On this page">
-                <span class="sidebar-group-label">On This Page &middot; Daftar Isi</span>
+                <span class="sidebar-group-label" data-i18n="article.toc">On This Page &middot; Daftar Isi</span>
                 <ul class="toc-list">
 ${tocItems
   .map((item) => {
@@ -286,9 +292,10 @@ ${faqHtml}
     combinedBody = combinedBody + "\n" + faqBlock;
   }
 
+  const { html: flowWithIds, toc } = injectHeadingIdsAndExtractToc(combinedBody);
   const rawArticleInner = `                <blockquote class="geo-tldr not-typeset">
                     <div class="geo-tldr-label">TL;DR &middot; Direct Answer</div>
-                    <p>${c.tldr}</p>
+                    <p class="geo-tldr-body">${c.tldr}</p>
                 </blockquote>
 ${bookBanner}
                 <div class="evidence-block not-typeset">
@@ -296,9 +303,11 @@ ${bookBanner}
                         <img src="../${p.image}" alt="${esc(p.title)}">
                     </div>
                 </div>
-${combinedBody}`;
+                <div id="article-content-flow" class="typeset typeset-docs article-measure">
+${flowWithIds}
+                </div>`;
 
-  const { html: articleWithIds, toc } = injectHeadingIdsAndExtractToc(rawArticleInner);
+  const articleWithIds = rawArticleInner;
   const words = countWords(articleWithIds);
 
   const graph = [
@@ -423,7 +432,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 ${articleWithIds}
 
                 <div class="geo-author-card not-typeset">
-                    <div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>
+                    <div><span data-i18n="article.writtenby">Written by</span> <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>
                     <div>Published <time datetime="${p.date}">${fmtDate(p.date)}</time> &bull; Updated <time datetime="${TODAY}">${fmtDate(TODAY)}</time></div>
                 </div>
             </article>
@@ -433,6 +442,8 @@ ${articleWithIds}
     </div>
 
     <script src="../assets/js/docs-shell.js"></script>
+    <script src="../assets/js/articles-id/${p.slug}.js" defer></script>
+    <script src="../assets/js/i18n-toggle.js" defer></script>
     <script src="../assets/js/analytics.js" defer></script>
 </body>
 </html>
@@ -500,24 +511,89 @@ function updateLegacyPost(p, idx) {
     );
   }
 
-  // 4. Inject heading IDs inside <article> and build Daftar Isi TOC
+  // 4. Wrap body+FAQ in #article-content-flow (idempotent), inject heading IDs, build Daftar Isi TOC
   let toc = [];
   html = html.replace(/(<article[^>]*>)([\s\S]*?)(<\/article>)/i, (_, open, inner, close) => {
-    const res = injectHeadingIdsAndExtractToc(inner);
+    let wrapped = inner;
+    if (!wrapped.includes('id="article-content-flow"')) {
+      wrapped = wrapped.replace(
+        /(<div class="evidence-block[\s\S]*?<\/div>\s*<\/div>)([\s\S]*?)(<div class="geo-author-card)/i,
+        (_, ev, middle, author) => `${ev}\n                <div id="article-content-flow" class="typeset typeset-docs article-measure">\n${middle.trim()}\n                </div>\n\n                ${author}`
+      );
+    }
+    const res = injectHeadingIdsAndExtractToc(wrapped);
     toc = res.toc;
     return `${open}${res.html}${close}`;
   });
 
-  // 5. Replace sidebar (same-category + TOC), author bio text, and pagination
+  // 5. Replace sidebar (same-category + TOC), author bio text, scripts, and pagination
   html = html.replace(/<aside class="docs-sidebar"[\s\S]*?<\/aside>/, renderSidebar(p, toc));
   html = html.replace(
-    /<div>Written by <a href="\.\.\/about\/index\.html" rel="author"><strong>Pandu Pramana Atmaja<\/strong><\/a>[\s\S]*?<\/div>/,
-    `<div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>`
+    /<div>(?:<span data-i18n="article\.writtenby">)?Written by(?:<\/span>)? <a href="\.\.\/about\/index\.html" rel="author"><strong>Pandu Pramana Atmaja<\/strong><\/a>[\s\S]*?<\/div>/,
+    `<div><span data-i18n="article.writtenby">Written by</span> <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>`
   );
   html = html.replace(/<nav class="doc-bottom-nav"[\s\S]*?<\/nav>/, renderPagination(idx));
+  if (!html.includes(`articles-id/${p.slug}.js`)) {
+    html = html.replace(
+      /<script src="\.\.\/assets\/js\/docs-shell\.js"><\/script>/,
+      `<script src="../assets/js/docs-shell.js"></script>\n    <script src="../assets/js/articles-id/${p.slug}.js" defer></script>\n    <script src="../assets/js/i18n-toggle.js" defer></script>`
+    );
+  }
 
   fs.writeFileSync(file, html, "utf8");
-  console.log(`updated legacy post blog/${p.slug}.html (same-category sidebar + ${toc.length} TOC items + 5 FAQs)`);
+  console.log(`updated legacy post blog/${p.slug}.html (same-category sidebar + ${toc.length} TOC items + 5 FAQs + EN/ID)`);
+}
+
+function writeArticleIdBundles() {
+  const dir = path.join(root, "assets/js/articles-id");
+  fs.mkdirSync(dir, { recursive: true });
+  for (const p of POSTS) {
+    const idData = ARTICLES_ID[p.slug];
+    if (!idData) continue;
+
+    const faqItemsHtml = (idData.faqs || [])
+      .map(
+        (f) => `                    <details class="geo-faq-item">
+                        <summary>${esc(f.q)}</summary>
+                        <p>${esc(f.a)}</p>
+                    </details>`
+      )
+      .join("\n");
+
+    const faqSectionHtml = `                <section class="geo-faq-section not-typeset" aria-label="Pertanyaan yang Sering Diajukan">
+                    <h2 id="frequently-asked-questions">Pertanyaan yang Sering Diajukan</h2>
+                    <div class="geo-faq-list">
+${faqItemsHtml}
+                    </div>
+                </section>`;
+
+    const flowHtml = [idData.body.trim(), faqSectionHtml, (idData.conclusion || "").trim()]
+      .filter(Boolean)
+      .join("\n\n");
+
+    // Extract id -> Indonesian heading text map for the sidebar TOC
+    const tocLabels = {};
+    const hRe = /<h[23][^>]*\bid=["']([^"']+)["'][^>]*>([\s\S]*?)<\/h[23]>/gi;
+    let m;
+    while ((m = hRe.exec(flowHtml))) {
+      tocLabels[m[1]] = stripTags(m[2]);
+    }
+
+    const payload = {
+      title: p.titleId || p.title,
+      subtitle: p.summaryId || p.summary,
+      catLabel: idData.catLabel,
+      tldrLabel: idData.tldrLabel,
+      tldr: idData.tldr,
+      ...(idData.bookBannerLabel ? { bookBannerLabel: idData.bookBannerLabel } : {}),
+      ...(idData.bookBannerHtml ? { bookBannerHtml: idData.bookBannerHtml } : {}),
+      flowHtml,
+      tocLabels,
+    };
+    const out = `/* Auto-generated Bahasa Indonesia article bundle for ${p.slug} */\nwindow.PANDU_ARTICLE_ID = ${JSON.stringify(payload)};\n`;
+    fs.writeFileSync(path.join(dir, `${p.slug}.js`), out, "utf8");
+  }
+  console.log(`wrote ${Object.keys(ARTICLES_ID).length} Indonesian article bundles in assets/js/articles-id/`);
 }
 
 function writePosts() {
@@ -1192,6 +1268,7 @@ Sitemap: ${SITE}/sitemap.xml
 }
 
 writeI18nBlog();
+writeArticleIdBundles();
 writePosts();
 writeMindmaps();
 writeTemplates();

@@ -43,18 +43,17 @@
         });
     }
 
-    // Table of Contents (Daftar Isi) scrollspy
-    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link[href^="#"]'));
-    if (tocLinks.length) {
-        var map = {};
+    // Table of Contents (Daftar Isi) scrollspy (re-bindable after EN/ID DOM swap)
+    var activeObserver = null;
+    function bindTocScrollspy() {
+        if (activeObserver) { activeObserver.disconnect(); activeObserver = null; }
+        var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link[href^="#"]'));
+        if (!tocLinks.length) return;
         var headings = [];
         tocLinks.forEach(function (a) {
             var id = a.getAttribute('href').slice(1);
             var target = document.getElementById(id);
-            if (target) {
-                map[id] = a;
-                headings.push(target);
-            }
+            if (target) headings.push(target);
         });
 
         function setActive(id) {
@@ -69,23 +68,28 @@
         if (headings.length) {
             setActive(headings[0].id);
             if ('IntersectionObserver' in window) {
-                var io = new IntersectionObserver(function (entries) {
+                activeObserver = new IntersectionObserver(function (entries) {
                     var visible = entries.filter(function (e) { return e.isIntersecting; });
                     if (visible.length) {
                         visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
                         setActive(visible[0].target.id);
                     }
                 }, { rootMargin: '-76px 0px -65% 0px', threshold: 0 });
-                headings.forEach(function (h) { io.observe(h); });
+                headings.forEach(function (h) { activeObserver.observe(h); });
             }
 
             tocLinks.forEach(function (a) {
-                a.addEventListener('click', function () {
-                    setActive(a.getAttribute('href').slice(1));
-                });
+                if (!a.dataset.tocBound) {
+                    a.dataset.tocBound = '1';
+                    a.addEventListener('click', function () {
+                        setActive(a.getAttribute('href').slice(1));
+                    });
+                }
             });
         }
     }
+    window.refreshTocScrollspy = bindTocScrollspy;
+    bindTocScrollspy();
 })();
 
 function copyCode(btn) {
