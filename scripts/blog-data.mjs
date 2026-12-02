@@ -18,7 +18,6 @@ export const POSTS = [
   {
     slug: "book-note-the-mom-test",
     generated: true,
-    featured: true,
     category: "ebook",
     title: "Book Note: The Mom Test — Ask Better Questions, Get Honest Answers",
     titleId: "Catatan Buku: The Mom Test — Bertanya Lebih Baik, Dapat Jawaban Jujur",
