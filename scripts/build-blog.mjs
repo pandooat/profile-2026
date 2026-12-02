@@ -123,11 +123,6 @@ function articleTopHeader() {
             </div>
             <div class="header-right">
                 <div class="hdr-group">
-                    <a href="../resume/index.html" class="hdr-pill" data-track="nav_resume" title="ATS Resume &amp; PDF CV">${icons.cv}<span>CV</span></a>
-                    <a href="../rss.xml" class="hdr-pill" title="Subscribe via RSS">${icons.rss}<span>RSS</span></a>
-                </div>
-                <span class="hdr-sep" aria-hidden="true"></span>
-                <div class="hdr-group">
                     <a href="mailto:apandoop@gmail.com" class="hdr-pill hdr-pill--icon" aria-label="Email Pandu Pramana" title="Email" data-track="header_email">${icons.mail}</a>
                     <a href="https://www.linkedin.com/in/pandupramana/" class="hdr-pill hdr-pill--icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" data-track="header_linkedin">${icons.li}</a>
                 </div>
@@ -230,15 +225,6 @@ ${relatedLinks}${mindmapBlock}
                 <a class="sidebar-more-link" href="index.html?topic=${post.category}">All ${esc(cat.label)} &rarr;</a>
             </div>
 ${tocHtml}
-            <div class="sidebar-divider" aria-hidden="true"></div>
-            <div class="sidebar-group">
-                <span class="sidebar-group-label">Navigation</span>
-                <a class="sidebar-link" href="index.html">All Articles</a>
-                <a class="sidebar-link" href="../projects/index.html">Projects</a>
-                <a class="sidebar-link" href="../about/index.html">About Me</a>
-                <a class="sidebar-link" href="../resume/index.html">Resume / CV (PDF)</a>
-                <a class="sidebar-link" href="../index.html">Portfolio Home</a>
-            </div>
         </aside>`;
 }
 
@@ -437,7 +423,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 ${articleWithIds}
 
                 <div class="geo-author-card not-typeset">
-                    <div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a> &mdash; Data Analyst &amp; Product Manager (Google BI Certified &middot; OXO +40% Engagement &middot; Ex-Hanamaruki Japan QC).</div>
+                    <div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>
                     <div>Published <time datetime="${p.date}">${fmtDate(p.date)}</time> &bull; Updated <time datetime="${TODAY}">${fmtDate(TODAY)}</time></div>
                 </div>
             </article>
@@ -522,8 +508,12 @@ function updateLegacyPost(p, idx) {
     return `${open}${res.html}${close}`;
   });
 
-  // 5. Replace sidebar (same-category + TOC) and pagination
+  // 5. Replace sidebar (same-category + TOC), author bio text, and pagination
   html = html.replace(/<aside class="docs-sidebar"[\s\S]*?<\/aside>/, renderSidebar(p, toc));
+  html = html.replace(
+    /<div>Written by <a href="\.\.\/about\/index\.html" rel="author"><strong>Pandu Pramana Atmaja<\/strong><\/a>[\s\S]*?<\/div>/,
+    `<div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>`
+  );
   html = html.replace(/<nav class="doc-bottom-nav"[\s\S]*?<\/nav>/, renderPagination(idx));
 
   fs.writeFileSync(file, html, "utf8");
