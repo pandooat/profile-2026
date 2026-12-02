@@ -1,9 +1,10 @@
 // Regenerates the blog hub, starter posts, interactive mindmaps, reusable templates,
+// category-scoped sidebars, scrollspy Table of Contents (Daftar Isi),
 // i18n-blog.js, rss.xml, sitemap.xml, llms.txt, llms-full.txt, robots.txt, and canonical URLs.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, CATEGORIES, POSTS, CONTENT, MINDMAPS } from "./blog-data.mjs";
+import { SITE, CATEGORIES, POSTS, CONTENT, LEGACY_EXTRA_FAQS, MINDMAPS } from "./blog-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OLD_ORIGIN = "https://pandooat.github.io/profile-2026";
@@ -16,6 +17,35 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+const stripTags = (s) =>
+  String(s)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&mdash;/g, "—")
+    .replace(/&ndash;/g, "–")
+    .replace(/&middot;/g, "·")
+    .replace(/&times;/g, "×")
+    .replace(/&divide;/g, "÷")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const slugify = (s) =>
+  stripTags(s)
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-") || "section";
+
+const countWords = (html) => {
+  const txt = stripTags(html);
+  return txt ? txt.split(/\s+/).length : 0;
+};
+
 const fmtDate = (iso) => {
   const [y, m, d] = iso.split("-").map(Number);
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -27,12 +57,24 @@ const fmtRssDate = (iso) => {
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const pad = (n) => String(n).padStart(2, "0");
-  // Convert to +0700 wall clock
   const local = new Date(dt.getTime() + 7 * 3600 * 1000);
   return `${days[local.getUTCDay()]}, ${pad(local.getUTCDate())} ${months[local.getUTCMonth()]} ${local.getUTCFullYear()} 08:00:00 +0700`;
 };
 
 const catMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c]));
+
+const shortTitles = {
+  "book-note-the-mom-test": "Book Note: The Mom Test",
+  "product-prioritization-rice-vs-ice": "RICE vs ICE Prioritization",
+  "sql-cohort-retention-analysis": "SQL Cohort Retention",
+  "data-science-for-product-teams": "Data Science for Product Teams",
+  "ai-evals-for-llm-features": "Evaluating LLM Features",
+  "marketing-funnel-metrics-that-matter": "Marketing Funnel Metrics",
+  "controlled-experiment-product-growth": "Every Release as an Experiment",
+  "sql-ga4-mixpanel-product-funnel": "Clean Analytics: SQL, GA4 & Mixpanel",
+  "food-science-japan-qc-to-data-pm": "From Japan QC to Data & Product",
+  "voice-of-customer-to-roadmap": "Voice of Customer to Roadmap",
+};
 
 const icons = {
   back: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>',
@@ -67,6 +109,65 @@ function sharedHeader(prefix = "../", backHref = "../index.html", backLabel = "B
     </header>`;
 }
 
+function articleTopHeader() {
+  return `<header class="docs-header" id="docs-header">
+        <div class="docs-header-inner">
+            <div class="header-left">
+                <button type="button" class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Toggle articles and table of contents" aria-expanded="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                </button>
+                <a href="index.html" class="btn-back" aria-label="Back to Blog">
+                    <svg class="btn-back-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
+                    <span>Back to Blog</span>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="hdr-group">
+                    <a href="../resume/index.html" class="hdr-pill" data-track="nav_resume" title="ATS Resume &amp; PDF CV">${icons.cv}<span>CV</span></a>
+                    <a href="../rss.xml" class="hdr-pill" title="Subscribe via RSS">${icons.rss}<span>RSS</span></a>
+                </div>
+                <span class="hdr-sep" aria-hidden="true"></span>
+                <div class="hdr-group">
+                    <a href="mailto:apandoop@gmail.com" class="hdr-pill hdr-pill--icon" aria-label="Email Pandu Pramana" title="Email" data-track="header_email">${icons.mail}</a>
+                    <a href="https://www.linkedin.com/in/pandupramana/" class="hdr-pill hdr-pill--icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" data-track="header_linkedin">${icons.li}</a>
+                </div>
+            </div>
+        </div>
+    </header>`;
+}
+
+// ---------------------------------------------------------------------------
+// Heading ID injection + Table of Contents (Daftar Isi) extraction
+// ---------------------------------------------------------------------------
+function injectHeadingIdsAndExtractToc(articleHtml) {
+  const used = new Set();
+  const toc = [];
+  // Track if we are inside .pros-cons-grid so Pros/Cons mini headings don't clutter TOC
+  const out = articleHtml.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/gi, (match, tag, attrs, inner, offset) => {
+    const text = stripTags(inner);
+    if (!text) return match;
+    const before = articleHtml.slice(Math.max(0, offset - 260), offset);
+    const inMiniBox = /class="[^"]*(?:pros-box|cons-box|pow-head)[^"]*"[^>]*>\s*$/i.test(before);
+    const existingId = attrs.match(/\bid=["']([^"']+)["']/i);
+    let id = existingId ? existingId[1] : slugify(text);
+    let unique = id;
+    let n = 2;
+    while (used.has(unique)) {
+      unique = `${id}-${n++}`;
+    }
+    used.add(unique);
+
+    if (!inMiniBox) {
+      toc.push({ id: unique, text, level: tag.toLowerCase() === "h3" ? 3 : 2 });
+    }
+    const newAttrs = existingId
+      ? attrs.replace(/\bid=["'][^"']+["']/i, `id="${unique}"`)
+      : `${attrs} id="${unique}"`;
+    return `<${tag}${newAttrs}>${inner}</${tag}>`;
+  });
+  return { html: out, toc };
+}
+
 // ---------------------------------------------------------------------------
 // 1. Generate assets/js/i18n-blog.js
 // ---------------------------------------------------------------------------
@@ -85,39 +186,51 @@ function writeI18nBlog() {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Build sidebar markup for post pages
+// 2. Category-scoped sidebar + Daftar Isi (Table of Contents)
 // ---------------------------------------------------------------------------
-function renderSidebar(activeSlug) {
-  const shortTitles = {
-    "book-note-the-mom-test": "Book Note: The Mom Test",
-    "product-prioritization-rice-vs-ice": "RICE vs ICE Prioritization",
-    "sql-cohort-retention-analysis": "SQL Cohort Retention",
-    "data-science-for-product-teams": "Data Science for Product Teams",
-    "ai-evals-for-llm-features": "Evaluating LLM Features",
-    "marketing-funnel-metrics-that-matter": "Marketing Funnel Metrics",
-    "controlled-experiment-product-growth": "Every Release as an Experiment",
-    "sql-ga4-mixpanel-product-funnel": "Clean Analytics: SQL, GA4 & Mixpanel",
-    "food-science-japan-qc-to-data-pm": "From Japan QC to Data & Product",
-    "voice-of-customer-to-roadmap": "Voice of Customer to Roadmap",
-  };
-  const links = POSTS.map((p) => {
-    const cls = p.slug === activeSlug ? "sidebar-link is-active" : "sidebar-link";
-    return `                <a class="${cls}" href="${p.slug}.html">${esc(shortTitles[p.slug] || p.title)}</a>`;
-  }).join("\n");
+function renderSidebar(post, tocItems) {
+  const cat = catMap[post.category];
+  const sameCategory = POSTS.filter((p) => p.category === post.category);
 
-  const mmLinks = Object.entries(MINDMAPS)
-    .map(([slug, m]) => `                <a class="sidebar-link" href="mindmaps/${slug}.html">${esc(m.title)} Mindmap</a>`)
+  const relatedLinks = sameCategory
+    .map((p) => {
+      const cls = p.slug === post.slug ? "sidebar-link is-active" : "sidebar-link";
+      const aria = p.slug === post.slug ? ' aria-current="page"' : "";
+      return `                <a class="${cls}" href="${p.slug}.html"${aria}>${esc(shortTitles[p.slug] || p.title)}</a>`;
+    })
     .join("\n");
 
-  return `<aside class="docs-sidebar" id="docs-sidebar" aria-label="Articles navigation">
+  const mindmapBlock =
+    post.category === "ebook"
+      ? "\n" +
+        Object.entries(MINDMAPS)
+          .map(([slug, m]) => `                <a class="sidebar-link" href="mindmaps/${slug}.html">${esc(m.title)} Mindmap &rarr;</a>`)
+          .join("\n")
+      : "";
+
+  const tocHtml = tocItems.length
+    ? `            <div class="sidebar-divider" aria-hidden="true"></div>
+            <nav class="sidebar-group toc-group" aria-label="On this page">
+                <span class="sidebar-group-label">On This Page &middot; Daftar Isi</span>
+                <ul class="toc-list">
+${tocItems
+  .map((item) => {
+    const cls = item.level === 3 ? "toc-link toc-link--sub" : "toc-link";
+    return `                    <li><a class="${cls}" href="#${esc(item.id)}">${esc(item.text)}</a></li>`;
+  })
+  .join("\n")}
+                </ul>
+            </nav>`
+    : "";
+
+  return `<aside class="docs-sidebar" id="docs-sidebar" aria-label="Related articles and table of contents">
             <div class="sidebar-group">
-                <span class="sidebar-group-label">Articles &amp; Playbooks</span>
-${links}
+                <span class="sidebar-group-label">In ${esc(cat.label)}</span>
+${relatedLinks}${mindmapBlock}
+                <a class="sidebar-more-link" href="index.html?topic=${post.category}">All ${esc(cat.label)} &rarr;</a>
             </div>
-            <div class="sidebar-group">
-                <span class="sidebar-group-label">Interactive Mindmaps</span>
-${mmLinks}
-            </div>
+${tocHtml}
+            <div class="sidebar-divider" aria-hidden="true"></div>
             <div class="sidebar-group">
                 <span class="sidebar-group-label">Navigation</span>
                 <a class="sidebar-link" href="index.html">All Articles</a>
@@ -133,10 +246,10 @@ function renderPagination(idx) {
   const prev = POSTS[idx - 1];
   const next = POSTS[idx + 1];
   const prevHtml = prev
-    ? `<a href="${prev.slug}.html" class="bottom-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>${esc(prev.title)}</span></a>`
+    ? `<a href="${prev.slug}.html" class="bottom-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>${esc(shortTitles[prev.slug] || prev.title)}</span></a>`
     : `<span></span>`;
   const nextHtml = next
-    ? `<a href="${next.slug}.html" class="bottom-nav-link"><span>${esc(next.title)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>`
+    ? `<a href="${next.slug}.html" class="bottom-nav-link bottom-nav-link--next"><span>${esc(shortTitles[next.slug] || next.title)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>`
     : `<span></span>`;
   return `<nav class="doc-bottom-nav" aria-label="Pagination">
                 ${prevHtml}
@@ -145,63 +258,120 @@ function renderPagination(idx) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Render generated post pages + update existing post sidebars
+// 3. Render generated posts & sync existing legacy essays
 // ---------------------------------------------------------------------------
 function renderGeneratedPost(p, idx) {
   const c = CONTENT[p.slug];
   const url = `${SITE}/blog/${p.slug}.html`;
   const imgUrl = `${SITE}/${p.image}`;
   const cat = catMap[p.category];
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        headline: p.title,
-        description: p.summary,
-        image: imgUrl,
-        url,
-        datePublished: p.date,
-        dateModified: TODAY,
-        articleSection: cat.label,
-        author: { "@type": "Person", name: "Pandu Pramana Atmaja", url: `${SITE}/about/` },
-        publisher: { "@type": "Person", name: "Pandu Pramana Atmaja", url: `${SITE}/` },
-        mainEntityOfPage: { "@type": "WebPage", "@id": url },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
-          { "@type": "ListItem", position: 3, name: p.title, item: url },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: c.faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-  };
 
   const faqHtml = c.faqs
     .map(
-      (f) => `                <details class="geo-faq-item">
-                    <summary>${esc(f.q)}</summary>
-                    <p>${esc(f.a)}</p>
-                </details>`
+      (f) => `                    <details class="geo-faq-item">
+                        <summary>${esc(f.q)}</summary>
+                        <p>${esc(f.a)}</p>
+                    </details>`
     )
     .join("\n");
 
   const bookBanner = p.book
-    ? `                <div class="geo-tldr not-typeset" style="border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.05);">
-                    <div class="geo-tldr-label" style="color:#fbbf24;">Book Reference &amp; Mindmap</div>
-                    <div><strong>${esc(p.book.author)}</strong> (${p.book.year}) &bull; Original paraphrased notes. <a href="${p.book.mindmap}" style="color:#fbbf24;text-decoration:underline;margin-left:6px;">Open Interactive Mindmap &rarr;</a></div>
+    ? `                <div class="callout-card callout-amber not-typeset">
+                    <div class="callout-label">Book Reference &amp; Interactive Mindmap</div>
+                    <p><strong>${esc(p.book.author)}</strong> (${p.book.year}) &bull; Original paraphrased notes. <a href="${p.book.mindmap}"><strong>Open Interactive Mindmap &rarr;</strong></a></p>
                 </div>\n`
     : "";
+
+  // Insert FAQ section right before Key Takeaways & Conclusion (matches /seo-aeo-blog-writer order)
+  const faqBlock = `
+                <section class="geo-faq-section not-typeset" aria-label="Frequently Asked Questions">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="geo-faq-list">
+${faqHtml}
+                    </div>
+                </section>
+`;
+
+  let combinedBody = c.body.trim();
+  const conclusionIdx = combinedBody.indexOf("<h2>Key Takeaways");
+  if (conclusionIdx !== -1) {
+    combinedBody = combinedBody.slice(0, conclusionIdx).trimEnd() + "\n" + faqBlock + "\n" + combinedBody.slice(conclusionIdx);
+  } else {
+    combinedBody = combinedBody + "\n" + faqBlock;
+  }
+
+  const rawArticleInner = `                <blockquote class="geo-tldr not-typeset">
+                    <div class="geo-tldr-label">TL;DR &middot; Direct Answer</div>
+                    <p>${c.tldr}</p>
+                </blockquote>
+${bookBanner}
+                <div class="evidence-block not-typeset">
+                    <div class="evidence-frame">
+                        <img src="../${p.image}" alt="${esc(p.title)}">
+                    </div>
+                </div>
+${combinedBody}`;
+
+  const { html: articleWithIds, toc } = injectHeadingIdsAndExtractToc(rawArticleInner);
+  const words = countWords(articleWithIds);
+
+  const graph = [
+    {
+      "@type": "BlogPosting",
+      headline: p.title,
+      description: p.summary,
+      image: imgUrl,
+      url,
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      datePublished: p.date,
+      dateModified: TODAY,
+      articleSection: cat.label,
+      inLanguage: "en",
+      wordCount: words,
+      ...(p.keywords ? { keywords: p.keywords.join(", ") } : {}),
+      author: {
+        "@type": "Person",
+        name: "Pandu Pramana Atmaja",
+        url: `${SITE}/about/`,
+        jobTitle: "Data Analyst & Product Manager",
+        sameAs: ["https://www.linkedin.com/in/pandupramana/", "https://github.com/pandooat"],
+      },
+      publisher: { "@type": "Person", name: "Pandu Pramana Atmaja", url: `${SITE}/` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
+        { "@type": "ListItem", position: 3, name: cat.label, item: `${SITE}/blog/?topic=${p.category}` },
+        { "@type": "ListItem", position: 4, name: p.title, item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: c.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+
+  if (p.howToSteps && p.howToSteps.length) {
+    graph.push({
+      "@type": "HowTo",
+      name: p.title,
+      description: p.summary,
+      step: p.howToSteps.map((text, i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: text,
+        text,
+      })),
+    });
+  }
+
+  const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -234,40 +404,20 @@ function renderGeneratedPost(p, idx) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/typeset.css">
     <link rel="stylesheet" href="../assets/css/docs-project.css">
+    <link rel="stylesheet" href="../assets/css/blog-article.css">
     <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
     </script>
 </head>
 <body>
-    <header class="docs-header" id="docs-header">
-        <div class="docs-header-inner">
-            <div class="header-left">
-                <button type="button" class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Toggle articles menu" aria-expanded="false">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
-                </button>
-                <a href="index.html" class="btn-back" aria-label="Back to Blog">
-                    <svg class="btn-back-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
-                    <span>Back</span>
-                </a>
-            </div>
-            <div class="header-right">
-                <a href="../resume/index.html" class="btn-back" title="ATS Resume &amp; PDF CV">CV</a>
-                <a href="../rss.xml" class="btn-back" title="Subscribe via RSS">RSS</a>
-                <a href="mailto:apandoop@gmail.com" class="header-icon-link" aria-label="Email Pandu Pramana">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/pandupramana/" class="header-icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
-            </div>
-        </div>
-    </header>
+    ${articleTopHeader()}
 
     <div class="docs-layout">
-        ${renderSidebar(p.slug)}
+        ${renderSidebar(p, toc)}
 
         <main class="docs-main">
             <div class="doc-header">
+                <a href="index.html?topic=${p.category}" class="doc-cat-pill t-${p.category}">${esc(cat.label)}</a>
                 <h1 class="doc-title">${esc(p.title)}</h1>
                 <p class="doc-subtitle">${esc(p.summary)}</p>
                 <div class="doc-meta">
@@ -275,31 +425,16 @@ ${JSON.stringify(jsonLd, null, 2)}
                     <span>&bull;</span>
                     <span>${esc(p.section)}</span>
                     <span>&bull;</span>
-                    <time datetime="${p.date}">${fmtDate(p.date)}</time>
+                    <time datetime="${p.date}">Published ${fmtDate(p.date)}</time>
+                    <span>&bull;</span>
+                    <time datetime="${TODAY}">Updated ${fmtDate(TODAY)}</time>
                     <span>&bull;</span>
                     <span>${p.readMin} min read</span>
                 </div>
             </div>
 
             <article class="typeset typeset-docs article-measure">
-                <div class="geo-tldr not-typeset">
-                    <div class="geo-tldr-label">TL;DR &middot; Direct Answer</div>
-                    <div>${c.tldr}</div>
-                </div>
-${bookBanner}
-                <div class="evidence-block not-typeset">
-                    <div class="evidence-frame">
-                        <img src="../${p.image}" alt="${esc(p.title)}">
-                    </div>
-                </div>
-${c.body.trim()}
-
-                <section class="geo-faq-section not-typeset" aria-label="Frequently Asked Questions">
-                    <h2>Frequently Asked Questions</h2>
-                    <div class="geo-faq-list">
-${faqHtml}
-                    </div>
-                </section>
+${articleWithIds}
 
                 <div class="geo-author-card not-typeset">
                     <div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a> &mdash; Data Analyst &amp; Product Manager (Google BI Certified &middot; OXO +40% Engagement &middot; Ex-Hanamaruki Japan QC).</div>
@@ -318,18 +453,91 @@ ${faqHtml}
 `;
 }
 
+function updateLegacyPost(p, idx) {
+  const file = path.join(root, "blog", `${p.slug}.html`);
+  let html = fs.readFileSync(file, "utf8");
+
+  // 1. Ensure shared blog-article.css is linked right after docs-project.css
+  if (!html.includes("blog-article.css")) {
+    html = html.replace(
+      /<link rel="stylesheet" href="\.\.\/assets\/css\/docs-project\.css">/,
+      `<link rel="stylesheet" href="../assets/css/docs-project.css">\n    <link rel="stylesheet" href="../assets/css/blog-article.css">`
+    );
+  }
+
+  // 2. Upgrade top header to unified pill top bar
+  html = html.replace(/<header class="docs-header"[\s\S]*?<\/header>/, articleTopHeader());
+
+  // 3. Top up FAQs from 3 -> 5 (idempotent) in both HTML and JSON-LD
+  const extras = LEGACY_EXTRA_FAQS[p.slug] || [];
+  if (extras.length) {
+    const toAdd = extras.filter((f) => !html.includes(f.q));
+    if (toAdd.length) {
+      const addHtml = toAdd
+        .map(
+          (f) => `                <details class="geo-faq-item">
+                    <summary>${esc(f.q)}</summary>
+                    <p>${esc(f.a)}</p>
+                </details>`
+        )
+        .join("\n");
+      html = html.replace(
+        /(<div class="geo-faq-list">[\s\S]*?)(<\/div>\s*<\/section>)/,
+        (_, body, end) => `${body.trimEnd()}\n${addHtml}\n                ${end}`
+      );
+    }
+
+    // Sync FAQPage JSON-LD
+    html = html.replace(
+      /(<script[^>]+type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/i,
+      (m, open, jsonStr, close) => {
+        try {
+          const data = JSON.parse(jsonStr);
+          const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+          const faqNode = graph.find((n) => n["@type"] === "FAQPage");
+          if (faqNode && Array.isArray(faqNode.mainEntity)) {
+            for (const f of extras) {
+              if (!faqNode.mainEntity.some((q) => q.name === f.q)) {
+                faqNode.mainEntity.push({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                });
+              }
+            }
+          }
+          return `${open}\n${JSON.stringify(data, null, 2)}\n    ${close}`;
+        } catch {
+          return m;
+        }
+      }
+    );
+  }
+
+  // 4. Inject heading IDs inside <article> and build Daftar Isi TOC
+  let toc = [];
+  html = html.replace(/(<article[^>]*>)([\s\S]*?)(<\/article>)/i, (_, open, inner, close) => {
+    const res = injectHeadingIdsAndExtractToc(inner);
+    toc = res.toc;
+    return `${open}${res.html}${close}`;
+  });
+
+  // 5. Replace sidebar (same-category + TOC) and pagination
+  html = html.replace(/<aside class="docs-sidebar"[\s\S]*?<\/aside>/, renderSidebar(p, toc));
+  html = html.replace(/<nav class="doc-bottom-nav"[\s\S]*?<\/nav>/, renderPagination(idx));
+
+  fs.writeFileSync(file, html, "utf8");
+  console.log(`updated legacy post blog/${p.slug}.html (same-category sidebar + ${toc.length} TOC items + 5 FAQs)`);
+}
+
 function writePosts() {
   POSTS.forEach((p, idx) => {
     const file = path.join(root, "blog", `${p.slug}.html`);
     if (p.generated) {
       fs.writeFileSync(file, renderGeneratedPost(p, idx), "utf8");
-      console.log("wrote blog/" + p.slug + ".html");
+      console.log(`wrote blog/${p.slug}.html`);
     } else {
-      let html = fs.readFileSync(file, "utf8");
-      html = html.replace(/<aside class="docs-sidebar"[\s\S]*?<\/aside>/, renderSidebar(p.slug));
-      html = html.replace(/<nav class="doc-bottom-nav"[\s\S]*?<\/nav>/, renderPagination(idx));
-      fs.writeFileSync(file, html, "utf8");
-      console.log("updated sidebar/nav on blog/" + p.slug + ".html");
+      updateLegacyPost(p, idx);
     }
   });
 }
@@ -926,7 +1134,6 @@ function updateSitemap() {
 }
 
 function updateLlmsAndRobots() {
-  // llms.txt
   const llmsPath = path.join(root, "llms.txt");
   let llms = fs.readFileSync(llmsPath, "utf8").replaceAll(OLD_ORIGIN, SITE);
   const blogSection =
@@ -940,45 +1147,58 @@ function updateLlmsAndRobots() {
   llms = llms.replace(/## Blog Essays[\s\S]*$/, blogSection);
   fs.writeFileSync(llmsPath, llms, "utf8");
 
-  // llms-full.txt & robots.txt
-  for (const rel of ["llms-full.txt", "robots.txt"]) {
-    const fp = path.join(root, rel);
-    const updated = fs.readFileSync(fp, "utf8").replaceAll(OLD_ORIGIN, SITE);
-    fs.writeFileSync(fp, updated, "utf8");
-  }
+  const llmsFullPath = path.join(root, "llms-full.txt");
+  fs.writeFileSync(llmsFullPath, fs.readFileSync(llmsFullPath, "utf8").replaceAll(OLD_ORIGIN, SITE), "utf8");
+
+  // robots.txt: explicitly welcome search discovery & user-retrieval AI crawlers + wildcard default
+  const robotsTxt = `# robots.txt for Pandu Pramana Atmaja — Portfolio & Blog
+# Welcomes traditional search engines (SEO) and AI search/retrieval crawlers (AEO & GEO).
+
+User-agent: *
+Allow: /
+Disallow: /.antislop-pixel/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+# AI Agent & LLM Discovery Index: ${SITE}/llms.txt
+`;
+  fs.writeFileSync(path.join(root, "robots.txt"), robotsTxt, "utf8");
   console.log("updated llms.txt, llms-full.txt, robots.txt");
-}
-
-// ---------------------------------------------------------------------------
-// 8. Upgrade index.html lang toggle to segmented switch + fix canonical origin everywhere
-// ---------------------------------------------------------------------------
-function updateHomeAndOrigins() {
-  const walk = (dir) => {
-    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (ent.name === ".git" || ent.name === "node_modules" || ent.name === "_templates") continue;
-      const full = path.join(dir, ent.name);
-      if (ent.isDirectory()) walk(full);
-      else if (ent.name.endsWith(".html")) {
-        let html = fs.readFileSync(full, "utf8");
-        const next = html.replaceAll(OLD_ORIGIN, SITE);
-        if (next !== html) fs.writeFileSync(full, next, "utf8");
-      }
-    }
-  };
-  walk(root);
-
-  // Upgrade index.html inline EN/ID toggle button to the clean segmented switch
-  const homePath = path.join(root, "index.html");
-  let home = fs.readFileSync(homePath, "utf8");
-  if (!home.includes("assets/css/site-shell.css")) {
-    home = home.replace("</head>", `    <link rel="stylesheet" href="assets/css/site-shell.css">\n</head>`);
-  }
-  home = home.replace(
-    /<button type="button" data-lang-toggle[\s\S]*?<\/button>/,
-    `<div class="lang-switch" role="group" aria-label="Language / Bahasa" style="height:30px;padding:2px;">\n                <button type="button" data-lang-set="en" aria-pressed="true" title="English" style="height:24px;min-width:30px;padding:0 8px;">EN</button>\n                <button type="button" data-lang-set="id" aria-pressed="false" title="Bahasa Indonesia" style="height:24px;min-width:30px;padding:0 8px;">ID</button>\n            </div>`
-  );
-  fs.writeFileSync(homePath, home, "utf8");
-  console.log("updated index.html toggle and normalized canonical origins to", SITE);
 }
 
 writeI18nBlog();
@@ -989,5 +1209,4 @@ writeBlogIndex();
 writeRss();
 updateSitemap();
 updateLlmsAndRobots();
-updateHomeAndOrigins();
 console.log("Done!");

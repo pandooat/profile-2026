@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://pandupramana.my.id/blog/book-note-the-mom-test.html</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
       <category>Ebook &amp; Book Notes</category>
-      <description>An original-words summary of Rob Fitzpatrick's The Mom Test: three rules for customer conversations, how to spot compliments, fluff and feature requests, and a mindmap of the whole book.</description>
+      <description>An original-words summary of Rob Fitzpatrick's The Mom Test: three rules for customer discovery interviews, how to spot compliments, fluff, and feature requests, plus an interactive mindmap.</description>
     </item>
     <item>
       <title>RICE vs ICE: How to Pick a Prioritization Model Your Team Will Actually Use</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://pandupramana.my.id/blog/product-prioritization-rice-vs-ice.html</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
       <category>Product Management</category>
-      <description>Both frameworks turn a messy backlog into a ranked list. Here is the formula behind each, a worked example, and a simple rule for choosing between them.</description>
+      <description>Compare RICE and ICE scoring frameworks side by side: exact formulas, worked backlog math, pros and cons, and a practical decision rule for Product Managers.</description>
     </item>
     <item>
       <title>SQL Cohort Retention Analysis, Step by Step (Copy-Paste Query)</title>
@@ -29,7 +29,7 @@
       <guid isPermaLink="true">https://pandupramana.my.id/blog/sql-cohort-retention-analysis.html</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
       <category>Data Analyst</category>
-      <description>Build a weekly retention table in plain SQL: define cohorts, count activity per week, and read the result like an analyst. Includes a PostgreSQL query.</description>
+      <description>Build a weekly user retention table in plain PostgreSQL: define cohorts, deduplicate active weeks, compute retention rates, and avoid common date-truncation pitfalls.</description>
     </item>
     <item>
       <title>Where Data Science Actually Helps a Product Team (and Where It Doesn't)</title>
@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://pandupramana.my.id/blog/data-science-for-product-teams.html</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
       <category>Data Science</category>
-      <description>Forecasting, experimentation, segmentation and ranking are strong fits. Here is a checklist to decide if a problem needs a model or just a good query.</description>
+      <description>A practical framework for deciding when a product problem needs forecasting, experimentation, clustering, or ranking versus a straightforward SQL query or rule.</description>
     </item>
     <item>
       <title>Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist</title>
@@ -45,7 +45,7 @@
       <guid isPermaLink="true">https://pandupramana.my.id/blog/ai-evals-for-llm-features.html</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
       <category>AI Engineer</category>
-      <description>Before shipping an AI feature, build a small golden dataset, define rubrics, track cost per request and p95 latency, and gate releases on regressions.</description>
+      <description>Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.</description>
     </item>
     <item>
       <title>Marketing Funnel Metrics That Matter: From Click to Payback</title>
@@ -53,7 +53,7 @@
       <guid isPermaLink="true">https://pandupramana.my.id/blog/marketing-funnel-metrics-that-matter.html</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
       <category>Marketing</category>
-      <description>Which numbers to track at each stage of the funnel, how CAC, ROAS and payback period relate, and the common traps that make dashboards lie.</description>
+      <description>Map the exact metrics for every marketing funnel stage, calculate CAC, ROAS, LTV:CAC, and payback period, and spot attribution traps before they distort spend.</description>
     </item>
     <item>
       <title>Treating Every Product Release Like a Controlled Experiment (+40% Engagement)</title>

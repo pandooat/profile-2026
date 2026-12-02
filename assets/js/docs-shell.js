@@ -16,14 +16,15 @@
 
     var toggle = document.getElementById('mobile-sidebar-toggle');
     var sidebar = document.getElementById('docs-sidebar');
-    if (toggle && sidebar) {
-        function setOpen(open) {
-            sidebar.classList.toggle('is-open', open);
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            document.documentElement.classList.toggle('drawer-open', open);
-            document.body.classList.toggle('drawer-open', open);
-        }
+    function setOpen(open) {
+        if (!toggle || !sidebar) return;
+        sidebar.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.documentElement.classList.toggle('drawer-open', open);
+        document.body.classList.toggle('drawer-open', open);
+    }
 
+    if (toggle && sidebar) {
         toggle.addEventListener('click', function () {
             setOpen(!sidebar.classList.contains('is-open'));
         });
@@ -33,13 +34,64 @@
                 setOpen(false);
             }
         });
+
+        sidebar.addEventListener('click', function (e) {
+            var link = e.target.closest('.toc-link, .sidebar-link');
+            if (link && sidebar.classList.contains('is-open')) {
+                setOpen(false);
+            }
+        });
+    }
+
+    // Table of Contents (Daftar Isi) scrollspy
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link[href^="#"]'));
+    if (tocLinks.length) {
+        var map = {};
+        var headings = [];
+        tocLinks.forEach(function (a) {
+            var id = a.getAttribute('href').slice(1);
+            var target = document.getElementById(id);
+            if (target) {
+                map[id] = a;
+                headings.push(target);
+            }
+        });
+
+        function setActive(id) {
+            tocLinks.forEach(function (a) {
+                var active = a.getAttribute('href') === '#' + id;
+                a.classList.toggle('is-active', active);
+                if (active) a.setAttribute('aria-current', 'location');
+                else a.removeAttribute('aria-current');
+            });
+        }
+
+        if (headings.length) {
+            setActive(headings[0].id);
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    var visible = entries.filter(function (e) { return e.isIntersecting; });
+                    if (visible.length) {
+                        visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+                        setActive(visible[0].target.id);
+                    }
+                }, { rootMargin: '-76px 0px -65% 0px', threshold: 0 });
+                headings.forEach(function (h) { io.observe(h); });
+            }
+
+            tocLinks.forEach(function (a) {
+                a.addEventListener('click', function () {
+                    setActive(a.getAttribute('href').slice(1));
+                });
+            });
+        }
     }
 })();
 
 function copyCode(btn) {
     var text = btn.getAttribute('data-copy');
     if (!text) {
-        var codeBox = btn.closest('.code-box');
+        var codeBox = btn.closest('.code-box, .article-code');
         if (!codeBox) return;
         var pre = codeBox.querySelector('pre');
         text = pre ? pre.innerText : '';
@@ -55,6 +107,10 @@ function copyCode(btn) {
                 copyIcon.classList.remove('hidden');
                 checkIcon.classList.add('hidden');
             }, 2000);
+            return;
         }
+        var prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = prev; }, 2000);
     });
 }

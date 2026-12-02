@@ -1,0 +1,541 @@
+/* Shared article typography, callouts, tables, copyable code boxes, FAQs,
+   unified article top bar pills, and left-sidebar Table of Contents (Daftar Isi). */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Offset anchor jumps below the fixed 56px docs header */
+.docs-main article h2[id],
+.docs-main article h3[id],
+.docs-main section[id] {
+    scroll-margin-top: 76px;
+}
+
+/* Unified 36px pill controls inside .docs-header */
+.docs-header .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.docs-header .hdr-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.docs-header .hdr-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 0 2px;
+}
+.docs-header .hdr-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: #d4d4d8;
+    font: 500 11.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.docs-header .hdr-pill:hover,
+.docs-header .hdr-pill:focus-visible {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.09);
+}
+.docs-header .hdr-pill svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+.docs-header .hdr-pill--icon {
+    padding: 0;
+    width: 34px;
+}
+
+/* Category Pill above H1 */
+.doc-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    font: 600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e4e4e7;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.doc-cat-pill:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+.doc-cat-pill.t-product-management { color: #34d399; border-color: rgba(16, 185, 129, 0.38); background: rgba(16, 185, 129, 0.08); }
+.doc-cat-pill.t-data-analyst { color: #38bdf8; border-color: rgba(56, 189, 248, 0.38); background: rgba(56, 189, 248, 0.08); }
+.doc-cat-pill.t-data-science { color: #c084fc; border-color: rgba(168, 85, 247, 0.38); background: rgba(168, 85, 247, 0.08); }
+.doc-cat-pill.t-ai-engineer { color: #fb7185; border-color: rgba(244, 63, 94, 0.38); background: rgba(244, 63, 94, 0.08); }
+.doc-cat-pill.t-ebook { color: #fbbf24; border-color: rgba(245, 158, 11, 0.38); background: rgba(245, 158, 11, 0.08); }
+.doc-cat-pill.t-marketing { color: #fb923c; border-color: rgba(249, 115, 22, 0.38); background: rgba(249, 115, 22, 0.08); }
+.doc-cat-pill.t-career { color: #d4d4d8; border-color: rgba(163, 163, 173, 0.38); background: rgba(163, 163, 173, 0.08); }
+
+/* Sidebar Enhancements: Category Header + Scrollspy Table of Contents (Daftar Isi) */
+.docs-sidebar {
+    gap: 20px;
+}
+.sidebar-group-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8b8b95;
+    padding: 0 12px 6px;
+}
+.sidebar-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #8b8b95;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.sidebar-more-link:hover {
+    color: #ffffff;
+}
+.sidebar-divider {
+    width: calc(100% - 12px);
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+    margin: 0 0 0 12px;
+}
+
+.toc-group {
+    width: 100%;
+}
+.toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 1px solid rgba(255, 255, 255, 0.09);
+    margin-left: 12px;
+    width: calc(100% - 12px);
+}
+.toc-link {
+    display: block;
+    position: relative;
+    padding: 5px 10px 5px 12px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #9898a0;
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.toc-link--sub {
+    padding-left: 22px;
+    font-size: 12px;
+    color: #7c7c85;
+}
+.toc-link:hover {
+    color: #ffffff;
+    border-left-color: rgba(255, 255, 255, 0.35);
+}
+.toc-link.is-active {
+    color: #34d399;
+    border-left-color: #34d399;
+    background: rgba(52, 211, 153, 0.06);
+    border-radius: 0 6px 6px 0;
+    font-weight: 500;
+}
+
+/* Reading Column Polish */
+.docs-main {
+    max-width: 740px;
+}
+.article-measure > :where(h1, h2, h3, p, ul, ol, blockquote) {
+    max-width: 68ch;
+}
+
+/* TL;DR Direct-Answer Block (semantic blockquote or div) */
+.geo-tldr {
+    max-width: none !important;
+    width: 100%;
+    margin: 1.35em 0 1.5em;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.09), rgba(16, 185, 129, 0.035));
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-left: 3px solid #34d399;
+    font-size: 0.91rem;
+    font-style: normal;
+    line-height: 1.7;
+    color: #e4e4e7;
+}
+.geo-tldr-label {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #34d399;
+    margin-bottom: 7px;
+}
+.geo-tldr dfn,
+.typeset dfn {
+    font-style: normal;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px dotted rgba(52, 211, 153, 0.55);
+}
+.geo-tldr p {
+    margin: 0;
+}
+
+/* Editorial Callout Cards */
+.callout-card {
+    margin: 1.4em 0;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #e4e4e7;
+}
+.callout-label {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.callout-card p {
+    margin: 0;
+}
+.callout-card ul {
+    margin: 8px 0 0;
+    padding-left: 1.25em;
+}
+.callout-card li + li {
+    margin-top: 5px;
+}
+.callout-card a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.callout-amber {
+    background: rgba(251, 191, 36, 0.06);
+    border-color: rgba(251, 191, 36, 0.3);
+}
+.callout-amber .callout-label { color: #fbbf24; }
+.callout-amber a { color: #fbbf24; }
+
+.callout-sky {
+    background: rgba(56, 189, 248, 0.06);
+    border-color: rgba(56, 189, 248, 0.28);
+}
+.callout-sky .callout-label { color: #38bdf8; }
+
+.callout-rose {
+    background: rgba(251, 113, 133, 0.06);
+    border-color: rgba(251, 113, 133, 0.28);
+}
+.callout-rose .callout-label { color: #fb7185; }
+
+.callout-emerald {
+    background: rgba(52, 211, 153, 0.06);
+    border-color: rgba(52, 211, 153, 0.28);
+}
+.callout-emerald .callout-label { color: #34d399; }
+
+/* Formula Banner */
+.formula-box {
+    margin: 1.25em 0;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: #0d1016;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #ffffff;
+    overflow-x: auto;
+}
+.formula-box .formula-note {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: #9898a0;
+}
+
+/* Well-Formatted Responsive Tables */
+.geo-table-wrap {
+    margin: 1.6em 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.02);
+}
+.geo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.845rem;
+    line-height: 1.55;
+    text-align: left;
+}
+.geo-table caption {
+    padding: 12px 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #a1a1aa;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.geo-table th,
+.geo-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: top;
+}
+.geo-table th {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.81rem;
+    background: rgba(255, 255, 255, 0.04);
+    white-space: nowrap;
+}
+.geo-table td {
+    color: #d4d4d8;
+}
+.geo-table tbody tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.015);
+}
+.geo-table tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.035);
+}
+.geo-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.geo-table td strong {
+    color: #ffffff;
+}
+.geo-table .num {
+    font-family: var(--font-mono);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Pros / Cons Two-Column Grid */
+.pros-cons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 1.4em 0;
+}
+.pros-box,
+.cons-box {
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 0.855rem;
+    line-height: 1.6;
+}
+.pros-box { border-top: 2px solid #34d399; }
+.cons-box { border-top: 2px solid #fb7185; }
+.pros-box h3,
+.cons-box h3 {
+    margin: 0 0 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+.pros-box h3 { color: #34d399; }
+.cons-box h3 { color: #fb7185; }
+.pros-box ul,
+.cons-box ul {
+    margin: 0;
+    padding-left: 1.2em;
+    color: #d4d4d8;
+}
+.pros-box li + li,
+.cons-box li + li {
+    margin-top: 6px;
+}
+
+/* Copyable Code Panel */
+.article-code {
+    margin: 1.4em 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: #07090e;
+    overflow: hidden;
+}
+.article-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.article-code-lang {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #9898a0;
+}
+.article-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    background: rgba(52, 211, 153, 0.1);
+    color: #34d399;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+.article-copy-btn:hover {
+    background: rgba(52, 211, 153, 0.2);
+}
+.article-code pre {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.815rem;
+    line-height: 1.65;
+    color: #e4e4e7;
+    background: transparent;
+    border: 0;
+}
+
+/* FAQ Accordion */
+.geo-faq-section {
+    margin-top: 2.4em;
+    padding-top: 1.6em;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+.geo-faq-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 14px;
+    letter-spacing: -0.015em;
+}
+.geo-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.geo-faq-item {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 11px;
+    padding: 14px 16px;
+    transition: border-color 0.2s ease;
+}
+.geo-faq-item[open] {
+    border-color: rgba(52, 211, 153, 0.3);
+    background: rgba(255, 255, 255, 0.035);
+}
+.geo-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #f4f4f5;
+    cursor: pointer;
+    list-style: none;
+}
+.geo-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.geo-faq-item summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: #9898a0;
+    flex: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+.geo-faq-item[open] summary::after {
+    content: "−";
+    color: #34d399;
+}
+.geo-faq-item p {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #b4b4bc;
+    margin: 10px 0 0;
+}
+
+/* Author E-E-A-T Card */
+.geo-author-card {
+    margin-top: 2.2em;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.028);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #a1a1aa;
+}
+.geo-author-card strong { color: #ffffff; }
+.geo-author-card a { color: #e4e4e7; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 720px) {
+    .pros-cons-grid {
+        grid-template-columns: 1fr;
+    }
+    .geo-table th,
+    .geo-table td {
+        padding: 10px 12px;
+    }
+}

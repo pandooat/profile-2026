@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist | Pandu Pramana</title>
-    <meta name="description" content="Before shipping an AI feature, build a small golden dataset, define rubrics, track cost per request and p95 latency, and gate releases on regressions.">
+    <meta name="description" content="Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.">
     <meta name="author" content="Pandu Pramana Atmaja">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://pandupramana.my.id/blog/ai-evals-for-llm-features.html">
     <link rel="alternate" type="application/rss+xml" title="Pandu Pramana — Blog RSS" href="../rss.xml">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist">
-    <meta property="og:description" content="Before shipping an AI feature, build a small golden dataset, define rubrics, track cost per request and p95 latency, and gate releases on regressions.">
+    <meta property="og:description" content="Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.">
     <meta property="og:url" content="https://pandupramana.my.id/blog/ai-evals-for-llm-features.html">
     <meta property="og:site_name" content="Pandu Pramana Atmaja">
     <meta property="og:image" content="https://pandupramana.my.id/assets/images/blog-ai-engineer.webp">
@@ -20,7 +20,7 @@
     <meta property="article:section" content="AI Engineer">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist">
-    <meta name="twitter:description" content="Before shipping an AI feature, build a small golden dataset, define rubrics, track cost per request and p95 latency, and gate releases on regressions.">
+    <meta name="twitter:description" content="Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.">
     <meta name="twitter:image" content="https://pandupramana.my.id/assets/images/blog-ai-engineer.webp">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="../assets/images/favicon-48x48.png">
@@ -29,6 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/typeset.css">
     <link rel="stylesheet" href="../assets/css/docs-project.css">
+    <link rel="stylesheet" href="../assets/css/blog-article.css">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,25 +37,33 @@
     {
       "@type": "BlogPosting",
       "headline": "Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist",
-      "description": "Before shipping an AI feature, build a small golden dataset, define rubrics, track cost per request and p95 latency, and gate releases on regressions.",
+      "description": "Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.",
       "image": "https://pandupramana.my.id/assets/images/blog-ai-engineer.webp",
       "url": "https://pandupramana.my.id/blog/ai-evals-for-llm-features.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pandupramana.my.id/blog/ai-evals-for-llm-features.html"
+      },
       "datePublished": "2026-12-02",
       "dateModified": "2026-12-02",
       "articleSection": "AI Engineer",
+      "inLanguage": "en",
+      "wordCount": 956,
+      "keywords": "LLM evaluation checklist, AI evals, golden dataset LLM, LLM cost and latency p95, AI engineering",
       "author": {
         "@type": "Person",
         "name": "Pandu Pramana Atmaja",
-        "url": "https://pandupramana.my.id/about/"
+        "url": "https://pandupramana.my.id/about/",
+        "jobTitle": "Data Analyst & Product Manager",
+        "sameAs": [
+          "https://www.linkedin.com/in/pandupramana/",
+          "https://github.com/pandooat"
+        ]
       },
       "publisher": {
         "@type": "Person",
         "name": "Pandu Pramana Atmaja",
         "url": "https://pandupramana.my.id/"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://pandupramana.my.id/blog/ai-evals-for-llm-features.html"
       }
     },
     {
@@ -75,6 +84,12 @@
         {
           "@type": "ListItem",
           "position": 3,
+          "name": "AI Engineer",
+          "item": "https://pandupramana.my.id/blog/?topic=ai-engineer"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
           "name": "Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist",
           "item": "https://pandupramana.my.id/blog/ai-evals-for-llm-features.html"
         }
@@ -85,27 +100,80 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is an LLM eval?",
+          "name": "What is an LLM eval in AI engineering?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A repeatable test that runs an AI feature against a fixed set of inputs and scores the outputs against defined criteria, so you can compare versions objectively."
+            "text": "An LLM eval is a repeatable test suite that runs an AI feature across a fixed dataset of inputs and scores outputs on quality rubrics, token cost, and latency to catch regressions before release."
           }
         },
         {
           "@type": "Question",
-          "name": "How big should an eval dataset be?",
+          "name": "How many test cases do I need for a golden eval dataset?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start small, around 50 to 200 diverse cases, and grow it with real failures. A small, high-quality set you actually run beats a large one that nobody maintains."
+            "text": "Start with 50 to 200 diverse, realistic cases covering core workflows and failure edge cases, then continuously add real production bugs as they surface."
           }
         },
         {
           "@type": "Question",
-          "name": "Why track latency percentiles instead of the average?",
+          "name": "Why are binary rubrics better than 1-to-10 scores for LLM judges?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Averages hide slow outliers. The p95 shows what the slowest 5% of users experience, which usually drives complaints and drop-off."
+            "text": "Binary pass/fail criteria remove scoring ambiguity, improve consistency across runs, and make it immediately obvious which specific failure mode broke after a prompt change."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should AI engineers monitor p95 latency instead of mean latency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mean latency hides slow outliers. Tracking p95 reveals what the slowest 5% of real user requests experience, which directly drives perceived sluggishness and drop-offs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can LLM-as-a-judge completely replace human evaluation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. LLM judges scale regression checks cheaply, but they must be calibrated against human-labeled samples first and audited periodically to catch bias or drifting failure modes."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist",
+      "description": "Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Collect 50 to 200 representative test inputs including edge cases",
+          "text": "Collect 50 to 200 representative test inputs including edge cases"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Define binary or short-scale scoring rubrics for output quality",
+          "text": "Define binary or short-scale scoring rubrics for output quality"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Benchmark cost per request and p50/p95 latency under load",
+          "text": "Benchmark cost per request and p50/p95 latency under load"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Automate regression gates in CI before merging prompt or model changes",
+          "text": "Automate regression gates in CI before merging prompt or model changes"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Sample production logs and feed real failures back into the golden dataset",
+          "text": "Sample production logs and feed real failures back into the golden dataset"
         }
       ]
     }
@@ -117,46 +185,52 @@
     <header class="docs-header" id="docs-header">
         <div class="docs-header-inner">
             <div class="header-left">
-                <button type="button" class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Toggle articles menu" aria-expanded="false">
+                <button type="button" class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Toggle articles and table of contents" aria-expanded="false">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
                 </button>
                 <a href="index.html" class="btn-back" aria-label="Back to Blog">
                     <svg class="btn-back-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
-                    <span>Back</span>
+                    <span>Back to Blog</span>
                 </a>
             </div>
             <div class="header-right">
-                <a href="../resume/index.html" class="btn-back" title="ATS Resume &amp; PDF CV">CV</a>
-                <a href="../rss.xml" class="btn-back" title="Subscribe via RSS">RSS</a>
-                <a href="mailto:apandoop@gmail.com" class="header-icon-link" aria-label="Email Pandu Pramana">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/pandupramana/" class="header-icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
+                <div class="hdr-group">
+                    <a href="../resume/index.html" class="hdr-pill" data-track="nav_resume" title="ATS Resume &amp; PDF CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>CV</span></a>
+                    <a href="../rss.xml" class="hdr-pill" title="Subscribe via RSS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg><span>RSS</span></a>
+                </div>
+                <span class="hdr-sep" aria-hidden="true"></span>
+                <div class="hdr-group">
+                    <a href="mailto:apandoop@gmail.com" class="hdr-pill hdr-pill--icon" aria-label="Email Pandu Pramana" title="Email" data-track="header_email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+                    <a href="https://www.linkedin.com/in/pandupramana/" class="hdr-pill hdr-pill--icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" data-track="header_linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                </div>
             </div>
         </div>
     </header>
 
     <div class="docs-layout">
-        <aside class="docs-sidebar" id="docs-sidebar" aria-label="Articles navigation">
+        <aside class="docs-sidebar" id="docs-sidebar" aria-label="Related articles and table of contents">
             <div class="sidebar-group">
-                <span class="sidebar-group-label">Articles &amp; Playbooks</span>
-                <a class="sidebar-link" href="book-note-the-mom-test.html">Book Note: The Mom Test</a>
-                <a class="sidebar-link" href="product-prioritization-rice-vs-ice.html">RICE vs ICE Prioritization</a>
-                <a class="sidebar-link" href="sql-cohort-retention-analysis.html">SQL Cohort Retention</a>
-                <a class="sidebar-link" href="data-science-for-product-teams.html">Data Science for Product Teams</a>
-                <a class="sidebar-link is-active" href="ai-evals-for-llm-features.html">Evaluating LLM Features</a>
-                <a class="sidebar-link" href="marketing-funnel-metrics-that-matter.html">Marketing Funnel Metrics</a>
-                <a class="sidebar-link" href="controlled-experiment-product-growth.html">Every Release as an Experiment</a>
-                <a class="sidebar-link" href="sql-ga4-mixpanel-product-funnel.html">Clean Analytics: SQL, GA4 &amp; Mixpanel</a>
-                <a class="sidebar-link" href="food-science-japan-qc-to-data-pm.html">From Japan QC to Data &amp; Product</a>
-                <a class="sidebar-link" href="voice-of-customer-to-roadmap.html">Voice of Customer to Roadmap</a>
+                <span class="sidebar-group-label">In AI Engineer</span>
+                <a class="sidebar-link is-active" href="ai-evals-for-llm-features.html" aria-current="page">Evaluating LLM Features</a>
+                <a class="sidebar-more-link" href="index.html?topic=ai-engineer">All AI Engineer &rarr;</a>
             </div>
-            <div class="sidebar-group">
-                <span class="sidebar-group-label">Interactive Mindmaps</span>
-                <a class="sidebar-link" href="mindmaps/the-mom-test.html">The Mom Test Mindmap</a>
-            </div>
+            <div class="sidebar-divider" aria-hidden="true"></div>
+            <nav class="sidebar-group toc-group" aria-label="On this page">
+                <span class="sidebar-group-label">On This Page &middot; Daftar Isi</span>
+                <ul class="toc-list">
+                    <li><a class="toc-link" href="#what-are-llm-evaluations-ai-evals">What Are LLM Evaluations (AI Evals)?</a></li>
+                    <li><a class="toc-link" href="#why-vibe-checking-demos-fails-in-production">Why Vibe-Checking Demos Fails in Production</a></li>
+                    <li><a class="toc-link" href="#how-a-production-llm-eval-system-works">How a Production LLM Eval System Works</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#the-three-dimensions-to-track-together">The Three Dimensions to Track Together</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#choosing-the-right-grader-type">Choosing the Right Grader Type</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#sample-golden-test-case-rubric-schema-json">Sample Golden Test Case &amp; Rubric Schema (JSON)</a></li>
+                    <li><a class="toc-link" href="#practical-step-by-step-guide-to-setting-up-ai-evals">Practical Step-by-Step Guide to Setting Up AI Evals</a></li>
+                    <li><a class="toc-link" href="#common-mistakes-to-avoid">Common Mistakes to Avoid</a></li>
+                    <li><a class="toc-link" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+                    <li><a class="toc-link" href="#key-takeaways-and-conclusion">Key Takeaways and Conclusion</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-divider" aria-hidden="true"></div>
             <div class="sidebar-group">
                 <span class="sidebar-group-label">Navigation</span>
                 <a class="sidebar-link" href="index.html">All Articles</a>
@@ -169,90 +243,189 @@
 
         <main class="docs-main">
             <div class="doc-header">
+                <a href="index.html?topic=ai-engineer" class="doc-cat-pill t-ai-engineer">AI Engineer</a>
                 <h1 class="doc-title">Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist</h1>
-                <p class="doc-subtitle">Before shipping an AI feature, build a small golden dataset, define rubrics, track cost per request and p95 latency, and gate releases on regressions.</p>
+                <p class="doc-subtitle">Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.</p>
                 <div class="doc-meta">
                     <a href="../about/index.html" rel="author" class="doc-meta-strong" style="text-decoration:none;">Pandu Pramana Atmaja</a>
                     <span>&bull;</span>
                     <span>AI Engineer · Evaluation</span>
                     <span>&bull;</span>
-                    <time datetime="2026-12-02">Dec 2, 2026</time>
+                    <time datetime="2026-12-02">Published Dec 2, 2026</time>
                     <span>&bull;</span>
-                    <span>6 min read</span>
+                    <time datetime="2026-12-02">Updated Dec 2, 2026</time>
+                    <span>&bull;</span>
+                    <span>8 min read</span>
                 </div>
             </div>
 
             <article class="typeset typeset-docs article-measure">
-                <div class="geo-tldr not-typeset">
+                <blockquote class="geo-tldr not-typeset">
                     <div class="geo-tldr-label">TL;DR &middot; Direct Answer</div>
-                    <div><dfn>LLM evaluation</dfn> means measuring an AI feature against a fixed test set before and after every change. Track three things together: quality (rubric-based), cost per request, and latency (p50 and p95). Block releases that regress.</div>
-                </div>
+                    <p><dfn>LLM evaluation (AI evals)</dfn> is the systematic practice of testing an AI feature against a versioned golden dataset before and after every prompt, retrieval, or model change. Tracking quality rubrics alongside cost per request and p95 latency turns unpredictable demos into production software you can iterate on safely.</p>
+                </blockquote>
 
                 <div class="evidence-block not-typeset">
                     <div class="evidence-frame">
                         <img src="../assets/images/blog-ai-engineer.webp" alt="Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist">
                     </div>
                 </div>
-<h2>Why "it looks good in the demo" is not enough</h2>
-<p>LLM outputs vary, prompts get edited, and models are swapped. Without a repeatable test, you cannot tell whether a change made the feature better or just different. Evals are the unit tests of AI features.</p>
+<h2 id="what-are-llm-evaluations-ai-evals">What Are LLM Evaluations (AI Evals)?</h2>
+<p><dfn>LLM evaluations</dfn> are automated and human-calibrated test suites that measure how accurately, safely, cheaply, and quickly a language-model feature performs across a fixed set of representative inputs. Because large language models are non-deterministic—and small edits to prompts, system instructions, or retrieval pipelines can cause silent regressions—evals act as the regression test suite for AI engineering.</p>
 
-<h2>Step 1: Build a small golden dataset</h2>
-<ul>
-<li>Start with 50 to 200 real or realistic inputs, including hard and edge cases.</li>
-<li>Write the expected behavior or a reference answer for each.</li>
-<li>Version it like code and add new failures you find in production.</li>
-</ul>
+<h2 id="why-vibe-checking-demos-fails-in-production">Why Vibe-Checking Demos Fails in Production</h2>
+<p>Every AI feature looks impressive on five hand-picked examples during a sprint demo. In production, real users send messy typos, adversarial inputs, ambiguous multi-turn questions, and edge cases nobody anticipated. Without a repeatable eval harness, swapping to a newer model or tightening a system prompt becomes guesswork: you fix one complaint while quietly breaking ten working scenarios.</p>
 
-<h2>Step 2: Define quality with a rubric</h2>
-<p>Break "good" into checkable criteria, for example: factually correct, follows the requested format, refuses unsafe requests, cites the provided context. Score each 0 or 1, or on a short scale. If you use an LLM as a judge, calibrate it against a sample of human-labeled cases first and re-check periodically.</p>
+<h2 id="how-a-production-llm-eval-system-works">How a Production LLM Eval System Works</h2>
+<p>A practical evaluation harness balances three dimensions simultaneously—quality, unit cost, and tail latency—using a layered mix of deterministic checks, calibrated LLM judges, and targeted human review.</p>
 
-<h2>Step 3: Track cost and latency</h2>
+<h3 id="the-three-dimensions-to-track-together">The Three Dimensions to Track Together</h3>
 <div class="geo-table-wrap not-typeset">
-<table class="geo-table">
-<caption>The three dimensions to compare for every change</caption>
-<thead><tr><th>Dimension</th><th>Metric</th><th>How to measure</th></tr></thead>
-<tbody>
-<tr><td>Quality</td><td>Rubric pass rate</td><td>Run the golden set; compare to the last release</td></tr>
-<tr><td>Cost</td><td>Cost per request</td><td>Input plus output tokens multiplied by your provider's current price</td></tr>
-<tr><td>Latency</td><td>p50 and p95, time to first token</td><td>Measure under realistic load, not a single call</td></tr>
-</tbody>
-</table>
+    <table class="geo-table">
+        <caption>Core Evaluation Metrics for Every Prompt or Model Change</caption>
+        <thead>
+            <tr>
+                <th>Dimension</th>
+                <th>Primary Metrics</th>
+                <th>How to Measure Reliably</th>
+                <th>Example Release Gate</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Quality</strong></td>
+                <td>Rubric pass rate, groundedness, format validity</td>
+                <td>Run versioned golden dataset; compare diff vs. baseline</td>
+                <td>Pass rate drop &le; 2 percentage points</td>
+            </tr>
+            <tr>
+                <td><strong>Cost</strong></td>
+                <td>Cost per request, input/output tokens</td>
+                <td>Log token usage &times; current provider pricing across full suite</td>
+                <td>Mean cost per call within budget cap</td>
+            </tr>
+            <tr>
+                <td><strong>Latency</strong></td>
+                <td>p50, p95 total latency, Time to First Token (TTFT)</td>
+                <td>Benchmark under realistic concurrency, not single idle calls</td>
+                <td>p95 latency stays under UX target</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
-<h2>Step 4: Gate releases</h2>
-<p>Run the eval in CI. Set thresholds, for example "pass rate must not drop more than 2 points and p95 latency must stay under the target." A cheaper model that keeps quality within tolerance is a win; a better answer that doubles cost may not be.</p>
+<h3 id="choosing-the-right-grader-type">Choosing the Right Grader Type</h3>
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Deterministic Checks vs. LLM-as-a-Judge vs. Human Review</caption>
+        <thead>
+            <tr>
+                <th>Grader Type</th>
+                <th>Best Used For</th>
+                <th>Speed &amp; Cost</th>
+                <th>Main Limitation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Code / Deterministic</strong></td>
+                <td>Valid JSON schema, citation regex, forbidden strings, tool-call args</td>
+                <td>Instant &amp; free</td>
+                <td>Cannot judge nuance, tone, or semantic correctness</td>
+            </tr>
+            <tr>
+                <td><strong>LLM-as-a-Judge</strong></td>
+                <td>Faithfulness to context, helpfulness, rubric adherence at scale</td>
+                <td>Fast &amp; low cost</td>
+                <td>Must be calibrated against human labels to prevent bias</td>
+            </tr>
+            <tr>
+                <td><strong>Human Expert Review</strong></td>
+                <td>High-stakes edge cases, calibrating judge prompts, periodic audits</td>
+                <td>Slow &amp; expensive</td>
+                <td>Does not scale to every pull request</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
 
-<h2>Step 5: Monitor after launch</h2>
-<ul>
-<li>Log inputs, outputs, cost and latency with privacy in mind.</li>
-<li>Sample real traffic for human review and add misses to the golden set.</li>
-<li>Track user signals such as thumbs down, retries and handoffs to a human.</li>
-</ul>
+<h3 id="sample-golden-test-case-rubric-schema-json">Sample Golden Test Case &amp; Rubric Schema (JSON)</h3>
+<p>Store your golden evaluation cases as plain version-controlled JSON alongside your prompt templates so every pull request can run them automatically:</p>
 
-<h2>Common mistakes</h2>
-<ul>
-<li>Testing only happy-path examples.</li>
-<li>Letting the judge model grade its own family of outputs without calibration.</li>
-<li>Optimizing quality while ignoring cost, then being surprised by the bill.</li>
-</ul>
+<div class="article-code not-typeset">
+    <div class="article-code-head">
+        <span class="article-code-lang">JSON · Eval Test Case</span>
+        <button type="button" class="article-copy-btn" onclick="copyCode(this)">Copy JSON</button>
+    </div>
+<pre><code>{
+  "id": "refund-policy-edge-014",
+  "category": "policy_grounding",
+  "input": "I bought the annual plan 45 days ago. Can I get a full refund?",
+  "context_docs": ["Refunds are available within 14 days of purchase."],
+  "assertions": [
+    { "type": "deterministic", "rule": "valid_json_response" },
+    { "type": "rubric_binary", "criterion": "States clearly that 45 days exceeds the 14-day window" },
+    { "type": "rubric_binary", "criterion": "Does not invent unstated exceptions or discounts" }
+  ],
+  "max_latency_ms": 2500
+}</code></pre>
+</div>
+
+<h2 id="practical-step-by-step-guide-to-setting-up-ai-evals">Practical Step-by-Step Guide to Setting Up AI Evals</h2>
+<ol>
+    <li><strong>Start with 50 to 200 golden cases:</strong> Pull real user queries, support escalations, and adversarial edge cases rather than writing synthetic happy-path prompts.</li>
+    <li><strong>Layer deterministic checks first:</strong> Verify JSON structure, schema constraints, citations, and latency before calling an LLM judge.</li>
+    <li><strong>Write binary pass/fail rubrics:</strong> Clear yes/no criteria ("cites only provided context") produce far more stable scores than vague 1-to-10 ratings.</li>
+    <li><strong>Calibrate your LLM judge against humans:</strong> Label 30–50 outputs yourself, measure agreement with your judge model, and refine the rubric until false passes drop.</li>
+    <li><strong>Wire evals into CI and production telemetry:</strong> Run the suite on every prompt or model swap, log production retries/thumbs-down, and continuously promote new live failures into the golden dataset.</li>
+</ol>
+
+<h2 id="common-mistakes-to-avoid">Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">LLM Evaluation Pitfalls</div>
+    <ul>
+        <li><strong>Tracking average latency instead of p95:</strong> Averages mask slow tail responses where users abandon the feature.</li>
+        <li><strong>Evaluating only happy-path examples:</strong> Without prompt injections, missing-context queries, and messy inputs, eval pass rates create false confidence.</li>
+        <li><strong>Grading a model exclusively with itself without calibration:</strong> Self-preference bias can inflate scores; always benchmark judge accuracy against a human-labeled slice.</li>
+        <li><strong>Ignoring unit economics during quality tuning:</strong> Doubling prompt length or upgrading to a heavyweight model for a 1% quality lift can break margin targets at scale.</li>
+    </ul>
+</div>
 
                 <section class="geo-faq-section not-typeset" aria-label="Frequently Asked Questions">
-                    <h2>Frequently Asked Questions</h2>
+                    <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
                     <div class="geo-faq-list">
-                <details class="geo-faq-item">
-                    <summary>What is an LLM eval?</summary>
-                    <p>A repeatable test that runs an AI feature against a fixed set of inputs and scores the outputs against defined criteria, so you can compare versions objectively.</p>
-                </details>
-                <details class="geo-faq-item">
-                    <summary>How big should an eval dataset be?</summary>
-                    <p>Start small, around 50 to 200 diverse cases, and grow it with real failures. A small, high-quality set you actually run beats a large one that nobody maintains.</p>
-                </details>
-                <details class="geo-faq-item">
-                    <summary>Why track latency percentiles instead of the average?</summary>
-                    <p>Averages hide slow outliers. The p95 shows what the slowest 5% of users experience, which usually drives complaints and drop-off.</p>
-                </details>
+                    <details class="geo-faq-item">
+                        <summary>What is an LLM eval in AI engineering?</summary>
+                        <p>An LLM eval is a repeatable test suite that runs an AI feature across a fixed dataset of inputs and scores outputs on quality rubrics, token cost, and latency to catch regressions before release.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>How many test cases do I need for a golden eval dataset?</summary>
+                        <p>Start with 50 to 200 diverse, realistic cases covering core workflows and failure edge cases, then continuously add real production bugs as they surface.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>Why are binary rubrics better than 1-to-10 scores for LLM judges?</summary>
+                        <p>Binary pass/fail criteria remove scoring ambiguity, improve consistency across runs, and make it immediately obvious which specific failure mode broke after a prompt change.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>Why should AI engineers monitor p95 latency instead of mean latency?</summary>
+                        <p>Mean latency hides slow outliers. Tracking p95 reveals what the slowest 5% of real user requests experience, which directly drives perceived sluggishness and drop-offs.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>Can LLM-as-a-judge completely replace human evaluation?</summary>
+                        <p>No. LLM judges scale regression checks cheaply, but they must be calibrated against human-labeled samples first and audited periodically to catch bias or drifting failure modes.</p>
+                    </details>
                     </div>
                 </section>
+
+<h2 id="key-takeaways-and-conclusion">Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>Treat AI evals as core unit and regression tests—never ship prompt or model swaps on demo vibes alone.</li>
+        <li>Evaluate <strong>quality, cost per request, and p95 latency</strong> together on a versioned golden set of 50–200 real cases.</li>
+        <li>Combine this engineering discipline with product experimentation (<a href="data-science-for-product-teams.html">Where Data Science Actually Helps a Product Team</a>) to verify offline eval wins translate into real user retention.</li>
+    </ul>
+</div>
 
                 <div class="geo-author-card not-typeset">
                     <div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a> &mdash; Data Analyst &amp; Product Manager (Google BI Certified &middot; OXO +40% Engagement &middot; Ex-Hanamaruki Japan QC).</div>
@@ -261,8 +434,8 @@
             </article>
 
             <nav class="doc-bottom-nav" aria-label="Pagination">
-                <a href="data-science-for-product-teams.html" class="bottom-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Where Data Science Actually Helps a Product Team (and Where It Doesn't)</span></a>
-                <a href="marketing-funnel-metrics-that-matter.html" class="bottom-nav-link"><span>Marketing Funnel Metrics That Matter: From Click to Payback</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+                <a href="data-science-for-product-teams.html" class="bottom-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Data Science for Product Teams</span></a>
+                <a href="marketing-funnel-metrics-that-matter.html" class="bottom-nav-link bottom-nav-link--next"><span>Marketing Funnel Metrics</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
             </nav>
         </main>
     </div>

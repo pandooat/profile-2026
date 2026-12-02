@@ -1,6 +1,6 @@
-// Single source of truth for the blog hub.
-// Run `node scripts/build-blog.mjs` after editing; it regenerates blog cards, sidebars,
-// new post pages, rss.xml, sitemap blog entries, llms.txt blog list and the ID translations.
+// Single source of truth for the blog hub & articles.
+// Run `node scripts/build-blog.mjs` after editing to regenerate blog hub, articles,
+// category-scoped sidebars, scrollspy TOCs, mindmaps, rss.xml, sitemap.xml, llms.txt & i18n-blog.js.
 
 export const SITE = "https://pandupramana.my.id";
 
@@ -14,7 +14,6 @@ export const CATEGORIES = [
   { slug: "career", label: "Career & Craft", labelId: "Karier & Craft" },
 ];
 
-// generated: false => page is hand-written and only referenced (cards, rss, sitemap, sidebar)
 export const POSTS = [
   {
     slug: "book-note-the-mom-test",
@@ -23,14 +22,19 @@ export const POSTS = [
     category: "ebook",
     title: "Book Note: The Mom Test — Ask Better Questions, Get Honest Answers",
     titleId: "Catatan Buku: The Mom Test — Bertanya Lebih Baik, Dapat Jawaban Jujur",
-    summary: "An original-words summary of Rob Fitzpatrick's The Mom Test: three rules for customer conversations, how to spot compliments, fluff and feature requests, and a mindmap of the whole book.",
-    summaryId: "Ringkasan dengan kata-kata sendiri dari The Mom Test karya Rob Fitzpatrick: tiga aturan wawancara pelanggan, cara mengenali pujian, basa-basi, dan permintaan fitur, plus mindmap seluruh buku.",
+    summary: "An original-words summary of Rob Fitzpatrick's The Mom Test: three rules for customer discovery interviews, how to spot compliments, fluff, and feature requests, plus an interactive mindmap.",
+    summaryId: "Ringkasan dengan kata-kata sendiri dari The Mom Test karya Rob Fitzpatrick: tiga aturan wawancara pelanggan, cara mengenali pujian, basa-basi, dan permintaan fitur, plus mindmap interaktif.",
     date: "2026-12-02",
-    readMin: 6,
+    readMin: 7,
     image: "assets/images/blog-ebook-mom-test.webp",
     section: "Ebook · Customer Discovery",
-    book: { author: "Rob Fitzpatrick", year: 2013, mindmap: "mindmaps/the-mom-test.html",
-            ideas: ["Talk about their life", "Past specifics > future opinions", "Listen more", "Commitment & advancement"] },
+    keywords: ["The Mom Test summary", "customer discovery interviews", "Rob Fitzpatrick book note", "product discovery questions", "book mindmap"],
+    book: {
+      author: "Rob Fitzpatrick",
+      year: 2013,
+      mindmap: "mindmaps/the-mom-test.html",
+      ideas: ["Talk about their life", "Past specifics > future opinions", "Listen more", "Commitment & advancement"],
+    },
   },
   {
     slug: "product-prioritization-rice-vs-ice",
@@ -38,12 +42,13 @@ export const POSTS = [
     category: "product-management",
     title: "RICE vs ICE: How to Pick a Prioritization Model Your Team Will Actually Use",
     titleId: "RICE vs ICE: Cara Memilih Model Prioritas yang Benar-Benar Dipakai Tim",
-    summary: "Both frameworks turn a messy backlog into a ranked list. Here is the formula behind each, a worked example, and a simple rule for choosing between them.",
-    summaryId: "Kedua framework mengubah backlog berantakan menjadi daftar berperingkat. Berikut rumus, contoh hitungan, dan aturan sederhana untuk memilih salah satunya.",
+    summary: "Compare RICE and ICE scoring frameworks side by side: exact formulas, worked backlog math, pros and cons, and a practical decision rule for Product Managers.",
+    summaryId: "Bandingkan framework RICE dan ICE secara langsung: rumus lengkap, contoh hitungan backlog, kelebihan dan kekurangan, serta panduan memilihnya untuk Product Manager.",
     date: "2026-12-02",
-    readMin: 5,
+    readMin: 7,
     image: "assets/images/blog-product-management.webp",
     section: "Product Management · Prioritization",
+    keywords: ["RICE vs ICE", "product prioritization framework", "RICE score formula", "backlog prioritization", "product management"],
   },
   {
     slug: "sql-cohort-retention-analysis",
@@ -51,12 +56,20 @@ export const POSTS = [
     category: "data-analyst",
     title: "SQL Cohort Retention Analysis, Step by Step (Copy-Paste Query)",
     titleId: "Analisis Retensi Kohort dengan SQL, Langkah demi Langkah (Query Siap Pakai)",
-    summary: "Build a weekly retention table in plain SQL: define cohorts, count activity per week, and read the result like an analyst. Includes a PostgreSQL query.",
-    summaryId: "Bangun tabel retensi mingguan dengan SQL biasa: tentukan kohort, hitung aktivitas per minggu, dan baca hasilnya seperti analis. Termasuk query PostgreSQL.",
+    summary: "Build a weekly user retention table in plain PostgreSQL: define cohorts, deduplicate active weeks, compute retention rates, and avoid common date-truncation pitfalls.",
+    summaryId: "Bangun tabel retensi pengguna mingguan dengan PostgreSQL: tentukan kohort, deduplikasi minggu aktif, hitung persentase retensi, dan hindari jebakan zona waktu.",
     date: "2026-12-02",
-    readMin: 6,
+    readMin: 7,
     image: "assets/images/blog-data-analyst.webp",
     section: "Data Analyst · SQL",
+    keywords: ["SQL cohort retention analysis", "PostgreSQL retention query", "weekly cohort table SQL", "product analytics SQL", "data analyst playbook"],
+    howToSteps: [
+      "Define each user's signup cohort week using DATE_TRUNC",
+      "Deduplicate user activity events per active week",
+      "Join cohorts to activity and compute week offset",
+      "Divide active users by cohort size to calculate retention percentage",
+      "Pivot and audit incomplete trailing cohorts",
+    ],
   },
   {
     slug: "data-science-for-product-teams",
@@ -64,12 +77,13 @@ export const POSTS = [
     category: "data-science",
     title: "Where Data Science Actually Helps a Product Team (and Where It Doesn't)",
     titleId: "Di Mana Data Science Benar-Benar Membantu Tim Produk (dan Di Mana Tidak)",
-    summary: "Forecasting, experimentation, segmentation and ranking are strong fits. Here is a checklist to decide if a problem needs a model or just a good query.",
-    summaryId: "Forecasting, eksperimen, segmentasi, dan ranking adalah kasus yang cocok. Berikut checklist untuk menentukan apakah masalah butuh model atau cukup query yang baik.",
+    summary: "A practical framework for deciding when a product problem needs forecasting, experimentation, clustering, or ranking versus a straightforward SQL query or rule.",
+    summaryId: "Kerangka praktis untuk menentukan kapan masalah produk butuh forecasting, eksperimen, segmentasi, atau ranking dibanding cukup query SQL atau aturan sederhana.",
     date: "2026-12-02",
-    readMin: 5,
+    readMin: 7,
     image: "assets/images/blog-data-science.webp",
     section: "Data Science · Applied",
+    keywords: ["data science for product teams", "when to use machine learning", "product data science use cases", "SQL vs ML model", "applied data science"],
   },
   {
     slug: "ai-evals-for-llm-features",
@@ -77,12 +91,20 @@ export const POSTS = [
     category: "ai-engineer",
     title: "Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist",
     titleId: "Mengevaluasi Fitur LLM: Checklist Praktis Kualitas, Biaya, dan Latensi",
-    summary: "Before shipping an AI feature, build a small golden dataset, define rubrics, track cost per request and p95 latency, and gate releases on regressions.",
-    summaryId: "Sebelum merilis fitur AI, buat dataset acuan kecil, tentukan rubrik, pantau biaya per request dan latensi p95, serta tahan rilis jika terjadi regresi.",
+    summary: "Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.",
+    summaryId: "Rilis fitur AI yang andal dengan evaluasi LLM terukur: bangun golden dataset, susun rubrik kualitas, pantau biaya token dan latensi p95, serta pasang gate di CI.",
     date: "2026-12-02",
-    readMin: 6,
+    readMin: 8,
     image: "assets/images/blog-ai-engineer.webp",
     section: "AI Engineer · Evaluation",
+    keywords: ["LLM evaluation checklist", "AI evals", "golden dataset LLM", "LLM cost and latency p95", "AI engineering"],
+    howToSteps: [
+      "Collect 50 to 200 representative test inputs including edge cases",
+      "Define binary or short-scale scoring rubrics for output quality",
+      "Benchmark cost per request and p50/p95 latency under load",
+      "Automate regression gates in CI before merging prompt or model changes",
+      "Sample production logs and feed real failures back into the golden dataset",
+    ],
   },
   {
     slug: "marketing-funnel-metrics-that-matter",
@@ -90,12 +112,13 @@ export const POSTS = [
     category: "marketing",
     title: "Marketing Funnel Metrics That Matter: From Click to Payback",
     titleId: "Metrik Funnel Marketing yang Penting: Dari Klik hingga Balik Modal",
-    summary: "Which numbers to track at each stage of the funnel, how CAC, ROAS and payback period relate, and the common traps that make dashboards lie.",
-    summaryId: "Angka apa yang perlu dipantau di tiap tahap funnel, hubungan CAC, ROAS, dan payback period, serta jebakan umum yang membuat dashboard menyesatkan.",
+    summary: "Map the exact metrics for every marketing funnel stage, calculate CAC, ROAS, LTV:CAC, and payback period, and spot attribution traps before they distort spend.",
+    summaryId: "Petakan metrik inti di tiap tahap funnel marketing, hitung CAC, ROAS, LTV:CAC, dan payback period, serta kenali jebakan atribusi yang menyesatkan anggaran.",
     date: "2026-12-02",
-    readMin: 5,
+    readMin: 7,
     image: "assets/images/blog-marketing.webp",
     section: "Marketing · Funnel Analytics",
+    keywords: ["marketing funnel metrics", "CAC vs ROAS", "CAC payback period formula", "LTV CAC ratio", "growth marketing analytics"],
   },
   {
     slug: "controlled-experiment-product-growth",
@@ -159,343 +182,1076 @@ export const POSTS = [
   },
 ];
 
+// Additional self-contained <50-word FAQs appended to the 4 existing essays (bringing each from 3 -> 5 FAQs)
+export const LEGACY_EXTRA_FAQS = {
+  "controlled-experiment-product-growth": [
+    {
+      q: "What makes a product release a controlled experiment?",
+      a: "A controlled release states one falsifiable hypothesis, isolates a single primary variable, tracks a clear success metric alongside guardrails, and compares a test cohort against an untouched control group before rolling out broadly.",
+    },
+    {
+      q: "Why should teams define guardrail metrics before launching an A/B test?",
+      a: "Guardrail metrics such as error rate, page load speed, or churn protect product health. Without them, a short-term lift in clicks can mask regressions that hurt long-term user retention.",
+    },
+  ],
+  "sql-ga4-mixpanel-product-funnel": [
+    {
+      q: "Why use both GA4 and Mixpanel instead of just one analytics tool?",
+      a: "GA4 excels at acquisition channel attribution and web traffic reporting, while Mixpanel specializes in event-level user funnels and retention cohorts. Combining both with a SQL warehouse gives complete end-to-end visibility.",
+    },
+    {
+      q: "What should a clean event taxonomy include before engineering instruments tracking?",
+      a: "A clean taxonomy documents each event name in consistent verb-noun format, required properties, data types, trigger location, and the exact product decision the event informs.",
+    },
+  ],
+  "food-science-japan-qc-to-data-pm": [
+    {
+      q: "How do Japanese Quality Control habits transfer to software Product Management?",
+      a: "Japanese Quality Control trains teams to document standard baselines, investigate root causes instead of symptoms, and verify every process tweak with objective measurements—the exact discipline behind reliable product experimentation.",
+    },
+    {
+      q: "Can someone without a computer science degree succeed in Data Analytics and PM?",
+      a: "Yes. Scientific degrees teach experimental design, statistical rigor, and structured problem solving. Pairing that foundation with SQL, BI tools, and hands-on product shipping builds strong analytical Product Managers.",
+    },
+  ],
+  "voice-of-customer-to-roadmap": [
+    {
+      q: "How often should a Product Manager review Voice-of-Customer logs?",
+      a: "Review support tickets, user interviews, and community feedback weekly to spot urgent regressions, and synthesize tagged themes monthly before quarterly roadmap prioritization sessions.",
+    },
+    {
+      q: "What is the best way to close the loop with users after shipping a requested fix?",
+      a: "Notify the exact users who reported the friction via changelog or direct follow-up, then measure whether their activation or retention improved in Mixpanel or SQL cohorts.",
+    },
+  ],
+};
+
 // ---------------------------------------------------------------------------
-// Article content for generated posts. Written as original explanatory content.
+// Full SEO + AEO + GEO structured articles (900-1,300 words, Definition-first H2,
+// H2/H3 skeleton, styled tables, callouts, copyable code boxes, 5 <50w FAQs).
 // ---------------------------------------------------------------------------
 export const CONTENT = {
   "book-note-the-mom-test": {
-    tldr: "<dfn>The Mom Test</dfn> by Rob Fitzpatrick is a short guide to customer interviews. Its core idea: never ask people whether your idea is good; ask about their real life and past behavior, and treat compliments as noise.",
+    tldr: "<dfn>The Mom Test</dfn> by Rob Fitzpatrick (2013) is a practical playbook for running customer discovery interviews that produce honest evidence instead of polite compliments. Its core rule is simple: talk about the user's real life and past behavior, never pitch your idea early, and validate interest only through concrete commitments.",
     body: `
-<h2>What the book is about</h2>
-<p>The Mom Test (Rob Fitzpatrick, 2013) argues that even your mom will lie to you about your business idea, not out of malice but out of kindness. The fix is not to find more honest people; it is to ask questions that are hard to lie about. This note is my own paraphrase of the key ideas, not a substitute for reading the book.</p>
+<h2>What Is The Mom Test?</h2>
+<p><dfn>The Mom Test</dfn> is a customer interview framework created by entrepreneur and author Rob Fitzpatrick in 2013 that teaches founders and Product Managers how to ask questions even their own mother cannot lie to. Instead of asking whether an idea sounds good—which invites social politeness and false positives—the framework shifts every conversation toward verifiable facts from the customer's recent past.</p>
+<p>This article is an original paraphrased study note summarizing the book's core concepts for product discovery teams. It is not a replacement for reading Rob Fitzpatrick's full book, which includes detailed interview transcripts and B2B sales scenarios.</p>
 
-<h2>The three rules</h2>
-<ol>
-<li><strong>Talk about their life instead of your idea.</strong> Learn how they currently handle the problem before you describe your solution.</li>
-<li><strong>Ask about specifics in the past instead of generics or opinions about the future.</strong> "Tell me about the last time this happened" beats "Would you use this?"</li>
-<li><strong>Talk less and listen more.</strong> Every minute you spend pitching is a minute you are not learning.</li>
-</ol>
-
-<h2>Three kinds of bad data</h2>
-<div class="geo-table-wrap not-typeset">
-<table class="geo-table">
-<caption>Bad signals in a customer conversation and how to respond</caption>
-<thead><tr><th>Bad signal</th><th>What it sounds like</th><th>Better move</th></tr></thead>
-<tbody>
-<tr><td>Compliments</td><td>"That's a great idea!"</td><td>Thank them, then steer back to facts about their situation.</td></tr>
-<tr><td>Fluff</td><td>"I usually...", "I would definitely..." (generic or hypothetical)</td><td>Ask for a specific recent example.</td></tr>
-<tr><td>Ideas</td><td>"You should add feature X."</td><td>Ask why they want it and what they do today.</td></tr>
-</tbody>
-</table>
+<div class="callout-card callout-sky not-typeset">
+    <div class="callout-label">Core Principle · The Three Rules</div>
+    <ul>
+        <li><strong>Talk about their life instead of your idea:</strong> Explore how they handle the workflow today before mentioning your product.</li>
+        <li><strong>Ask about specifics in the past instead of generics or future opinions:</strong> Past actions are factual; future promises are usually wishful thinking.</li>
+        <li><strong>Talk less and listen more:</strong> Every minute spent pitching reduces your chance of uncovering an unexpected constraint.</li>
+    </ul>
 </div>
 
-<h2>Questions that tend to work</h2>
-<ul>
-<li>"Talk me through the last time you ran into this."</li>
-<li>"What else have you tried to solve it?"</li>
-<li>"How much does this problem cost you, in time or money?"</li>
-<li>"Why is that important to you?"</li>
-</ul>
+<h2>Why Honest Customer Conversations Matter</h2>
+<p>Most failed products are not built because teams ignored users—they fail because teams asked leading questions that confirmed their own assumptions. When you pitch an app to friends, colleagues, or prospective customers, social norms pressure them to encourage you. You leave the meeting energized, spend months building, and launch to silence.</p>
+<p>Clean customer discovery eliminates this waste before engineering writes a line of code. By separating genuine urgency from casual sympathy, you learn whether a problem is painful enough that users already spend time, workarounds, or budget trying to fix it.</p>
 
-<h2>Commitment and advancement</h2>
-<p>A conversation should end with a real next step, not just friendly words. Commitment means the person gives up something of value: time, reputation (an introduction), or money (a pre-order). Advancement means the relationship moves forward, for example to a follow-up meeting or a trial. If none of that happens, treat the meeting as a polite "no".</p>
+<h2>How The Mom Test Works</h2>
+<p>Fitzpatrick organizes customer interviews around filtering out noisy signals, asking fact-anchored questions, and ending every conversation with a concrete test of commitment.</p>
 
-<h2>How I would apply it in product work</h2>
-<p>Pair these interviews with funnel data: analytics shows where users drop off, and well-run interviews explain why. That is the same loop described in <a href="voice-of-customer-to-roadmap.html">Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps</a>.</p>
+<h3>Spotting and Deflecting Three Types of Bad Data</h3>
+<p>Almost every misleading interview answer falls into one of three buckets: compliments, fluff, or premature feature requests. Recognizing them in real time lets you steer the conversation back to reality.</p>
 
-<h2>Explore the mindmap</h2>
-<p>I turned the book's structure into an interactive mindmap: <a href="mindmaps/the-mom-test.html"><strong>open The Mom Test mindmap</strong></a>. Click a node to expand or collapse it, and download it as an image.</p>
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Three Types of Bad Interview Data and How to Redirect Them</caption>
+        <thead>
+            <tr>
+                <th>Bad Signal</th>
+                <th>What It Sounds Like</th>
+                <th>Why It Misleads You</th>
+                <th>Better Follow-Up Question</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Compliments</strong></td>
+                <td>"That's such a smart idea—I love it!"</td>
+                <td>Protects your feelings without proving willingness to adopt or pay.</td>
+                <td>"Thanks! Walk me through how you handled this last week without a tool."</td>
+            </tr>
+            <tr>
+                <td><strong>Fluff (Generics &amp; Hypotheticals)</strong></td>
+                <td>"I usually track everything" or "I would definitely buy that."</td>
+                <td>Describes an idealized self-image rather than real behavior.</td>
+                <td>"When was the last time that happened? What did you actually do step by step?"</td>
+            </tr>
+            <tr>
+                <td><strong>Feature Requests / Ideas</strong></td>
+                <td>"You should add an AI export button and Slack alerts."</td>
+                <td>Jumps to a surface solution without exposing the underlying workflow pain.</td>
+                <td>"Why would that matter in your day? How do you work around not having it now?"</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3>Separating Weak Questions from Mom-Test Questions</h3>
+<p>A question passes the Mom Test if it reveals useful truth even when the listener wants to be nice. Compare typical founder questions against fact-based alternatives:</p>
+
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Weak Pitch Questions vs. Strong Mom-Test Discovery Questions</caption>
+        <thead>
+            <tr>
+                <th>Fails the Mom Test (Opinion-Seeking)</th>
+                <th>Passes the Mom Test (Fact-Seeking)</th>
+                <th>Signal Uncovered</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>"Do you think this is a good idea?"</td>
+                <td>"What is the hardest part about doing this task today?"</td>
+                <td>Whether your target problem ranks among their real priorities.</td>
+            </tr>
+            <tr>
+                <td>"Would you pay $20/month for this?"</td>
+                <td>"What tools or workarounds are you already paying for right now?"</td>
+                <td>Existing budget ownership and proof of active spend.</td>
+            </tr>
+            <tr>
+                <td>"How often would you use an app like this?"</td>
+                <td>"Talk me through the last time you ran into this issue."</td>
+                <td>Actual frequency, context, and emotional friction.</td>
+            </tr>
+            <tr>
+                <td>"Would feature X solve your problem?"</td>
+                <td>"What else have you tried to fix this, and why did it fall short?"</td>
+                <td>Switching motivation and hidden constraints.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3>Testing Interest with Commitment and Advancement</h3>
+<p>Words are free; real customer interest costs something. Fitzpatrick defines two outcomes that prove a meeting succeeded: <strong>commitment</strong> (the user gives up time, reputation through an introduction, or money via a deposit/pre-order) and <strong>advancement</strong> (the relationship moves clearly to the next concrete stage, such as a follow-up workshop with their team). A warm "keep me posted when it launches" with no next step is a polite rejection.</p>
+
+<h2>Practical Step-by-Step Guide to Running a Discovery Call</h2>
+<p>Use this repeatable five-step workflow to apply The Mom Test in product discovery sprints:</p>
+<ol>
+    <li><strong>List your 3 scariest assumptions first:</strong> Before booking interviews, write down the three beliefs that would kill your product if proven false (e.g., frequency of the problem, who holds budget, or current workaround cost).</li>
+    <li><strong>Open casually without pitching:</strong> Frame the call around learning how they do their job today. Keep your own solution hidden during the first 70% of the conversation.</li>
+    <li><strong>Anchor every answer to a specific past event:</strong> Whenever a user speaks in generalities ("we always..."), ask for the single most recent instance and follow the concrete timeline.</li>
+    <li><strong>Ask for a concrete commitment at the end:</strong> Once a real pain point surfaces, request a small sacrifice—an introduction to a colleague, 30 minutes with a clickable prototype, or a signed pilot slot.</li>
+    <li><strong>Capture structured notes immediately and pair with data:</strong> Log exact quotes, pain frequency, and commitments in a shared repository, then cross-check the theme against SQL or Mixpanel funnel drop-offs as outlined in <a href="voice-of-customer-to-roadmap.html">Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps</a>.</li>
+</ol>
+
+<h2>Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">Discovery Pitfalls That Corrupt Research</div>
+    <ul>
+        <li><strong>Pitching too early:</strong> Explaining your app in minute one turns a discovery interview into a sales pitch and triggers polite agreement.</li>
+        <li><strong>Treating a single passionate user as a market:</strong> One enthusiastic quote proves an anecdote, not broad willingness to switch—validate patterns across multiple independent interviews.</li>
+        <li><strong>Keeping notes inside one person's head:</strong> Unshared interviews fail to persuade engineers or executives; share concise summaries with direct quotes and commitment outcomes.</li>
+        <li><strong>Ignoring silent indifference:</strong> If a user complains about an issue yet has never searched for a workaround or spent a minute fixing it, they probably will not adopt your tool either.</li>
+    </ul>
+</div>
+
+<h2>Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>Good customer discovery asks about real past behavior, never hypothetical future adoption.</li>
+        <li>Compliments, generic statements, and unexamined feature requests are bad data—deflect them back to concrete facts.</li>
+        <li>Validate serious demand through commitment (time, reputation, or money) rather than verbal praise.</li>
+        <li>Explore the complete visual structure in the <a href="mindmaps/the-mom-test.html"><strong>Interactive Mindmap of The Mom Test</strong></a>, or see how interview insights feed sprint scoring in <a href="product-prioritization-rice-vs-ice.html">RICE vs ICE Prioritization</a>.</li>
+    </ul>
+</div>
 `,
     faqs: [
-      { q: "Who wrote The Mom Test and what is it about?", a: "Rob Fitzpatrick wrote it in 2013. It teaches how to run customer conversations so you learn whether a business idea is worth pursuing, even when people are trying to be polite." },
-      { q: "What is the main rule of the Mom Test?", a: "Do not ask people whether your idea is good. Ask about their life and what they have actually done in the past, and treat compliments, generic claims and feature requests with caution." },
-      { q: "Is this a full summary of the book?", a: "No. It is a short summary in my own words to help you decide whether to read it. The book itself contains many more examples and detail." },
+      {
+        q: "What is The Mom Test in product management?",
+        a: "The Mom Test is a customer interview method by Rob Fitzpatrick (2013) built on asking about users' real past behavior rather than pitching your idea, so politeness cannot distort your product research.",
+      },
+      {
+        q: "What are the three rules of The Mom Test?",
+        a: "First, talk about the customer's life instead of your idea. Second, ask about specifics in the past instead of future opinions. Third, talk less and listen more.",
+      },
+      {
+        q: "Why are compliments considered bad data in customer interviews?",
+        a: "Compliments cost the listener nothing and usually reflect social politeness rather than real buying intent. Without evidence of past workarounds or a concrete commitment, praise predicts neither adoption nor revenue.",
+      },
+      {
+        q: "What counts as real commitment after a discovery interview?",
+        a: "Real commitment requires giving up something valuable: dedicated time for a follow-up prototype review, reputation via an introduction to a decision-maker, or money through a paid pilot or pre-order.",
+      },
+      {
+        q: "How does The Mom Test connect with quantitative product analytics?",
+        a: "Product analytics like SQL and Mixpanel reveal where users drop off in a funnel, while Mom-Test interviews uncover why they hesitated—combining both prevents teams from building the wrong fix.",
+      },
     ],
   },
 
   "product-prioritization-rice-vs-ice": {
-    tldr: "<dfn>RICE</dfn> scores work as (Reach × Impact × Confidence) ÷ Effort. <dfn>ICE</dfn> averages or multiplies Impact, Confidence and Ease. Use ICE for fast, early decisions and RICE when you have usage data and need to compare bigger bets.",
+    tldr: "<dfn>RICE</dfn> scores product initiatives as (Reach × Impact × Confidence) ÷ Effort, while <dfn>ICE</dfn> multiplies Impact × Confidence × Ease on a 1–10 scale. Choose ICE for fast early-stage shortlisting when usage data is sparse, and use RICE when comparing larger cross-team bets backed by real traffic or funnel metrics.",
     body: `
-<h2>Why a scoring model at all</h2>
-<p>Without a shared method, the backlog is ranked by whoever speaks loudest. A scoring model does not give you the "right" answer; it forces the team to state assumptions (how many users, how big an effect, how sure are we) so they can be challenged.</p>
+<h2>What Are RICE and ICE Prioritization Frameworks?</h2>
+<p><dfn>RICE</dfn> and <dfn>ICE</dfn> are quantitative backlog scoring models that help Product Managers rank competing initiatives by expected value relative to team effort. Originally popularized by Intercom, RICE explicitly incorporates audience Reach and person-month Effort, whereas ICE—widely used in growth experimentation—condenses prioritization into three quick 1-to-10 ratings: Impact, Confidence, and Ease.</p>
+<p>Neither formula replaces product strategy. Instead, both frameworks force teams to expose hidden assumptions—how many users a change touches, how strong the evidence is, and how expensive it is to ship—so disagreements become concrete and testable.</p>
 
-<h2>RICE in one formula</h2>
-<p><strong>RICE score = (Reach × Impact × Confidence) ÷ Effort</strong></p>
-<ul>
-<li><strong>Reach:</strong> users or events affected in a period, for example 2,000 users per quarter.</li>
-<li><strong>Impact:</strong> a rough scale such as 3 (massive), 2 (high), 1 (medium), 0.5 (low), 0.25 (minimal).</li>
-<li><strong>Confidence:</strong> 100%, 80% or 50% depending on how strong your evidence is.</li>
-<li><strong>Effort:</strong> person-months (or person-weeks) for the whole team.</li>
-</ul>
-
-<h2>ICE in one formula</h2>
-<p><strong>ICE score = Impact × Confidence × Ease</strong>, each rated 1 to 10. It is quicker because it skips Reach and uses a single Ease rating instead of an effort estimate.</p>
-
-<h2>Worked example</h2>
-<div class="geo-table-wrap not-typeset">
-<table class="geo-table">
-<caption>Three backlog items scored with RICE</caption>
-<thead><tr><th>Idea</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>RICE</th></tr></thead>
-<tbody>
-<tr><td>Simplify onboarding step 2</td><td>4,000</td><td>1</td><td>80%</td><td>1</td><td>3,200</td></tr>
-<tr><td>Add referral program</td><td>1,500</td><td>2</td><td>50%</td><td>3</td><td>500</td></tr>
-<tr><td>Dark mode</td><td>3,000</td><td>0.5</td><td>80%</td><td>2</td><td>600</td></tr>
-</tbody>
-</table>
+<div class="formula-box not-typeset">
+    <strong>RICE Score</strong> = (Reach &times; Impact &times; Confidence) &divide; Effort<br>
+    <strong>ICE Score</strong>&nbsp; = Impact &times; Confidence &times; Ease &nbsp;(each rated 1&ndash;10)
+    <span class="formula-note">Higher scores indicate greater expected return per unit of effort. Re-score whenever new experiment or discovery evidence arrives.</span>
 </div>
-<p>Onboarding wins here because many users hit it, the evidence is decent, and the effort is small. Notice that the ranking would change if Confidence on the referral program rose to 100% after a test.</p>
 
-<h2>Which one should you use?</h2>
+<h2>Why Structured Prioritization Matters</h2>
+<p>Without a transparent scoring method, roadmaps drift toward the loudest stakeholder, the most recent support escalation, or whichever feature feels exciting that week. Over a quarter, engineering capacity fragments across low-leverage work while high-impact retention bottlenecks sit untouched.</p>
+<p>Consistent prioritization gives product, engineering, and design a shared language. When an executive asks why onboarding simplification ships ahead of dark mode, the team can point directly to affected user volume, confidence level, and engineering effort rather than personal opinion.</p>
+
+<h2>How RICE and ICE Work Side by Side</h2>
+<p>Both models evaluate upside against cost, yet they differ meaningfully in data requirements, scoring granularity, and resistance to personal bias.</p>
+
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>RICE vs. ICE Comparison Matrix for Product Teams</caption>
+        <thead>
+            <tr>
+                <th>Criterion</th>
+                <th>RICE (Intercom Model)</th>
+                <th>ICE (Growth Model)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Formula</strong></td>
+                <td>(Reach &times; Impact &times; Confidence) &divide; Effort</td>
+                <td>Impact &times; Confidence &times; Ease</td>
+            </tr>
+            <tr>
+                <td><strong>Reach / Audience Size</strong></td>
+                <td>Explicit real number (e.g., users per quarter)</td>
+                <td>Not separated; folded loosely into Impact</td>
+            </tr>
+            <tr>
+                <td><strong>Cost Representation</strong></td>
+                <td>Person-weeks or person-months across all roles</td>
+                <td>Subjective 1&ndash;10 Ease rating (10 = easiest)</td>
+            </tr>
+            <tr>
+                <td><strong>Speed to Score</strong></td>
+                <td>Moderate (requires analytics &amp; eng sizing)</td>
+                <td>Very fast (5&ndash;10 minutes in a workshop)</td>
+            </tr>
+            <tr>
+                <td><strong>Bias Resistance</strong></td>
+                <td>Higher—real Reach and Effort anchor estimates</td>
+                <td>Lower—1&ndash;10 scales drift across scorers</td>
+            </tr>
+            <tr>
+                <td><strong>Best Fit</strong></td>
+                <td>Quarterly roadmaps with established analytics</td>
+                <td>Early 0&rarr;1 products and rapid A/B test backlogs</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3>Understanding Each RICE Factor</h3>
 <ul>
-<li><strong>ICE</strong> when you are early, data is thin, and you need a quick shortlist.</li>
-<li><strong>RICE</strong> when you have usage numbers and need to compare projects of different sizes.</li>
-<li>Either way, re-score after you learn something, and never let the score override strategy or risk.</li>
+    <li><strong>Reach:</strong> Measured count of users or transactions hitting the feature in a fixed time window (for example, 4,000 signups per quarter pulled from SQL or Mixpanel).</li>
+    <li><strong>Impact:</strong> Discrete multiplier representing per-user effect: <code>3</code> (massive), <code>2</code> (high), <code>1</code> (medium), <code>0.5</code> (low), <code>0.25</code> (minimal).</li>
+    <li><strong>Confidence:</strong> Evidence discount: <code>100%</code> (validated data or experiment), <code>80%</code> (strong user interviews or funnel signal), <code>50%</code> (early hypothesis).</li>
+    <li><strong>Effort:</strong> Total person-months (or person-weeks) required across product, design, engineering, and QA.</li>
 </ul>
 
-<h2>Common mistakes</h2>
-<ul>
-<li>Scoring alone. Estimate together so engineering and design challenge the numbers.</li>
-<li>False precision. A score of 3,200 versus 3,100 is a tie.</li>
-<li>Ignoring dependencies, compliance, or strategic bets that a formula cannot capture.</li>
-</ul>
+<h3>Worked Backlog Example Using RICE</h3>
+<p>Consider a product team choosing one initiative for the upcoming month:</p>
+
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Worked RICE Scoring Example Across Three Backlog Candidates</caption>
+        <thead>
+            <tr>
+                <th>Backlog Initiative</th>
+                <th class="num">Reach / Qtr</th>
+                <th class="num">Impact</th>
+                <th class="num">Confidence</th>
+                <th class="num">Effort (PM)</th>
+                <th class="num">RICE Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Simplify onboarding step 2</strong></td>
+                <td class="num">4,000</td>
+                <td class="num">1.0</td>
+                <td class="num">80%</td>
+                <td class="num">1.0</td>
+                <td class="num"><strong>3,200</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Add dark mode theme</strong></td>
+                <td class="num">3,000</td>
+                <td class="num">0.5</td>
+                <td class="num">80%</td>
+                <td class="num">2.0</td>
+                <td class="num">600</td>
+            </tr>
+            <tr>
+                <td><strong>Launch referral reward program</strong></td>
+                <td class="num">1,500</td>
+                <td class="num">2.0</td>
+                <td class="num">50%</td>
+                <td class="num">3.0</td>
+                <td class="num">500</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>Onboarding simplification leads clearly because it reaches every new signup, has high evidence confidence from funnel drop-off data, and needs only one person-month. Notice how transparent the trade-off is: if a small discovery pilot raised referral Confidence from 50% to 100% and trimmed Effort to 1.5 person-months, its score would jump from 500 to 2,000.</p>
+
+<h3>Pros and Cons of Quantitative Scoring</h3>
+<div class="pros-cons-grid not-typeset">
+    <div class="pros-box">
+        <h3>Pros</h3>
+        <ul>
+            <li>Surfaces silent assumptions around audience size and build effort.</li>
+            <li>Reduces HiPPO (Highest Paid Person's Opinion) bias in planning meetings.</li>
+            <li>Creates an auditable record you can calibrate against real launch outcomes.</li>
+        </ul>
+    </div>
+    <div class="cons-box">
+        <h3>Cons</h3>
+        <ul>
+            <li>Can create false precision when two items score within 10% of each other.</li>
+            <li>Does not automatically capture legal compliance, security, or platform debt.</li>
+            <li>Easy to game if one person scores alone without engineering challenge.</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Practical Step-by-Step Guide to Running a Scoring Session</h2>
+<ol>
+    <li><strong>Align on one quarterly goal first:</strong> Filter out ideas unrelated to your active North Star metric (e.g., Day-7 retention or activation) before scoring begins.</li>
+    <li><strong>Pull real Reach numbers from analytics:</strong> Use SQL, GA4, or Mixpanel to replace guesses with measured funnel volume.</li>
+    <li><strong>Calibrate the Impact and Confidence rubric together:</strong> Agree on concrete anchor examples (such as a previous +10% activation launch = Impact 2) so everyone scores on the same scale.</li>
+    <li><strong>Size Effort with engineering and design in the room:</strong> Include QA, analytics instrumentation, and rollout time—not just happy-path coding.</li>
+    <li><strong>Review the ranked shortlist qualitatively:</strong> Check dependencies, strategic timing, and risk, then treat top candidates as testable hypotheses as detailed in <a href="controlled-experiment-product-growth.html">Treating Every Product Release Like a Controlled Experiment</a>.</li>
+</ol>
+
+<h2>Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">Prioritization Anti-Patterns</div>
+    <ul>
+        <li><strong>Treating minor score gaps as law:</strong> A RICE score of 3,200 versus 3,050 is statistically a tie—decide ties with strategy and sequencing.</li>
+        <li><strong>Never revisiting scores after learning:</strong> Confidence should rise or fall as soon as user interviews or A/B tests return fresh evidence.</li>
+        <li><strong>Mixing units inside Effort:</strong> Switching between person-days and person-months in the same spreadsheet invalidates every rank immediately.</li>
+    </ul>
+</div>
+
+<h2>Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Bottom Line · Choosing Between RICE and ICE</div>
+    <ul>
+        <li>Use <strong>ICE</strong> for fast growth-experiment triage or pre-product-market-fit startups lacking clean traffic data.</li>
+        <li>Use <strong>RICE</strong> for quarterly product roadmaps where SQL/Mixpanel Reach and engineering Effort estimates are available.</li>
+        <li>Pair scoring with qualitative discovery (<a href="book-note-the-mom-test.html">The Mom Test</a>) and post-launch measurement so your backlog improves every sprint.</li>
+    </ul>
+</div>
 `,
     faqs: [
-      { q: "What does RICE stand for?", a: "Reach, Impact, Confidence and Effort. The score is Reach times Impact times Confidence, divided by Effort." },
-      { q: "Is ICE or RICE better?", a: "Neither is universally better. ICE is faster and suits early stages; RICE adds Reach and an explicit effort estimate, which helps when comparing larger initiatives with real usage data." },
-      { q: "How do I choose Confidence values?", a: "Tie them to evidence: 100% for solid data or a validated test, 80% for good signals, 50% for a hunch. Revisit them as you learn." },
+      {
+        q: "What does RICE stand for in product management?",
+        a: "RICE stands for Reach, Impact, Confidence, and Effort. The score equals (Reach × Impact × Confidence) divided by Effort, ranking initiatives by expected user value per unit of team cost.",
+      },
+      {
+        q: "What is the main difference between RICE and ICE?",
+        a: "RICE requires an explicit Reach count and person-time Effort estimate, making it more objective for larger roadmaps. ICE drops Reach and uses a subjective 1–10 Ease score, making it faster for early triage.",
+      },
+      {
+        q: "When should a product team choose ICE over RICE?",
+        a: "Choose ICE when you have limited usage data, need to rank dozens of small growth experiments quickly, or operate in an early-stage product where formal effort sizing slows down learning.",
+      },
+      {
+        q: "How should teams assign Confidence percentages in RICE?",
+        a: "Anchor Confidence to evidence strength: 100% for validated analytics or prior experiments, 80% for solid customer interviews plus partial data, and 50% for untested hypotheses or stakeholder hunches.",
+      },
+      {
+        q: "Should a RICE score override compliance or technical debt work?",
+        a: "No. Allocate dedicated capacity buckets for security, legal compliance, and critical technical debt first, then use RICE or ICE to prioritize feature and growth initiatives within the remaining sprint capacity.",
+      },
     ],
   },
 
   "sql-cohort-retention-analysis": {
-    tldr: "A <dfn>cohort retention</dfn> table groups users by signup week and shows what share is still active in each following week. You need two things: a cohort definition and an activity log. The PostgreSQL query below builds it in one statement.",
+    tldr: "<dfn>SQL cohort retention analysis</dfn> groups users by their signup period (such as week or month) and calculates what percentage remains active in each subsequent period. Using three common table expressions in PostgreSQL—cohorts, deduplicated activity, and cohort sizes—you can produce an auditable retention table in a single query.",
     body: `
-<h2>What you are building</h2>
-<p>Retention answers a simple question: of the people who joined in a given week, how many came back after 1, 2, 3 weeks? Reading each row left to right shows the decay curve; comparing rows shows whether newer cohorts retain better than older ones.</p>
+<h2>What Is SQL Cohort Retention Analysis?</h2>
+<p><dfn>Cohort retention analysis</dfn> is an analytical method that groups users who share a common starting event—most often signup date or first purchase—and tracks what percentage of each group returns to perform a meaningful action over successive time intervals (Week 0, Week 1, Week 2, and beyond). Writing this logic directly in SQL gives analysts a transparent, reproducible source of truth that matches warehouse definitions across every BI dashboard.</p>
 
-<h2>Assumed tables</h2>
-<ul>
-<li><code>users(user_id, signup_ts)</code></li>
-<li><code>events(user_id, event_name, event_ts)</code> where an event such as <code>session_start</code> counts as "active".</li>
-</ul>
+<h2>Why Cohort Retention Matters More Than Total Active Users</h2>
+<p>Top-line metrics like Monthly Active Users (MAU) can climb for months even while a product is leaking users, simply because paid marketing pours new signups into the top of the funnel. Cohort retention removes acquisition noise by isolating each group of new users on its own row.</p>
+<p>Reading a cohort table horizontally shows how fast engagement decays after onboarding. Reading it vertically—comparing Week 4 retention across consecutive signup weeks—proves whether recent product releases actually improved stickiness.</p>
 
-<h2>The query (PostgreSQL)</h2>
+<h2>How a SQL Cohort Retention Query Works</h2>
+<p>Every warehouse retention query rests on two minimal source tables and three logical transformations.</p>
+
+<h3>Required Input Schema</h3>
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Minimum Warehouse Tables Needed for Cohort Retention</caption>
+        <thead>
+            <tr>
+                <th>Table</th>
+                <th>Key Columns</th>
+                <th>Role in Query</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>users</code></td>
+                <td><code>user_id</code>, <code>signup_ts</code></td>
+                <td>Assigns each user to exactly one cohort period (e.g., signup week).</td>
+            </tr>
+            <tr>
+                <td><code>events</code></td>
+                <td><code>user_id</code>, <code>event_name</code>, <code>event_ts</code></td>
+                <td>Records meaningful value actions that count a user as retained.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3>Copy-Paste PostgreSQL Cohort Retention Query</h3>
+<p>The query below builds a complete weekly retention dataset in standard PostgreSQL using clean Common Table Expressions (CTEs):</p>
+
+<div class="article-code not-typeset">
+    <div class="article-code-head">
+        <span class="article-code-lang">SQL · PostgreSQL</span>
+        <button type="button" class="article-copy-btn" onclick="copyCode(this)">Copy SQL</button>
+    </div>
 <pre><code>WITH cohorts AS (
-  SELECT user_id,
-         DATE_TRUNC('week', signup_ts)::date AS cohort_week
+  SELECT
+    user_id,
+    DATE_TRUNC('week', signup_ts AT TIME ZONE 'UTC')::date AS cohort_week
   FROM users
+  WHERE signup_ts &gt;= CURRENT_DATE - INTERVAL '12 weeks'
 ),
 cohort_sizes AS (
-  SELECT cohort_week, COUNT(*) AS cohort_size
+  SELECT
+    cohort_week,
+    COUNT(*) AS cohort_size
   FROM cohorts
   GROUP BY cohort_week
 ),
 activity AS (
-  SELECT DISTINCT user_id,
-         DATE_TRUNC('week', event_ts)::date AS active_week
+  SELECT DISTINCT
+    user_id,
+    DATE_TRUNC('week', event_ts AT TIME ZONE 'UTC')::date AS active_week
   FROM events
-  WHERE event_name = 'session_start'
+  WHERE event_name = 'core_action_completed'
 )
-SELECT c.cohort_week,
-       (a.active_week - c.cohort_week) / 7        AS week_number,
-       COUNT(DISTINCT a.user_id)                   AS active_users,
-       ROUND(100.0 * COUNT(DISTINCT a.user_id)
-             / cs.cohort_size, 1)                  AS retention_pct
+SELECT
+  c.cohort_week,
+  cs.cohort_size,
+  (a.active_week - c.cohort_week) / 7 AS week_number,
+  COUNT(DISTINCT a.user_id) AS active_users,
+  ROUND(100.0 * COUNT(DISTINCT a.user_id) / cs.cohort_size, 1) AS retention_pct
 FROM cohorts c
 JOIN activity a
   ON a.user_id = c.user_id
  AND a.active_week &gt;= c.cohort_week
 JOIN cohort_sizes cs
   ON cs.cohort_week = c.cohort_week
-GROUP BY c.cohort_week, week_number, cs.cohort_size
+GROUP BY c.cohort_week, cs.cohort_size, week_number
 ORDER BY c.cohort_week, week_number;</code></pre>
+</div>
 
-<h2>How it works</h2>
+<h3>How to Read the Output Matrix</h3>
+<p>Pivot <code>week_number</code> into columns inside Looker Studio, Metabase, or spreadsheets to produce a clean retention heatmap (illustrative sample figures):</p>
+
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Sample Weekly Cohort Retention Output (Illustrative Numbers)</caption>
+        <thead>
+            <tr>
+                <th>Cohort Week</th>
+                <th class="num">Cohort Size</th>
+                <th class="num">Week 0</th>
+                <th class="num">Week 1</th>
+                <th class="num">Week 2</th>
+                <th class="num">Week 3</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>2026-10-05</strong></td>
+                <td class="num">1,240</td>
+                <td class="num">100.0%</td>
+                <td class="num">38.2%</td>
+                <td class="num">27.1%</td>
+                <td class="num">22.4%</td>
+            </tr>
+            <tr>
+                <td><strong>2026-10-12</strong></td>
+                <td class="num">1,310</td>
+                <td class="num">100.0%</td>
+                <td class="num">41.5%</td>
+                <td class="num">30.4%</td>
+                <td class="num">25.0%</td>
+            </tr>
+            <tr>
+                <td><strong>2026-10-19</strong></td>
+                <td class="num">1,405</td>
+                <td class="num">100.0%</td>
+                <td class="num">46.0%</td>
+                <td class="num">34.2%</td>
+                <td class="num">&mdash;</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>Here, Week 1 retention rose steadily from 38.2% to 46.0% across three consecutive cohorts, signaling that onboarding changes shipped mid-October meaningfully improved early activation.</p>
+
+<h2>Practical Step-by-Step Guide to Implementing This in Your Warehouse</h2>
 <ol>
-<li><strong>cohorts</strong> assigns each user to the week they signed up.</li>
-<li><strong>activity</strong> keeps one row per user per active week (<code>DISTINCT</code> avoids double counting).</li>
-<li>Subtracting dates gives days; dividing by 7 gives the week offset (week 0 is the signup week).</li>
-<li>Dividing active users by cohort size gives the retention percentage.</li>
+    <li><strong>Choose a value-bearing active event:</strong> Replace <code>core_action_completed</code> with an action that proves real value delivery (e.g., report exported, workout logged, order placed), not a passive app open.</li>
+    <li><strong>Normalize both timestamps to one timezone:</strong> Always cast <code>signup_ts</code> and <code>event_ts</code> to the same timezone (typically UTC) before calling <code>DATE_TRUNC</code> so week boundaries never drift.</li>
+    <li><strong>Deduplicate user-week pairs early:</strong> Running <code>SELECT DISTINCT user_id, active_week</code> inside the <code>activity</code> CTE prevents power users with 50 events from inflating counts and speeds up the join.</li>
+    <li><strong>Guard against negative offsets:</strong> Keep <code>a.active_week &gt;= c.cohort_week</code> to filter out pre-signup anonymous events stitched retroactively to a user ID.</li>
+    <li><strong>Mask incomplete trailing periods:</strong> Exclude or gray out the current unfinished week in dashboards so stakeholders do not mistake partial data for a sudden crash.</li>
 </ol>
 
-<h2>Reading the result</h2>
+<h3>Dialect Quick-Reference (PostgreSQL vs. BigQuery vs. MySQL)</h3>
 <div class="geo-table-wrap not-typeset">
-<table class="geo-table">
-<caption>Example output (illustrative numbers)</caption>
-<thead><tr><th>Cohort week</th><th>Week 0</th><th>Week 1</th><th>Week 2</th><th>Week 3</th></tr></thead>
-<tbody>
-<tr><td>2026-10-05</td><td>100%</td><td>38%</td><td>27%</td><td>22%</td></tr>
-<tr><td>2026-10-12</td><td>100%</td><td>41%</td><td>30%</td><td>25%</td></tr>
-<tr><td>2026-10-19</td><td>100%</td><td>46%</td><td>34%</td><td>-</td></tr>
-</tbody>
-</table>
+    <table class="geo-table">
+        <caption>SQL Date Functions Across Popular Analytics Warehouses</caption>
+        <thead>
+            <tr>
+                <th>Operation</th>
+                <th>PostgreSQL</th>
+                <th>BigQuery</th>
+                <th>MySQL 8+</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Truncate to week</strong></td>
+                <td><code>DATE_TRUNC('week', ts)::date</code></td>
+                <td><code>DATE_TRUNC(DATE(ts), WEEK(MONDAY))</code></td>
+                <td><code>DATE_SUB(DATE(ts), INTERVAL WEEKDAY(ts) DAY)</code></td>
+            </tr>
+            <tr>
+                <td><strong>Week difference</strong></td>
+                <td><code>(active_week - cohort_week) / 7</code></td>
+                <td><code>DATE_DIFF(active_week, cohort_week, WEEK)</code></td>
+                <td><code>DATEDIFF(active_week, cohort_week) / 7</code></td>
+            </tr>
+        </tbody>
+    </table>
 </div>
-<p>If newer cohorts sit above older ones at the same week, something you changed is helping.</p>
 
-<h2>Pitfalls</h2>
-<ul>
-<li>Pick an "active" event that reflects real value, not just opening the app.</li>
-<li>Watch the newest cohort: incomplete weeks look like a drop but are just missing data.</li>
-<li>Use the same timezone for signup and events, or week boundaries will drift.</li>
-</ul>
-<p>For how this fits with event tracking, see <a href="sql-ga4-mixpanel-product-funnel.html">Building a Clean Product Analytics Stack</a>.</p>
+<h2>Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">SQL Retention Traps</div>
+    <ul>
+        <li><strong>Counting passive pageviews as retention:</strong> Automated reminder emails or push redirects inflate Week 1 numbers without proving lasting habit formation.</li>
+        <li><strong>Using <code>INNER JOIN</code> without preserving zero-activity cohorts:</strong> Always compute <code>cohort_size</code> from the <code>cohorts</code> table—not the joined result—otherwise your denominator shrinks whenever users never return.</li>
+        <li><strong>Mixing acquisition channels into one blended curve:</strong> Segment cohorts by channel or plan tier; high-intent organic cohorts often retain dramatically differently from paid social traffic.</li>
+    </ul>
+</div>
+
+<h2>Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>Cohort retention isolates true product stickiness from acquisition spikes.</li>
+        <li>Structure SQL retention queries with three clean CTEs: <code>cohorts</code>, <code>cohort_sizes</code>, and deduplicated <code>activity</code>.</li>
+        <li>Pair this query with clean upstream tracking in <a href="sql-ga4-mixpanel-product-funnel.html">Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel</a>.</li>
+    </ul>
+</div>
 `,
     faqs: [
-      { q: "What is cohort retention?", a: "It groups users by when they joined and measures what share of each group is still active in later periods, which shows whether your product keeps users over time." },
-      { q: "Does this query work outside PostgreSQL?", a: "The logic is portable, but date functions differ. In BigQuery or MySQL, replace DATE_TRUNC and the date subtraction with the equivalent functions such as DATE_DIFF." },
-      { q: "Which event should count as active?", a: "Choose an event that represents real value for your product, such as completing a core action, rather than a passive event like an app open." },
+      {
+        q: "What is SQL cohort retention analysis?",
+        a: "SQL cohort retention analysis groups users by their signup period and measures what percentage of each group performs a core active event in later weeks or months, directly inside your database.",
+      },
+      {
+        q: "Why should cohort size be calculated before joining to the events table?",
+        a: "Users who never return after signup disappear from an inner join with the events table. Computing cohort size from the users table first keeps the denominator accurate.",
+      },
+      {
+        q: "Which event should define an active user in a retention table?",
+        a: "Pick an event that reflects real value delivery for your product—such as completing a core workflow or transaction—rather than a passive event like opening an app or loading a landing page.",
+      },
+      {
+        q: "Can I run this PostgreSQL cohort query in BigQuery or MySQL?",
+        a: "Yes. Keep the exact three-CTE structure, and swap DATE_TRUNC and date subtraction for BigQuery's DATE_TRUNC/DATE_DIFF or MySQL's WEEKDAY/DATEDIFF equivalents.",
+      },
+      {
+        q: "Why does the newest cohort week often look artificially low?",
+        a: "The most recent week has not finished collecting all seven days of user activity yet. Always hide or flag incomplete trailing periods before sharing retention charts with stakeholders.",
+      },
     ],
   },
 
   "data-science-for-product-teams": {
-    tldr: "Data science helps most when a decision repeats, data is plentiful, and a better prediction changes what you do: forecasting, experimentation, segmentation, ranking. If the answer is one number once, a good SQL query is usually enough.",
+    tldr: "<dfn>Product data science</dfn> delivers the highest return when a decision repeats frequently, clean historical data exists, and a better prediction directly changes product behavior—such as forecasting, experimentation, segmentation, or ranking. If a team only needs one answer once, a well-written SQL query or simple heuristic beats a machine learning model.",
     body: `
-<h2>Start with the decision, not the model</h2>
-<p>Teams often ask "can we use machine learning here?" A better question is "what decision will change if we know this?" If nothing changes, the model is decoration.</p>
+<h2>What Is Product Data Science?</h2>
+<p><dfn>Product data science</dfn> is the applied practice of using statistical inference, causal experimentation, and machine learning models to improve product decisions and user-facing features. Unlike pure research modeling, product data science is judged entirely by whether it moves a measurable business or user outcome—such as retention, conversion, or operational efficiency—beyond what a simpler rule already achieves.</p>
 
-<h2>Where it tends to pay off</h2>
+<h2>Why Starting With the Decision Beats Starting With a Model</h2>
+<p>Many teams fall into a costly trap: they pick an algorithm first ("let's build a churn model") before defining who will act on its output. A model with impressive offline accuracy creates zero business value if marketing has no retention workflow, or if engineering cannot serve predictions within latency limits.</p>
+<p>Framing every request around the recurring decision clarifies immediately whether you need a one-time SQL analysis, a deterministic rule, an A/B experiment, or a production machine learning pipeline.</p>
+
+<h2>How Data Science Fits Into Product Work</h2>
+<p>Product problems cluster into five high-leverage patterns where statistical modeling or machine learning reliably outperforms manual guesswork.</p>
+
 <div class="geo-table-wrap not-typeset">
-<table class="geo-table">
-<caption>Product problems and the data science approach that fits</caption>
-<thead><tr><th>Problem</th><th>Approach</th><th>Decision it supports</th></tr></thead>
-<tbody>
-<tr><td>Plan capacity or targets</td><td>Time-series forecasting</td><td>Staffing, inventory, goal setting</td></tr>
-<tr><td>Did the change work?</td><td>Experiment design and analysis</td><td>Ship, iterate or roll back</td></tr>
-<tr><td>Different users behave differently</td><td>Clustering and segmentation</td><td>Targeting, messaging, pricing tiers</td></tr>
-<tr><td>Too many items to show</td><td>Ranking and recommendation</td><td>What appears first in feeds or search</td></tr>
-<tr><td>Who is likely to churn?</td><td>Classification</td><td>Retention outreach</td></tr>
-</tbody>
-</table>
+    <table class="geo-table">
+        <caption>High-Leverage Product Data Science Patterns vs. Simpler Alternatives</caption>
+        <thead>
+            <tr>
+                <th>Product Problem</th>
+                <th>Data Science Approach</th>
+                <th>Decision It Drives</th>
+                <th>Simpler Baseline to Beat First</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Did a feature actually work?</strong></td>
+                <td>Experiment design &amp; causal inference</td>
+                <td>Ship globally, iterate, or roll back</td>
+                <td>Pre/post trend check (vulnerable to seasonality)</td>
+            </tr>
+            <tr>
+                <td><strong>Capacity &amp; revenue planning</strong></td>
+                <td>Time-series forecasting</td>
+                <td>Inventory, support staffing, quarterly goals</td>
+                <td>4-week moving average or year-over-year growth</td>
+            </tr>
+            <tr>
+                <td><strong>Users behave very differently</strong></td>
+                <td>Clustering &amp; behavioral segmentation</td>
+                <td>Lifecycle messaging, onboarding paths, pricing tiers</td>
+                <td>Manual rules (e.g., power vs. casual by usage count)</td>
+            </tr>
+            <tr>
+                <td><strong>Too many items to display</strong></td>
+                <td>Ranking &amp; recommendation systems</td>
+                <td>Feed ordering, search relevance, related items</td>
+                <td>Sort by popularity, recency, or category match</td>
+            </tr>
+            <tr>
+                <td><strong>Preventing silent churn</strong></td>
+                <td>Propensity / churn classification</td>
+                <td>Targeted save offers or CS outreach</td>
+                <td>Inactivity trigger (e.g., zero sessions in 14 days)</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
-<h2>Where it usually does not</h2>
-<ul>
-<li>You have a few hundred rows and a simple question.</li>
-<li>The metric is not trusted or events are tracked inconsistently.</li>
-<li>There is no owner or process to act on the output.</li>
-</ul>
+<h3>SQL Query vs. Heuristic Rule vs. Machine Learning Model</h3>
+<div class="pros-cons-grid not-typeset">
+    <div class="pros-box">
+        <h3>When Data Science Pays Off</h3>
+        <ul>
+            <li>The decision repeats thousands of times (personalizing feeds, scoring risk, bidding).</li>
+            <li>Multiple interacting signals matter simultaneously beyond 2–3 threshold rules.</li>
+            <li>Historical labels are reliable, clean, and linked to an action owner.</li>
+        </ul>
+    </div>
+    <div class="cons-box">
+        <h3>When a SQL Query or Rule Wins</h3>
+        <ul>
+            <li>You have fewer than a few thousand labeled rows or noisy event instrumentation.</li>
+            <li>Stakeholders need a one-off sizing answer for a quarterly roadmap review.</li>
+            <li>No downstream workflow exists to act automatically or manually on predictions.</li>
+        </ul>
+    </div>
+</div>
 
-<h2>A short checklist before building anything</h2>
+<h3>Experimentation Is Applied Data Science</h3>
+<p>Some of the highest-ROI data science work involves zero neural networks. Proper power calculations, minimum detectable effect sizing, avoiding early peeking, and analyzing heterogeneous treatment effects save teams months of chasing false wins. See <a href="controlled-experiment-product-growth.html">Treating Every Product Release Like a Controlled Experiment</a> for how experimentation pairs with product launches.</p>
+
+<h2>Practical Step-by-Step Readiness Checklist Before Modeling</h2>
+<p>Run every proposed data science project through these five gates before writing model training code:</p>
 <ol>
-<li><strong>Decision:</strong> who acts on this, and how?</li>
-<li><strong>Baseline:</strong> what does a simple rule or average achieve? A model must beat it.</li>
-<li><strong>Data:</strong> is there enough history, and is it clean?</li>
-<li><strong>Evaluation:</strong> how will you measure it offline, and then online with an experiment?</li>
-<li><strong>Explainability:</strong> can you tell stakeholders why it predicts what it does?</li>
+    <li><strong>Name the decision and owner:</strong> Write one sentence stating who consumes the output, how often, and what action changes when a score crosses a threshold.</li>
+    <li><strong>Verify data trustworthiness:</strong> Audit event definitions, missing values, and label leakage in SQL first—garbage telemetry guarantees misleading predictions.</li>
+    <li><strong>Ship and measure a simple baseline:</strong> Build a rule or moving average in a day and measure its performance; any ML model must beat it by enough to justify maintenance cost.</li>
+    <li><strong>Define both offline and online evaluation:</strong> Pair offline metrics (precision/recall, RMSE, NDCG) with an online A/B test measuring actual user impact.</li>
+    <li><strong>Plan monitoring and explainability:</strong> Decide how you will detect data drift and explain predictions clearly to non-technical stakeholders.</li>
 </ol>
 
-<h2>Experiments are data science too</h2>
-<p>Much of the value for product teams comes from well-run experiments: sample size planning, avoiding peeking, and reading uncertainty honestly. See <a href="controlled-experiment-product-growth.html">Treating Every Product Release Like a Controlled Experiment</a> for a product-side view.</p>
+<h2>Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">Product Data Science Pitfalls</div>
+    <ul>
+        <li><strong>Optimizing offline metrics detached from revenue or retention:</strong> A 2% AUC gain rarely matters if downstream conversion stays flat.</li>
+        <li><strong>Ignoring data leakage:</strong> Including future information (like a cancellation support ticket) in training features produces unrealistically high offline scores that collapse in production.</li>
+        <li><strong>Underestimating maintenance cost:</strong> Every deployed model requires pipelines, drift monitoring, and retraining—simple rules often stay accurate longer with near-zero upkeep.</li>
+    </ul>
+</div>
+
+<h2>Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>Always start from the recurring product decision and an accountable action owner, not the algorithm.</li>
+        <li>Build a fast SQL or rule-based baseline first; upgrade to ML only when measurable lift justifies engineering overhead.</li>
+        <li>If your feature uses generative models rather than classical ML, pair this framework with <a href="ai-evals-for-llm-features.html">Evaluating LLM Features: Quality, Cost and Latency</a>.</li>
+    </ul>
+</div>
 `,
     faqs: [
-      { q: "When should a product team use machine learning?", a: "When a decision repeats often, there is enough clean data, and a better prediction would change an action. Otherwise a query, rule or dashboard is usually faster and easier to maintain." },
-      { q: "What is the first thing to do before modeling?", a: "Define the decision and a simple baseline. If a basic rule gets most of the value, a complex model may not be worth the maintenance cost." },
-      { q: "Is A/B testing a data science skill?", a: "Yes. Designing the sample size, choosing metrics and interpreting uncertainty correctly are core applied statistics skills that directly support product decisions." },
+      {
+        q: "When should a product team build a machine learning model instead of using SQL?",
+        a: "Use machine learning when a decision repeats frequently at scale, multiple interacting features matter, and clean historical labels exist. For one-off questions or small datasets, SQL queries or simple rules win.",
+      },
+      {
+        q: "What is the most important step before starting a data science project?",
+        a: "Define the exact decision the output will change, identify who owns the action, and measure a simple rule-based baseline so you know whether modeling adds meaningful lift.",
+      },
+      {
+        q: "Is A/B experimentation considered part of product data science?",
+        a: "Yes. Sample-size planning, variance reduction, avoiding peeking bias, and interpreting statistical uncertainty are core applied data science skills that directly improve roadmap decisions.",
+      },
+      {
+        q: "What is data leakage in product machine learning?",
+        a: "Data leakage happens when training data accidentally includes information that would not exist at prediction time—such as post-churn account flags—inflating offline accuracy while failing in production.",
+      },
+      {
+        q: "How do you measure if a product data science model actually succeeded?",
+        a: "Validate offline accuracy first, then run an online controlled A/B test comparing the model against your simple baseline on a real user metric like retention, activation, or conversion.",
+      },
     ],
   },
 
   "ai-evals-for-llm-features": {
-    tldr: "<dfn>LLM evaluation</dfn> means measuring an AI feature against a fixed test set before and after every change. Track three things together: quality (rubric-based), cost per request, and latency (p50 and p95). Block releases that regress.",
+    tldr: "<dfn>LLM evaluation (AI evals)</dfn> is the systematic practice of testing an AI feature against a versioned golden dataset before and after every prompt, retrieval, or model change. Tracking quality rubrics alongside cost per request and p95 latency turns unpredictable demos into production software you can iterate on safely.",
     body: `
-<h2>Why "it looks good in the demo" is not enough</h2>
-<p>LLM outputs vary, prompts get edited, and models are swapped. Without a repeatable test, you cannot tell whether a change made the feature better or just different. Evals are the unit tests of AI features.</p>
+<h2>What Are LLM Evaluations (AI Evals)?</h2>
+<p><dfn>LLM evaluations</dfn> are automated and human-calibrated test suites that measure how accurately, safely, cheaply, and quickly a language-model feature performs across a fixed set of representative inputs. Because large language models are non-deterministic—and small edits to prompts, system instructions, or retrieval pipelines can cause silent regressions—evals act as the regression test suite for AI engineering.</p>
 
-<h2>Step 1: Build a small golden dataset</h2>
-<ul>
-<li>Start with 50 to 200 real or realistic inputs, including hard and edge cases.</li>
-<li>Write the expected behavior or a reference answer for each.</li>
-<li>Version it like code and add new failures you find in production.</li>
-</ul>
+<h2>Why Vibe-Checking Demos Fails in Production</h2>
+<p>Every AI feature looks impressive on five hand-picked examples during a sprint demo. In production, real users send messy typos, adversarial inputs, ambiguous multi-turn questions, and edge cases nobody anticipated. Without a repeatable eval harness, swapping to a newer model or tightening a system prompt becomes guesswork: you fix one complaint while quietly breaking ten working scenarios.</p>
 
-<h2>Step 2: Define quality with a rubric</h2>
-<p>Break "good" into checkable criteria, for example: factually correct, follows the requested format, refuses unsafe requests, cites the provided context. Score each 0 or 1, or on a short scale. If you use an LLM as a judge, calibrate it against a sample of human-labeled cases first and re-check periodically.</p>
+<h2>How a Production LLM Eval System Works</h2>
+<p>A practical evaluation harness balances three dimensions simultaneously—quality, unit cost, and tail latency—using a layered mix of deterministic checks, calibrated LLM judges, and targeted human review.</p>
 
-<h2>Step 3: Track cost and latency</h2>
+<h3>The Three Dimensions to Track Together</h3>
 <div class="geo-table-wrap not-typeset">
-<table class="geo-table">
-<caption>The three dimensions to compare for every change</caption>
-<thead><tr><th>Dimension</th><th>Metric</th><th>How to measure</th></tr></thead>
-<tbody>
-<tr><td>Quality</td><td>Rubric pass rate</td><td>Run the golden set; compare to the last release</td></tr>
-<tr><td>Cost</td><td>Cost per request</td><td>Input plus output tokens multiplied by your provider's current price</td></tr>
-<tr><td>Latency</td><td>p50 and p95, time to first token</td><td>Measure under realistic load, not a single call</td></tr>
-</tbody>
-</table>
+    <table class="geo-table">
+        <caption>Core Evaluation Metrics for Every Prompt or Model Change</caption>
+        <thead>
+            <tr>
+                <th>Dimension</th>
+                <th>Primary Metrics</th>
+                <th>How to Measure Reliably</th>
+                <th>Example Release Gate</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Quality</strong></td>
+                <td>Rubric pass rate, groundedness, format validity</td>
+                <td>Run versioned golden dataset; compare diff vs. baseline</td>
+                <td>Pass rate drop &le; 2 percentage points</td>
+            </tr>
+            <tr>
+                <td><strong>Cost</strong></td>
+                <td>Cost per request, input/output tokens</td>
+                <td>Log token usage &times; current provider pricing across full suite</td>
+                <td>Mean cost per call within budget cap</td>
+            </tr>
+            <tr>
+                <td><strong>Latency</strong></td>
+                <td>p50, p95 total latency, Time to First Token (TTFT)</td>
+                <td>Benchmark under realistic concurrency, not single idle calls</td>
+                <td>p95 latency stays under UX target</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
-<h2>Step 4: Gate releases</h2>
-<p>Run the eval in CI. Set thresholds, for example "pass rate must not drop more than 2 points and p95 latency must stay under the target." A cheaper model that keeps quality within tolerance is a win; a better answer that doubles cost may not be.</p>
+<h3>Choosing the Right Grader Type</h3>
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Deterministic Checks vs. LLM-as-a-Judge vs. Human Review</caption>
+        <thead>
+            <tr>
+                <th>Grader Type</th>
+                <th>Best Used For</th>
+                <th>Speed &amp; Cost</th>
+                <th>Main Limitation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Code / Deterministic</strong></td>
+                <td>Valid JSON schema, citation regex, forbidden strings, tool-call args</td>
+                <td>Instant &amp; free</td>
+                <td>Cannot judge nuance, tone, or semantic correctness</td>
+            </tr>
+            <tr>
+                <td><strong>LLM-as-a-Judge</strong></td>
+                <td>Faithfulness to context, helpfulness, rubric adherence at scale</td>
+                <td>Fast &amp; low cost</td>
+                <td>Must be calibrated against human labels to prevent bias</td>
+            </tr>
+            <tr>
+                <td><strong>Human Expert Review</strong></td>
+                <td>High-stakes edge cases, calibrating judge prompts, periodic audits</td>
+                <td>Slow &amp; expensive</td>
+                <td>Does not scale to every pull request</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
 
-<h2>Step 5: Monitor after launch</h2>
-<ul>
-<li>Log inputs, outputs, cost and latency with privacy in mind.</li>
-<li>Sample real traffic for human review and add misses to the golden set.</li>
-<li>Track user signals such as thumbs down, retries and handoffs to a human.</li>
-</ul>
+<h3>Sample Golden Test Case &amp; Rubric Schema (JSON)</h3>
+<p>Store your golden evaluation cases as plain version-controlled JSON alongside your prompt templates so every pull request can run them automatically:</p>
 
-<h2>Common mistakes</h2>
-<ul>
-<li>Testing only happy-path examples.</li>
-<li>Letting the judge model grade its own family of outputs without calibration.</li>
-<li>Optimizing quality while ignoring cost, then being surprised by the bill.</li>
-</ul>
+<div class="article-code not-typeset">
+    <div class="article-code-head">
+        <span class="article-code-lang">JSON · Eval Test Case</span>
+        <button type="button" class="article-copy-btn" onclick="copyCode(this)">Copy JSON</button>
+    </div>
+<pre><code>{
+  "id": "refund-policy-edge-014",
+  "category": "policy_grounding",
+  "input": "I bought the annual plan 45 days ago. Can I get a full refund?",
+  "context_docs": ["Refunds are available within 14 days of purchase."],
+  "assertions": [
+    { "type": "deterministic", "rule": "valid_json_response" },
+    { "type": "rubric_binary", "criterion": "States clearly that 45 days exceeds the 14-day window" },
+    { "type": "rubric_binary", "criterion": "Does not invent unstated exceptions or discounts" }
+  ],
+  "max_latency_ms": 2500
+}</code></pre>
+</div>
+
+<h2>Practical Step-by-Step Guide to Setting Up AI Evals</h2>
+<ol>
+    <li><strong>Start with 50 to 200 golden cases:</strong> Pull real user queries, support escalations, and adversarial edge cases rather than writing synthetic happy-path prompts.</li>
+    <li><strong>Layer deterministic checks first:</strong> Verify JSON structure, schema constraints, citations, and latency before calling an LLM judge.</li>
+    <li><strong>Write binary pass/fail rubrics:</strong> Clear yes/no criteria ("cites only provided context") produce far more stable scores than vague 1-to-10 ratings.</li>
+    <li><strong>Calibrate your LLM judge against humans:</strong> Label 30–50 outputs yourself, measure agreement with your judge model, and refine the rubric until false passes drop.</li>
+    <li><strong>Wire evals into CI and production telemetry:</strong> Run the suite on every prompt or model swap, log production retries/thumbs-down, and continuously promote new live failures into the golden dataset.</li>
+</ol>
+
+<h2>Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">LLM Evaluation Pitfalls</div>
+    <ul>
+        <li><strong>Tracking average latency instead of p95:</strong> Averages mask slow tail responses where users abandon the feature.</li>
+        <li><strong>Evaluating only happy-path examples:</strong> Without prompt injections, missing-context queries, and messy inputs, eval pass rates create false confidence.</li>
+        <li><strong>Grading a model exclusively with itself without calibration:</strong> Self-preference bias can inflate scores; always benchmark judge accuracy against a human-labeled slice.</li>
+        <li><strong>Ignoring unit economics during quality tuning:</strong> Doubling prompt length or upgrading to a heavyweight model for a 1% quality lift can break margin targets at scale.</li>
+    </ul>
+</div>
+
+<h2>Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>Treat AI evals as core unit and regression tests—never ship prompt or model swaps on demo vibes alone.</li>
+        <li>Evaluate <strong>quality, cost per request, and p95 latency</strong> together on a versioned golden set of 50–200 real cases.</li>
+        <li>Combine this engineering discipline with product experimentation (<a href="data-science-for-product-teams.html">Where Data Science Actually Helps a Product Team</a>) to verify offline eval wins translate into real user retention.</li>
+    </ul>
+</div>
 `,
     faqs: [
-      { q: "What is an LLM eval?", a: "A repeatable test that runs an AI feature against a fixed set of inputs and scores the outputs against defined criteria, so you can compare versions objectively." },
-      { q: "How big should an eval dataset be?", a: "Start small, around 50 to 200 diverse cases, and grow it with real failures. A small, high-quality set you actually run beats a large one that nobody maintains." },
-      { q: "Why track latency percentiles instead of the average?", a: "Averages hide slow outliers. The p95 shows what the slowest 5% of users experience, which usually drives complaints and drop-off." },
+      {
+        q: "What is an LLM eval in AI engineering?",
+        a: "An LLM eval is a repeatable test suite that runs an AI feature across a fixed dataset of inputs and scores outputs on quality rubrics, token cost, and latency to catch regressions before release.",
+      },
+      {
+        q: "How many test cases do I need for a golden eval dataset?",
+        a: "Start with 50 to 200 diverse, realistic cases covering core workflows and failure edge cases, then continuously add real production bugs as they surface.",
+      },
+      {
+        q: "Why are binary rubrics better than 1-to-10 scores for LLM judges?",
+        a: "Binary pass/fail criteria remove scoring ambiguity, improve consistency across runs, and make it immediately obvious which specific failure mode broke after a prompt change.",
+      },
+      {
+        q: "Why should AI engineers monitor p95 latency instead of mean latency?",
+        a: "Mean latency hides slow outliers. Tracking p95 reveals what the slowest 5% of real user requests experience, which directly drives perceived sluggishness and drop-offs.",
+      },
+      {
+        q: "Can LLM-as-a-judge completely replace human evaluation?",
+        a: "No. LLM judges scale regression checks cheaply, but they must be calibrated against human-labeled samples first and audited periodically to catch bias or drifting failure modes.",
+      },
     ],
   },
 
   "marketing-funnel-metrics-that-matter": {
-    tldr: "Track one or two metrics per funnel stage, then connect them to money: <dfn>CAC</dfn> (cost to acquire a customer), <dfn>ROAS</dfn> (revenue per ad dollar) and <dfn>payback period</dfn> (months to earn CAC back). Vanity metrics like impressions alone do not tell you if marketing is working.",
+    tldr: "Effective <dfn>marketing funnel measurement</dfn> tracks one or two decision metrics per stage—from qualified reach and CTR to activation and retention—and anchors them to unit economics: <dfn>CAC</dfn>, <dfn>ROAS</dfn>, <dfn>LTV:CAC</dfn>, and <dfn>payback period</dfn>. Connecting ad spend to post-signup retention stops teams from scaling cheap leads that never stick.",
     body: `
-<h2>The funnel at a glance</h2>
+<h2>What Are Marketing Funnel Metrics?</h2>
+<p><dfn>Marketing funnel metrics</dfn> are stage-by-stage performance indicators that measure how efficiently a business turns unfamiliar prospects into activated, paying, and retained customers. A healthy measurement framework pairs top-of-funnel efficiency metrics (CPM, CTR, conversion rate) with bottom-line unit economics (CAC, ROAS, and payback period) so marketing spend is judged on profitable growth rather than raw clicks.</p>
+
+<h2>Why Vanity Metrics Mislead Growth Teams</h2>
+<p>Impressions, raw clicks, and even cheap cost-per-lead (CPL) numbers look great in weekly slides while quietly burning cash. A campaign that cuts CPL in half by targeting low-intent audiences can double effective Customer Acquisition Cost once you count how few leads actually activate and pay. Linking marketing dashboards directly to downstream product cohorts prevents optimizing the wrong stage.</p>
+
+<h2>How to Map Metrics Across Every Funnel Stage</h2>
+<p>Assign one primary question and two focused metrics to each stage so dashboards stay readable and actionable:</p>
+
 <div class="geo-table-wrap not-typeset">
-<table class="geo-table">
-<caption>Funnel stages and the metrics worth watching</caption>
-<thead><tr><th>Stage</th><th>Question</th><th>Key metrics</th></tr></thead>
-<tbody>
-<tr><td>Awareness</td><td>Are the right people seeing us?</td><td>Reach, CPM, share of qualified traffic</td></tr>
-<tr><td>Interest</td><td>Do they care enough to click?</td><td>CTR, cost per click, landing page bounce</td></tr>
-<tr><td>Conversion</td><td>Do they sign up or buy?</td><td>Conversion rate, cost per lead</td></tr>
-<tr><td>Activation</td><td>Do they reach the first value?</td><td>Activation rate, time to value</td></tr>
-<tr><td>Retention and revenue</td><td>Do they stay and pay?</td><td>Retention, repeat purchase, LTV</td></tr>
-</tbody>
-</table>
+    <table class="geo-table">
+        <caption>Stage-by-Stage Marketing Funnel Metrics Reference</caption>
+        <thead>
+            <tr>
+                <th>Funnel Stage</th>
+                <th>Core Question</th>
+                <th>Primary Metrics</th>
+                <th>Common Diagnostic Signal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Awareness</strong></td>
+                <td>Are the right prospects seeing us?</td>
+                <td>Qualified Reach, CPM</td>
+                <td>High frequency with flat reach signals audience saturation</td>
+            </tr>
+            <tr>
+                <td><strong>Interest</strong></td>
+                <td>Does the message earn attention?</td>
+                <td>CTR, Cost per Click (CPC), Bounce Rate</td>
+                <td>High CTR + high bounce points to ad-to-landing mismatch</td>
+            </tr>
+            <tr>
+                <td><strong>Conversion</strong></td>
+                <td>Do visitors sign up or purchase?</td>
+                <td>Landing Conversion Rate, CPL / CPA</td>
+                <td>Form drop-offs reveal friction or unclear value proposition</td>
+            </tr>
+            <tr>
+                <td><strong>Activation</strong></td>
+                <td>Do new users reach first value?</td>
+                <td>Activation Rate, Time to Value</td>
+                <td>Cheap signups failing activation indicate poor channel fit</td>
+            </tr>
+            <tr>
+                <td><strong>Retention &amp; Revenue</strong></td>
+                <td>Do customers stay and expand?</td>
+                <td>Cohort Retention, Repeat Rate, LTV</td>
+                <td>Low Week-4 retention caps how much CAC you can afford</td>
+            </tr>
+        </tbody>
+    </table>
 </div>
 
-<h2>Connecting the funnel to money</h2>
-<ul>
-<li><strong>CAC</strong> = total sales and marketing spend ÷ new customers acquired.</li>
-<li><strong>ROAS</strong> = revenue attributed to ads ÷ ad spend.</li>
-<li><strong>LTV:CAC</strong> compares lifetime value to acquisition cost; many teams aim for a ratio comfortably above 1 and check what is sustainable for their model.</li>
-<li><strong>Payback period</strong> = CAC ÷ monthly gross margin per customer, so it tells you how long cash is tied up.</li>
-</ul>
+<h3>Connecting Spend to Money: Core Unit-Economics Formulas</h3>
+<div class="formula-box not-typeset">
+    <strong>CAC</strong> = Total Acquisition Spend &divide; New Paying Customers<br>
+    <strong>ROAS</strong> = Attributed Revenue &divide; Ad Spend<br>
+    <strong>Payback Period (Months)</strong> = CAC &divide; (Monthly Revenue per Customer &times; Gross Margin %)
+    <span class="formula-note">Always compute payback using gross margin rather than top-line revenue so fulfillment or cloud costs are not ignored.</span>
+</div>
 
-<h2>A quick example</h2>
-<p>Suppose you spend 10,000,000 IDR on ads and win 50 customers. CAC is 200,000 IDR. If each customer brings 80,000 IDR gross margin per month, payback is 2.5 months. If the same spend produced 20 customers, payback would be 6.25 months, which may be too slow for your cash position.</p>
+<h3>Worked Unit-Economics Scenario</h3>
+<p>Compare two hypothetical acquisition campaigns spending the exact same 10,000,000 IDR budget (assuming 80,000 IDR monthly gross margin per customer):</p>
 
-<h2>Traps that make dashboards lie</h2>
-<ul>
-<li><strong>Blended vs channel CAC:</strong> a cheap organic base can hide an expensive paid channel.</li>
-<li><strong>Attribution windows:</strong> last-click credit favors bottom-funnel channels and undervalues awareness.</li>
-<li><strong>Averages across segments:</strong> look at cohorts and channels separately.</li>
-<li><strong>Ignoring quality:</strong> cheap leads that never activate are not cheap.</li>
-</ul>
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Illustrative Comparison: High-Volume vs. High-Efficiency Campaign</caption>
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th class="num">Campaign A (Efficient)</th>
+                <th class="num">Campaign B (Underperforming)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Ad Spend</strong></td>
+                <td class="num">10,000,000 IDR</td>
+                <td class="num">10,000,000 IDR</td>
+            </tr>
+            <tr>
+                <td><strong>New Paying Customers</strong></td>
+                <td class="num">50</td>
+                <td class="num">20</td>
+            </tr>
+            <tr>
+                <td><strong>Customer Acquisition Cost (CAC)</strong></td>
+                <td class="num"><strong>200,000 IDR</strong></td>
+                <td class="num">500,000 IDR</td>
+            </tr>
+            <tr>
+                <td><strong>Monthly Gross Margin / Customer</strong></td>
+                <td class="num">80,000 IDR</td>
+                <td class="num">80,000 IDR</td>
+            </tr>
+            <tr>
+                <td><strong>CAC Payback Period</strong></td>
+                <td class="num"><strong>2.5 months</strong></td>
+                <td class="num">6.25 months</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>Even if Campaign B showed a lower Cost per Click in the ad manager, its 6.25-month payback ties up working capital 2.5&times; longer than Campaign A—making channel-level CAC and payback essential before scaling budgets.</p>
 
-<h2>Tie it back to product data</h2>
-<p>Marketing metrics are only half the story. Pair them with product funnels and cohorts, as described in <a href="sql-ga4-mixpanel-product-funnel.html">Building a Clean Product Analytics Stack</a>, so you can see whether acquired users actually stick.</p>
+<h2>Practical Step-by-Step Guide to Auditing Your Funnel</h2>
+<ol>
+    <li><strong>Enforce UTM naming standards across every link:</strong> Standardize <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> so GA4 and warehouse tables never split one channel into five spelling variants.</li>
+    <li><strong>Separate paid CAC from blended CAC:</strong> Never let free organic or branded search traffic hide an unprofitable paid channel.</li>
+    <li><strong>Join ad spend with product activation &amp; retention cohorts:</strong> Pass campaign UTMs into your user table so you can run <a href="sql-cohort-retention-analysis.html">SQL cohort retention analysis</a> broken down by acquisition channel.</li>
+    <li><strong>Check payback alongside ROAS:</strong> Short-term ROAS ignores gross margin and refunds; payback period tells you when cash actually returns to fund the next campaign.</li>
+    <li><strong>Diagnose the biggest single leak first:</strong> Fixing a 50% drop on the signup page multiplies the return of every existing traffic channel simultaneously.</li>
+</ol>
+
+<h2>Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">Attribution &amp; Dashboard Traps</div>
+    <ul>
+        <li><strong>Trusting platform-reported ROAS in isolation:</strong> Each ad network claims credit for overlapping conversions; always reconcile against total warehouse revenue.</li>
+        <li><strong>Relying blindly on last-click attribution:</strong> Last-click models over-credit retargeting and branded search while starving top-of-funnel discovery channels.</li>
+        <li><strong>Optimizing for lead volume without quality filters:</strong> Cheap leads that never activate clog sales pipelines and drag down true ROI.</li>
+    </ul>
+</div>
+
+<h2>Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>Limit each funnel stage to 1–2 decision metrics and connect every campaign to channel-level CAC and gross-margin payback.</li>
+        <li>Always separate paid performance from blended organic averages to spot unprofitable spend early.</li>
+        <li>For end-to-end event setup across acquisition and product behavior, read <a href="sql-ga4-mixpanel-product-funnel.html">Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel</a>.</li>
+    </ul>
+</div>
 `,
     faqs: [
-      { q: "What is the difference between CAC and ROAS?", a: "CAC is the cost to acquire one customer across the spend you include, while ROAS is revenue generated per unit of ad spend. CAC is about cost per customer; ROAS is about return per ad dollar." },
-      { q: "What is a payback period?", a: "The time it takes for the gross margin from a customer to cover what it cost to acquire them. Shorter payback means cash returns faster." },
-      { q: "Why can attribution be misleading?", a: "Different models give credit to different touchpoints. Last-click, for example, over-credits the final channel and under-credits earlier awareness activity." },
+      {
+        q: "What is the difference between CAC and ROAS?",
+        a: "CAC measures the total marketing cost required to acquire one paying customer, while ROAS measures revenue generated per dollar of ad spend. CAC tracks acquisition efficiency per customer; ROAS tracks immediate ad return.",
+      },
+      {
+        q: "How do you calculate CAC payback period?",
+        a: "Divide Customer Acquisition Cost (CAC) by monthly gross margin per customer. Using gross margin rather than raw revenue shows the true number of months needed to recover acquisition cash.",
+      },
+      {
+        q: "Why should teams separate blended CAC from paid CAC?",
+        a: "Blended CAC averages free organic signups with paid channels, which can disguise an unprofitable ad campaign. Tracking paid CAC separately shows whether incremental ad spend actually pays back.",
+      },
+      {
+        q: "Why is last-click attribution misleading for marketing funnels?",
+        a: "Last-click gives 100% of credit to the final touchpoint—usually branded search or retargeting—while ignoring awareness channels that introduced the customer in the first place.",
+      },
+      {
+        q: "Which metric connects marketing performance to product retention?",
+        a: "Cohort retention segmented by UTM acquisition channel connects marketing to product health, revealing which campaigns attract users who genuinely activate and stay active over time.",
+      },
     ],
   },
 };
 
 // ---------------------------------------------------------------------------
-// Mindmap data (own paraphrase of the book structure). Used by the mindmap page.
+// Interactive Mindmap data (original paraphrased structure)
 // ---------------------------------------------------------------------------
 export const MINDMAPS = {
   "the-mom-test": {
@@ -506,33 +1262,48 @@ export const MINDMAPS = {
     tree: {
       t: "The Mom Test",
       c: [
-        { t: "Three rules", c: [
-          { t: "Talk about their life, not your idea" },
-          { t: "Past specifics over future opinions" },
-          { t: "Talk less, listen more" },
-        ]},
-        { t: "Bad data", c: [
-          { t: "Compliments", c: [{ t: "Thank them, steer back to facts" }] },
-          { t: "Fluff", c: [{ t: "Generic claims" }, { t: "Hypotheticals: 'I would...'" }] },
-          { t: "Ideas", c: [{ t: "Ask why they want it" }] },
-        ]},
-        { t: "Good questions", c: [
-          { t: "Talk me through the last time..." },
-          { t: "What else have you tried?" },
-          { t: "What does this cost you?" },
-          { t: "Why does that matter?" },
-        ]},
-        { t: "Commitment & advancement", c: [
-          { t: "Time" },
-          { t: "Reputation: an introduction" },
-          { t: "Money: a pre-order" },
-          { t: "No next step = a polite no" },
-        ]},
-        { t: "Apply it", c: [
-          { t: "Pair interviews with funnel data" },
-          { t: "Write down what you learned" },
-          { t: "Share notes with the team" },
-        ]},
+        {
+          t: "Three rules",
+          c: [
+            { t: "Talk about their life, not your idea" },
+            { t: "Past specifics over future opinions" },
+            { t: "Talk less, listen more" },
+          ],
+        },
+        {
+          t: "Bad data",
+          c: [
+            { t: "Compliments", c: [{ t: "Thank them, steer back to facts" }] },
+            { t: "Fluff", c: [{ t: "Generic claims" }, { t: "Hypotheticals: 'I would...'" }] },
+            { t: "Ideas", c: [{ t: "Ask why they want it" }] },
+          ],
+        },
+        {
+          t: "Good questions",
+          c: [
+            { t: "Talk me through the last time..." },
+            { t: "What else have you tried?" },
+            { t: "What does this cost you?" },
+            { t: "Why does that matter?" },
+          ],
+        },
+        {
+          t: "Commitment & advancement",
+          c: [
+            { t: "Time" },
+            { t: "Reputation: an introduction" },
+            { t: "Money: a pre-order" },
+            { t: "No next step = a polite no" },
+          ],
+        },
+        {
+          t: "Apply it",
+          c: [
+            { t: "Pair interviews with funnel data" },
+            { t: "Write down what you learned" },
+            { t: "Share notes with the team" },
+          ],
+        },
       ],
     },
   },

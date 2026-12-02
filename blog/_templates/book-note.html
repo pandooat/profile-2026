@@ -29,6 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/typeset.css">
     <link rel="stylesheet" href="../assets/css/docs-project.css">
+    <link rel="stylesheet" href="../assets/css/blog-article.css">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,22 +40,30 @@
       "description": "BOOK_NOTE_SUMMARY",
       "image": "https://pandupramana.my.id/assets/images/blog-ebook-mom-test.webp",
       "url": "https://pandupramana.my.id/blog/book-note-the-mom-test.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pandupramana.my.id/blog/book-note-the-mom-test.html"
+      },
       "datePublished": "2026-12-02",
       "dateModified": "2026-12-02",
       "articleSection": "Ebook & Book Notes",
+      "inLanguage": "en",
+      "wordCount": 1321,
+      "keywords": "The Mom Test summary, customer discovery interviews, Rob Fitzpatrick book note, product discovery questions, book mindmap",
       "author": {
         "@type": "Person",
         "name": "Pandu Pramana Atmaja",
-        "url": "https://pandupramana.my.id/about/"
+        "url": "https://pandupramana.my.id/about/",
+        "jobTitle": "Data Analyst & Product Manager",
+        "sameAs": [
+          "https://www.linkedin.com/in/pandupramana/",
+          "https://github.com/pandooat"
+        ]
       },
       "publisher": {
         "@type": "Person",
         "name": "Pandu Pramana Atmaja",
         "url": "https://pandupramana.my.id/"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://pandupramana.my.id/blog/book-note-the-mom-test.html"
       }
     },
     {
@@ -75,6 +84,12 @@
         {
           "@type": "ListItem",
           "position": 3,
+          "name": "Ebook & Book Notes",
+          "item": "https://pandupramana.my.id/blog/?topic=ebook"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
           "name": "BOOK_NOTE_TITLE",
           "item": "https://pandupramana.my.id/blog/book-note-the-mom-test.html"
         }
@@ -85,26 +100,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Who wrote The Mom Test and what is it about?",
+          "name": "What is The Mom Test in product management?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Rob Fitzpatrick wrote it in 2013. It teaches how to run customer conversations so you learn whether a business idea is worth pursuing, even when people are trying to be polite."
+            "text": "The Mom Test is a customer interview method by Rob Fitzpatrick (2013) built on asking about users' real past behavior rather than pitching your idea, so politeness cannot distort your product research."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the main rule of the Mom Test?",
+          "name": "What are the three rules of The Mom Test?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Do not ask people whether your idea is good. Ask about their life and what they have actually done in the past, and treat compliments, generic claims and feature requests with caution."
+            "text": "First, talk about the customer's life instead of your idea. Second, ask about specifics in the past instead of future opinions. Third, talk less and listen more."
           }
         },
         {
           "@type": "Question",
-          "name": "Is this a full summary of the book?",
+          "name": "Why are compliments considered bad data in customer interviews?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It is a short summary in my own words to help you decide whether to read it. The book itself contains many more examples and detail."
+            "text": "Compliments cost the listener nothing and usually reflect social politeness rather than real buying intent. Without evidence of past workarounds or a concrete commitment, praise predicts neither adoption nor revenue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as real commitment after a discovery interview?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Real commitment requires giving up something valuable: dedicated time for a follow-up prototype review, reputation via an introduction to a decision-maker, or money through a paid pilot or pre-order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does The Mom Test connect with quantitative product analytics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Product analytics like SQL and Mixpanel reveal where users drop off in a funnel, while Mom-Test interviews uncover why they hesitated—combining both prevents teams from building the wrong fix."
           }
         }
       ]
@@ -117,46 +148,53 @@
     <header class="docs-header" id="docs-header">
         <div class="docs-header-inner">
             <div class="header-left">
-                <button type="button" class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Toggle articles menu" aria-expanded="false">
+                <button type="button" class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Toggle articles and table of contents" aria-expanded="false">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
                 </button>
                 <a href="index.html" class="btn-back" aria-label="Back to Blog">
                     <svg class="btn-back-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
-                    <span>Back</span>
+                    <span>Back to Blog</span>
                 </a>
             </div>
             <div class="header-right">
-                <a href="../resume/index.html" class="btn-back" title="ATS Resume &amp; PDF CV">CV</a>
-                <a href="../rss.xml" class="btn-back" title="Subscribe via RSS">RSS</a>
-                <a href="mailto:apandoop@gmail.com" class="header-icon-link" aria-label="Email Pandu Pramana">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/pandupramana/" class="header-icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
+                <div class="hdr-group">
+                    <a href="../resume/index.html" class="hdr-pill" data-track="nav_resume" title="ATS Resume &amp; PDF CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>CV</span></a>
+                    <a href="../rss.xml" class="hdr-pill" title="Subscribe via RSS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg><span>RSS</span></a>
+                </div>
+                <span class="hdr-sep" aria-hidden="true"></span>
+                <div class="hdr-group">
+                    <a href="mailto:apandoop@gmail.com" class="hdr-pill hdr-pill--icon" aria-label="Email Pandu Pramana" title="Email" data-track="header_email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+                    <a href="https://www.linkedin.com/in/pandupramana/" class="hdr-pill hdr-pill--icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" data-track="header_linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                </div>
             </div>
         </div>
     </header>
 
     <div class="docs-layout">
-        <aside class="docs-sidebar" id="docs-sidebar" aria-label="Articles navigation">
+        <aside class="docs-sidebar" id="docs-sidebar" aria-label="Related articles and table of contents">
             <div class="sidebar-group">
-                <span class="sidebar-group-label">Articles &amp; Playbooks</span>
-                <a class="sidebar-link is-active" href="book-note-the-mom-test.html">Book Note: The Mom Test</a>
-                <a class="sidebar-link" href="product-prioritization-rice-vs-ice.html">RICE vs ICE Prioritization</a>
-                <a class="sidebar-link" href="sql-cohort-retention-analysis.html">SQL Cohort Retention</a>
-                <a class="sidebar-link" href="data-science-for-product-teams.html">Data Science for Product Teams</a>
-                <a class="sidebar-link" href="ai-evals-for-llm-features.html">Evaluating LLM Features</a>
-                <a class="sidebar-link" href="marketing-funnel-metrics-that-matter.html">Marketing Funnel Metrics</a>
-                <a class="sidebar-link" href="controlled-experiment-product-growth.html">Every Release as an Experiment</a>
-                <a class="sidebar-link" href="sql-ga4-mixpanel-product-funnel.html">Clean Analytics: SQL, GA4 &amp; Mixpanel</a>
-                <a class="sidebar-link" href="food-science-japan-qc-to-data-pm.html">From Japan QC to Data &amp; Product</a>
-                <a class="sidebar-link" href="voice-of-customer-to-roadmap.html">Voice of Customer to Roadmap</a>
+                <span class="sidebar-group-label">In Ebook &amp; Book Notes</span>
+                <a class="sidebar-link is-active" href="book-note-the-mom-test.html" aria-current="page">Book Note: The Mom Test</a>
+                <a class="sidebar-link" href="mindmaps/the-mom-test.html">The Mom Test Mindmap &rarr;</a>
+                <a class="sidebar-more-link" href="index.html?topic=ebook">All Ebook &amp; Book Notes &rarr;</a>
             </div>
-            <div class="sidebar-group">
-                <span class="sidebar-group-label">Interactive Mindmaps</span>
-                <a class="sidebar-link" href="mindmaps/the-mom-test.html">The Mom Test Mindmap</a>
-            </div>
+            <div class="sidebar-divider" aria-hidden="true"></div>
+            <nav class="sidebar-group toc-group" aria-label="On this page">
+                <span class="sidebar-group-label">On This Page &middot; Daftar Isi</span>
+                <ul class="toc-list">
+                    <li><a class="toc-link" href="#what-is-the-mom-test">What Is The Mom Test?</a></li>
+                    <li><a class="toc-link" href="#why-honest-customer-conversations-matter">Why Honest Customer Conversations Matter</a></li>
+                    <li><a class="toc-link" href="#how-the-mom-test-works">How The Mom Test Works</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#spotting-and-deflecting-three-types-of-bad-data">Spotting and Deflecting Three Types of Bad Data</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#separating-weak-questions-from-mom-test-questions">Separating Weak Questions from Mom-Test Questions</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#testing-interest-with-commitment-and-advancement">Testing Interest with Commitment and Advancement</a></li>
+                    <li><a class="toc-link" href="#practical-step-by-step-guide-to-running-a-discovery-call">Practical Step-by-Step Guide to Running a Discovery Call</a></li>
+                    <li><a class="toc-link" href="#common-mistakes-to-avoid">Common Mistakes to Avoid</a></li>
+                    <li><a class="toc-link" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+                    <li><a class="toc-link" href="#key-takeaways-and-conclusion">Key Takeaways and Conclusion</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-divider" aria-hidden="true"></div>
             <div class="sidebar-group">
                 <span class="sidebar-group-label">Navigation</span>
                 <a class="sidebar-link" href="index.html">All Articles</a>
@@ -169,6 +207,7 @@
 
         <main class="docs-main">
             <div class="doc-header">
+                <a href="index.html?topic=ebook" class="doc-cat-pill t-ebook">Ebook &amp; Book Notes</a>
                 <h1 class="doc-title">BOOK_NOTE_TITLE</h1>
                 <p class="doc-subtitle">BOOK_NOTE_SUMMARY</p>
                 <div class="doc-meta">
@@ -176,20 +215,22 @@
                     <span>&bull;</span>
                     <span>Ebook · Customer Discovery</span>
                     <span>&bull;</span>
-                    <time datetime="2026-12-02">Dec 2, 2026</time>
+                    <time datetime="2026-12-02">Published Dec 2, 2026</time>
                     <span>&bull;</span>
-                    <span>6 min read</span>
+                    <time datetime="2026-12-02">Updated Dec 2, 2026</time>
+                    <span>&bull;</span>
+                    <span>7 min read</span>
                 </div>
             </div>
 
             <article class="typeset typeset-docs article-measure">
-                <div class="geo-tldr not-typeset">
+                <blockquote class="geo-tldr not-typeset">
                     <div class="geo-tldr-label">TL;DR &middot; Direct Answer</div>
-                    <div><dfn>The Mom Test</dfn> by Rob Fitzpatrick is a short guide to customer interviews. Its core idea: never ask people whether your idea is good; ask about their real life and past behavior, and treat compliments as noise.</div>
-                </div>
-                <div class="geo-tldr not-typeset" style="border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.05);">
-                    <div class="geo-tldr-label" style="color:#fbbf24;">Book Reference &amp; Mindmap</div>
-                    <div><strong>Rob Fitzpatrick</strong> (2013) &bull; Original paraphrased notes. <a href="mindmaps/the-mom-test.html" style="color:#fbbf24;text-decoration:underline;margin-left:6px;">Open Interactive Mindmap &rarr;</a></div>
+                    <p><dfn>The Mom Test</dfn> by Rob Fitzpatrick (2013) is a practical playbook for running customer discovery interviews that produce honest evidence instead of polite compliments. Its core rule is simple: talk about the user's real life and past behavior, never pitch your idea early, and validate interest only through concrete commitments.</p>
+                </blockquote>
+                <div class="callout-card callout-amber not-typeset">
+                    <div class="callout-label">Book Reference &amp; Interactive Mindmap</div>
+                    <p><strong>Rob Fitzpatrick</strong> (2013) &bull; Original paraphrased notes. <a href="mindmaps/the-mom-test.html"><strong>Open Interactive Mindmap &rarr;</strong></a></p>
                 </div>
 
                 <div class="evidence-block not-typeset">
@@ -197,63 +238,161 @@
                         <img src="../assets/images/blog-ebook-mom-test.webp" alt="BOOK_NOTE_TITLE">
                     </div>
                 </div>
-<h2>What the book is about</h2>
-<p>The Mom Test (Rob Fitzpatrick, 2013) argues that even your mom will lie to you about your business idea, not out of malice but out of kindness. The fix is not to find more honest people; it is to ask questions that are hard to lie about. This note is my own paraphrase of the key ideas, not a substitute for reading the book.</p>
+<h2 id="what-is-the-mom-test">What Is The Mom Test?</h2>
+<p><dfn>The Mom Test</dfn> is a customer interview framework created by entrepreneur and author Rob Fitzpatrick in 2013 that teaches founders and Product Managers how to ask questions even their own mother cannot lie to. Instead of asking whether an idea sounds good—which invites social politeness and false positives—the framework shifts every conversation toward verifiable facts from the customer's recent past.</p>
+<p>This article is an original paraphrased study note summarizing the book's core concepts for product discovery teams. It is not a replacement for reading Rob Fitzpatrick's full book, which includes detailed interview transcripts and B2B sales scenarios.</p>
 
-<h2>The three rules</h2>
-<ol>
-<li><strong>Talk about their life instead of your idea.</strong> Learn how they currently handle the problem before you describe your solution.</li>
-<li><strong>Ask about specifics in the past instead of generics or opinions about the future.</strong> "Tell me about the last time this happened" beats "Would you use this?"</li>
-<li><strong>Talk less and listen more.</strong> Every minute you spend pitching is a minute you are not learning.</li>
-</ol>
-
-<h2>Three kinds of bad data</h2>
-<div class="geo-table-wrap not-typeset">
-<table class="geo-table">
-<caption>Bad signals in a customer conversation and how to respond</caption>
-<thead><tr><th>Bad signal</th><th>What it sounds like</th><th>Better move</th></tr></thead>
-<tbody>
-<tr><td>Compliments</td><td>"That's a great idea!"</td><td>Thank them, then steer back to facts about their situation.</td></tr>
-<tr><td>Fluff</td><td>"I usually...", "I would definitely..." (generic or hypothetical)</td><td>Ask for a specific recent example.</td></tr>
-<tr><td>Ideas</td><td>"You should add feature X."</td><td>Ask why they want it and what they do today.</td></tr>
-</tbody>
-</table>
+<div class="callout-card callout-sky not-typeset">
+    <div class="callout-label">Core Principle · The Three Rules</div>
+    <ul>
+        <li><strong>Talk about their life instead of your idea:</strong> Explore how they handle the workflow today before mentioning your product.</li>
+        <li><strong>Ask about specifics in the past instead of generics or future opinions:</strong> Past actions are factual; future promises are usually wishful thinking.</li>
+        <li><strong>Talk less and listen more:</strong> Every minute spent pitching reduces your chance of uncovering an unexpected constraint.</li>
+    </ul>
 </div>
 
-<h2>Questions that tend to work</h2>
-<ul>
-<li>"Talk me through the last time you ran into this."</li>
-<li>"What else have you tried to solve it?"</li>
-<li>"How much does this problem cost you, in time or money?"</li>
-<li>"Why is that important to you?"</li>
-</ul>
+<h2 id="why-honest-customer-conversations-matter">Why Honest Customer Conversations Matter</h2>
+<p>Most failed products are not built because teams ignored users—they fail because teams asked leading questions that confirmed their own assumptions. When you pitch an app to friends, colleagues, or prospective customers, social norms pressure them to encourage you. You leave the meeting energized, spend months building, and launch to silence.</p>
+<p>Clean customer discovery eliminates this waste before engineering writes a line of code. By separating genuine urgency from casual sympathy, you learn whether a problem is painful enough that users already spend time, workarounds, or budget trying to fix it.</p>
 
-<h2>Commitment and advancement</h2>
-<p>A conversation should end with a real next step, not just friendly words. Commitment means the person gives up something of value: time, reputation (an introduction), or money (a pre-order). Advancement means the relationship moves forward, for example to a follow-up meeting or a trial. If none of that happens, treat the meeting as a polite "no".</p>
+<h2 id="how-the-mom-test-works">How The Mom Test Works</h2>
+<p>Fitzpatrick organizes customer interviews around filtering out noisy signals, asking fact-anchored questions, and ending every conversation with a concrete test of commitment.</p>
 
-<h2>How I would apply it in product work</h2>
-<p>Pair these interviews with funnel data: analytics shows where users drop off, and well-run interviews explain why. That is the same loop described in <a href="voice-of-customer-to-roadmap.html">Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps</a>.</p>
+<h3 id="spotting-and-deflecting-three-types-of-bad-data">Spotting and Deflecting Three Types of Bad Data</h3>
+<p>Almost every misleading interview answer falls into one of three buckets: compliments, fluff, or premature feature requests. Recognizing them in real time lets you steer the conversation back to reality.</p>
 
-<h2>Explore the mindmap</h2>
-<p>I turned the book's structure into an interactive mindmap: <a href="mindmaps/the-mom-test.html"><strong>open The Mom Test mindmap</strong></a>. Click a node to expand or collapse it, and download it as an image.</p>
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Three Types of Bad Interview Data and How to Redirect Them</caption>
+        <thead>
+            <tr>
+                <th>Bad Signal</th>
+                <th>What It Sounds Like</th>
+                <th>Why It Misleads You</th>
+                <th>Better Follow-Up Question</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Compliments</strong></td>
+                <td>"That's such a smart idea—I love it!"</td>
+                <td>Protects your feelings without proving willingness to adopt or pay.</td>
+                <td>"Thanks! Walk me through how you handled this last week without a tool."</td>
+            </tr>
+            <tr>
+                <td><strong>Fluff (Generics &amp; Hypotheticals)</strong></td>
+                <td>"I usually track everything" or "I would definitely buy that."</td>
+                <td>Describes an idealized self-image rather than real behavior.</td>
+                <td>"When was the last time that happened? What did you actually do step by step?"</td>
+            </tr>
+            <tr>
+                <td><strong>Feature Requests / Ideas</strong></td>
+                <td>"You should add an AI export button and Slack alerts."</td>
+                <td>Jumps to a surface solution without exposing the underlying workflow pain.</td>
+                <td>"Why would that matter in your day? How do you work around not having it now?"</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="separating-weak-questions-from-mom-test-questions">Separating Weak Questions from Mom-Test Questions</h3>
+<p>A question passes the Mom Test if it reveals useful truth even when the listener wants to be nice. Compare typical founder questions against fact-based alternatives:</p>
+
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Weak Pitch Questions vs. Strong Mom-Test Discovery Questions</caption>
+        <thead>
+            <tr>
+                <th>Fails the Mom Test (Opinion-Seeking)</th>
+                <th>Passes the Mom Test (Fact-Seeking)</th>
+                <th>Signal Uncovered</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>"Do you think this is a good idea?"</td>
+                <td>"What is the hardest part about doing this task today?"</td>
+                <td>Whether your target problem ranks among their real priorities.</td>
+            </tr>
+            <tr>
+                <td>"Would you pay $20/month for this?"</td>
+                <td>"What tools or workarounds are you already paying for right now?"</td>
+                <td>Existing budget ownership and proof of active spend.</td>
+            </tr>
+            <tr>
+                <td>"How often would you use an app like this?"</td>
+                <td>"Talk me through the last time you ran into this issue."</td>
+                <td>Actual frequency, context, and emotional friction.</td>
+            </tr>
+            <tr>
+                <td>"Would feature X solve your problem?"</td>
+                <td>"What else have you tried to fix this, and why did it fall short?"</td>
+                <td>Switching motivation and hidden constraints.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="testing-interest-with-commitment-and-advancement">Testing Interest with Commitment and Advancement</h3>
+<p>Words are free; real customer interest costs something. Fitzpatrick defines two outcomes that prove a meeting succeeded: <strong>commitment</strong> (the user gives up time, reputation through an introduction, or money via a deposit/pre-order) and <strong>advancement</strong> (the relationship moves clearly to the next concrete stage, such as a follow-up workshop with their team). A warm "keep me posted when it launches" with no next step is a polite rejection.</p>
+
+<h2 id="practical-step-by-step-guide-to-running-a-discovery-call">Practical Step-by-Step Guide to Running a Discovery Call</h2>
+<p>Use this repeatable five-step workflow to apply The Mom Test in product discovery sprints:</p>
+<ol>
+    <li><strong>List your 3 scariest assumptions first:</strong> Before booking interviews, write down the three beliefs that would kill your product if proven false (e.g., frequency of the problem, who holds budget, or current workaround cost).</li>
+    <li><strong>Open casually without pitching:</strong> Frame the call around learning how they do their job today. Keep your own solution hidden during the first 70% of the conversation.</li>
+    <li><strong>Anchor every answer to a specific past event:</strong> Whenever a user speaks in generalities ("we always..."), ask for the single most recent instance and follow the concrete timeline.</li>
+    <li><strong>Ask for a concrete commitment at the end:</strong> Once a real pain point surfaces, request a small sacrifice—an introduction to a colleague, 30 minutes with a clickable prototype, or a signed pilot slot.</li>
+    <li><strong>Capture structured notes immediately and pair with data:</strong> Log exact quotes, pain frequency, and commitments in a shared repository, then cross-check the theme against SQL or Mixpanel funnel drop-offs as outlined in <a href="voice-of-customer-to-roadmap.html">Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps</a>.</li>
+</ol>
+
+<h2 id="common-mistakes-to-avoid">Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">Discovery Pitfalls That Corrupt Research</div>
+    <ul>
+        <li><strong>Pitching too early:</strong> Explaining your app in minute one turns a discovery interview into a sales pitch and triggers polite agreement.</li>
+        <li><strong>Treating a single passionate user as a market:</strong> One enthusiastic quote proves an anecdote, not broad willingness to switch—validate patterns across multiple independent interviews.</li>
+        <li><strong>Keeping notes inside one person's head:</strong> Unshared interviews fail to persuade engineers or executives; share concise summaries with direct quotes and commitment outcomes.</li>
+        <li><strong>Ignoring silent indifference:</strong> If a user complains about an issue yet has never searched for a workaround or spent a minute fixing it, they probably will not adopt your tool either.</li>
+    </ul>
+</div>
 
                 <section class="geo-faq-section not-typeset" aria-label="Frequently Asked Questions">
-                    <h2>Frequently Asked Questions</h2>
+                    <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
                     <div class="geo-faq-list">
-                <details class="geo-faq-item">
-                    <summary>Who wrote The Mom Test and what is it about?</summary>
-                    <p>Rob Fitzpatrick wrote it in 2013. It teaches how to run customer conversations so you learn whether a business idea is worth pursuing, even when people are trying to be polite.</p>
-                </details>
-                <details class="geo-faq-item">
-                    <summary>What is the main rule of the Mom Test?</summary>
-                    <p>Do not ask people whether your idea is good. Ask about their life and what they have actually done in the past, and treat compliments, generic claims and feature requests with caution.</p>
-                </details>
-                <details class="geo-faq-item">
-                    <summary>Is this a full summary of the book?</summary>
-                    <p>No. It is a short summary in my own words to help you decide whether to read it. The book itself contains many more examples and detail.</p>
-                </details>
+                    <details class="geo-faq-item">
+                        <summary>What is The Mom Test in product management?</summary>
+                        <p>The Mom Test is a customer interview method by Rob Fitzpatrick (2013) built on asking about users' real past behavior rather than pitching your idea, so politeness cannot distort your product research.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>What are the three rules of The Mom Test?</summary>
+                        <p>First, talk about the customer's life instead of your idea. Second, ask about specifics in the past instead of future opinions. Third, talk less and listen more.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>Why are compliments considered bad data in customer interviews?</summary>
+                        <p>Compliments cost the listener nothing and usually reflect social politeness rather than real buying intent. Without evidence of past workarounds or a concrete commitment, praise predicts neither adoption nor revenue.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>What counts as real commitment after a discovery interview?</summary>
+                        <p>Real commitment requires giving up something valuable: dedicated time for a follow-up prototype review, reputation via an introduction to a decision-maker, or money through a paid pilot or pre-order.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>How does The Mom Test connect with quantitative product analytics?</summary>
+                        <p>Product analytics like SQL and Mixpanel reveal where users drop off in a funnel, while Mom-Test interviews uncover why they hesitated—combining both prevents teams from building the wrong fix.</p>
+                    </details>
                     </div>
                 </section>
+
+<h2 id="key-takeaways-and-conclusion">Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>Good customer discovery asks about real past behavior, never hypothetical future adoption.</li>
+        <li>Compliments, generic statements, and unexamined feature requests are bad data—deflect them back to concrete facts.</li>
+        <li>Validate serious demand through commitment (time, reputation, or money) rather than verbal praise.</li>
+        <li>Explore the complete visual structure in the <a href="mindmaps/the-mom-test.html"><strong>Interactive Mindmap of The Mom Test</strong></a>, or see how interview insights feed sprint scoring in <a href="product-prioritization-rice-vs-ice.html">RICE vs ICE Prioritization</a>.</li>
+    </ul>
+</div>
 
                 <div class="geo-author-card not-typeset">
                     <div>Written by <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a> &mdash; Data Analyst &amp; Product Manager (Google BI Certified &middot; OXO +40% Engagement &middot; Ex-Hanamaruki Japan QC).</div>
@@ -263,7 +402,7 @@
 
             <nav class="doc-bottom-nav" aria-label="Pagination">
                 <span></span>
-                <a href="product-prioritization-rice-vs-ice.html" class="bottom-nav-link"><span>RICE vs ICE: How to Pick a Prioritization Model Your Team Will Actually Use</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+                <a href="product-prioritization-rice-vs-ice.html" class="bottom-nav-link bottom-nav-link--next"><span>RICE vs ICE Prioritization</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
             </nav>
         </main>
     </div>
