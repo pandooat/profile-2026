@@ -1125,8 +1125,6 @@ ${shelfCardsHtml}
     <footer class="shell-wrap px-6 md:px-12 py-8 border-t border-white/[0.06] flex justify-between items-center text-xs text-gray-500 flex-wrap gap-3">
         <div>&copy; 2026 Pandu Pramana Atmaja</div>
         <div class="flex items-center gap-4">
-            <a href="../rss.xml" class="hover:text-white transition-colors">RSS Feed</a>
-            <a href="../llms.txt" class="hover:text-white transition-colors">llms.txt</a>
             <a href="https://github.com/pandooat" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
             <a href="https://www.linkedin.com/in/pandupramana/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
         </div>
