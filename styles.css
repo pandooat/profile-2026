@@ -3037,6 +3037,12 @@
             color: #6b7280;
         }
 
+        
+        .site-footer-location {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
         .site-footer-legal {
             font-family: 'Inter', sans-serif;
             font-size: 0.75rem;
@@ -3116,6 +3122,7 @@
                 line-height: 1.4 !important;
             }
 
+            .site-footer-location,
             .site-footer-legal {
                 display: none !important;
             }
@@ -3130,8 +3137,8 @@
             }
 
             .site-footer-brand {
-                width: 32%;
-                max-width: 380px;
+                width: 42%;
+                max-width: 440px;
                 flex-shrink: 0;
             }
 
@@ -3141,8 +3148,9 @@
 
             .site-footer-links-wrap {
                 display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 2.5rem;
+                grid-template-columns: repeat(2, minmax(150px, 200px));
+                justify-content: end;
+                gap: 3.5rem;
                 flex: 1 1 0%;
             }
         }
