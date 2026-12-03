@@ -1,0 +1,277 @@
+/* Homepage Latest Writing Horizontal Slider
+   Aligned with pandupramana.my.id design system (site-shell.css + blog-hub.css). */
+
+.home-blog-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 24px;
+    margin-bottom: 32px;
+}
+
+.home-blog-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #a1a1aa;
+    max-width: 520px;
+    margin: 12px 0 0;
+}
+
+.home-blog-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.home-blog-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e4e4e7;
+    cursor: pointer;
+    transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+}
+.home-blog-nav-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+.home-blog-nav-btn:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+}
+.home-blog-nav-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+.home-blog-nav-btn svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.home-blog-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    margin-left: 4px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e4e4e7;
+    font: 500 13px/1 'Inter', sans-serif;
+    text-decoration: none;
+    transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-blog-all-link:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #050505;
+}
+.home-blog-all-link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Horizontal Scroll-Snap Slider Track */
+.home-blog-stage {
+    position: relative;
+}
+
+.home-blog-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+}
+.home-blog-track::-webkit-scrollbar {
+    display: none;
+}
+.home-blog-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+/* Individual Article Card — ~3 visible + slight 4th card peek on wide desktop */
+.home-blog-card {
+    flex: 0 0 368px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.024);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-blog-card:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.042);
+}
+.home-blog-card:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.home-blog-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #07080b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+}
+.home-blog-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Category Badge (matched directly to blog-hub.css palette) */
+.home-blog-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font: 500 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: rgba(5, 5, 8, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e4e4e7;
+}
+.home-blog-badge.t-product-management { color: #34d399; border-color: rgba(16, 185, 129, 0.4); }
+.home-blog-badge.t-data-analyst { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
+.home-blog-badge.t-data-science { color: #c084fc; border-color: rgba(168, 85, 247, 0.4); }
+.home-blog-badge.t-ai-engineer { color: #fb7185; border-color: rgba(244, 63, 94, 0.4); }
+.home-blog-badge.t-ebook { color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
+.home-blog-badge.t-marketing { color: #fb923c; border-color: rgba(249, 115, 22, 0.4); }
+.home-blog-badge.t-career { color: #a3a3ad; border-color: rgba(163, 163, 173, 0.4); }
+
+.home-blog-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.home-blog-meta {
+    font: 400 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: #8b8b95;
+    margin-bottom: 8px;
+}
+
+.home-blog-title {
+    font-family: 'Helvetica Neue', 'Sora', Helvetica, Arial, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #ffffff;
+    margin: 0 0 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.home-blog-desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #a1a1aa;
+    margin: 0 0 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.home-blog-cta {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #d4d4d8;
+    transition: color 0.16s ease;
+}
+.home-blog-card:hover .home-blog-cta {
+    color: #ffffff;
+}
+
+/* Quiet progress rail & tabular counter */
+.home-blog-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.home-blog-rail {
+    flex: 1;
+    max-width: 240px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.home-blog-rail-fill {
+    height: 100%;
+    width: 30%;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-blog-status {
+    font: 400 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: #8b8b95;
+}
+
+/* Responsive card sizing */
+@media (max-width: 1024px) {
+    .home-blog-card {
+        flex: 0 0 328px;
+    }
+}
+@media (max-width: 640px) {
+    .home-blog-head {
+        margin-bottom: 24px;
+    }
+    .home-blog-card {
+        flex: 0 0 84vw;
+    }
+    .home-blog-all-link {
+        margin-left: 0;
+    }
+    .home-blog-foot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .home-blog-rail {
+        width: 100%;
+        max-width: 100%;
+    }
+}

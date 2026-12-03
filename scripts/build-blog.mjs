@@ -1148,6 +1148,49 @@ ${shelfCardsHtml}
   console.log("wrote blog/index.html");
 }
 
+function updateHomeBlogSlider() {
+  const file = path.join(root, "index.html");
+  if (!fs.existsSync(file)) return;
+  let html = fs.readFileSync(file, "utf8");
+  const startMark = "<!-- HOME_BLOG_SLIDER:START -->";
+  const endMark = "<!-- HOME_BLOG_SLIDER:END -->";
+  if (!html.includes(startMark) || !html.includes(endMark)) return;
+
+  const sorted = [...POSTS].sort((a, b) =>
+    String(b.updated || b.date).localeCompare(String(a.updated || a.date))
+  );
+
+  const cardsHtml = sorted.map((p) => {
+    const cat = catMap[p.category];
+    const displayDate = p.updated || p.date;
+    return `                    <a href="blog/${p.slug}.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="${p.image}" alt="${esc(p.title)}" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-${p.category}" data-i18n="blog.topic.${p.category}">${esc(cat.label)}</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="${displayDate}">${fmtDate(displayDate)}</time> &bull; ${p.readMin} min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.${p.slug}.t">${esc(p.title)}</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.${p.slug}.d">${esc(p.summary)}</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>`;
+  }).join("\n");
+
+  const sliderRe = /<!-- HOME_BLOG_SLIDER:START -->[\s\S]*?<!-- HOME_BLOG_SLIDER:END -->/;
+  html = html.replace(sliderRe, `${startMark}\n${cardsHtml}\n                    ${endMark}`);
+
+  const latestDate = sorted.length ? (sorted[0].updated || sorted[0].date) : TODAY;
+  const metaRe = /<!-- HOME_BLOG_META:START -->[\s\S]*?<!-- HOME_BLOG_META:END -->/;
+  html = html.replace(
+    metaRe,
+    `<!-- HOME_BLOG_META:START -->Updated ${fmtDate(latestDate)} &middot; ${sorted.length} articles<!-- HOME_BLOG_META:END -->`
+  );
+
+  fs.writeFileSync(file, html, "utf8");
+  console.log("updated homepage blog slider in index.html");
+}
+
 // ---------------------------------------------------------------------------
 // 7. Regenerate rss.xml, update sitemap.xml, llms.txt, llms-full.txt, robots.txt
 // ---------------------------------------------------------------------------
@@ -1278,6 +1321,7 @@ writePosts();
 writeMindmaps();
 writeTemplates();
 writeBlogIndex();
+updateHomeBlogSlider();
 writeRss();
 updateSitemap();
 updateLlmsAndRobots();

@@ -164,6 +164,7 @@
     </script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="assets/css/site-shell.css">
+    <link rel="stylesheet" href="assets/css/home-blog.css">
 </head>
 
 <body class="js-loading">
@@ -1330,6 +1331,167 @@
                     </div>
                 </a>
 
+            </div>
+        </section>
+
+        <div class="section-divider" role="separator"></div>
+
+        <!-- Latest Writing (Auto-synced from scripts/blog-data.mjs) -->
+        <section id="writing" class="py-16 md:py-24" aria-label="Latest writing and articles">
+            <div class="home-blog-head gsap-fade">
+                <div>
+                    <h2 class="font-display text-4xl md:text-6xl font-black tracking-tighter">
+                        Latest<br><span class="text-gray-600">Writing.</span>
+                    </h2>
+                    <p class="home-blog-subtitle" data-i18n="home.blog.subtitle">Recent playbooks on Product Management, SQL &amp; Data Analytics, AI Engineering, Marketing funnels, and book notes.</p>
+                </div>
+                <div class="home-blog-actions">
+                    <button type="button" id="homeBlogPrev" class="home-blog-nav-btn" aria-label="Previous articles" disabled>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
+                    </button>
+                    <button type="button" id="homeBlogNext" class="home-blog-nav-btn" aria-label="Next articles">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3L11 8L6 13"/></svg>
+                    </button>
+                    <a href="blog/index.html" class="home-blog-all-link" data-track="home_blog_all">
+                        <span data-i18n="home.blog.all">All articles</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="home-blog-stage gsap-fade">
+                <div id="homeBlogTrack" class="home-blog-track" role="region" aria-label="Latest blog articles slider" tabindex="0">
+                    <!-- HOME_BLOG_SLIDER:START -->
+                    <a href="blog/book-note-the-mom-test.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/blog-ebook-mom-test.webp" alt="Book Note: The Mom Test — Ask Better Questions, Get Honest Answers" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-ebook" data-i18n="blog.topic.ebook">Ebook &amp; Book Notes</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-12-02">Dec 2, 2026</time> &bull; 7 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.book-note-the-mom-test.t">Book Note: The Mom Test — Ask Better Questions, Get Honest Answers</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.book-note-the-mom-test.d">An original-words summary of Rob Fitzpatrick's The Mom Test: three rules for customer discovery interviews, how to spot compliments, fluff, and feature requests, plus an interactive mindmap.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/product-prioritization-rice-vs-ice.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/blog-product-management.webp" alt="RICE vs ICE: How to Pick a Prioritization Model Your Team Will Actually Use" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-product-management" data-i18n="blog.topic.product-management">Product Management</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-12-02">Dec 2, 2026</time> &bull; 7 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.product-prioritization-rice-vs-ice.t">RICE vs ICE: How to Pick a Prioritization Model Your Team Will Actually Use</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.product-prioritization-rice-vs-ice.d">Compare RICE and ICE scoring frameworks side by side: exact formulas, worked backlog math, pros and cons, and a practical decision rule for Product Managers.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/sql-cohort-retention-analysis.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/blog-data-analyst.webp" alt="SQL Cohort Retention Analysis, Step by Step (Copy-Paste Query)" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-data-analyst" data-i18n="blog.topic.data-analyst">Data Analyst</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-12-02">Dec 2, 2026</time> &bull; 7 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.sql-cohort-retention-analysis.t">SQL Cohort Retention Analysis, Step by Step (Copy-Paste Query)</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.sql-cohort-retention-analysis.d">Build a weekly user retention table in plain PostgreSQL: define cohorts, deduplicate active weeks, compute retention rates, and avoid common date-truncation pitfalls.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/data-science-for-product-teams.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/blog-data-science.webp" alt="Where Data Science Actually Helps a Product Team (and Where It Doesn't)" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-data-science" data-i18n="blog.topic.data-science">Data Science</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-12-02">Dec 2, 2026</time> &bull; 7 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.data-science-for-product-teams.t">Where Data Science Actually Helps a Product Team (and Where It Doesn't)</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.data-science-for-product-teams.d">A practical framework for deciding when a product problem needs forecasting, experimentation, clustering, or ranking versus a straightforward SQL query or rule.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/ai-evals-for-llm-features.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/blog-ai-engineer.webp" alt="Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-ai-engineer" data-i18n="blog.topic.ai-engineer">AI Engineer</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-12-02">Dec 2, 2026</time> &bull; 8 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.ai-evals-for-llm-features.t">Evaluating LLM Features: A Practical Quality, Cost and Latency Checklist</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.ai-evals-for-llm-features.d">Ship reliable AI features with repeatable LLM evaluations: build a golden dataset, score quality rubrics, track token cost and p95 latency, and gate CI releases.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/marketing-funnel-metrics-that-matter.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/blog-marketing.webp" alt="Marketing Funnel Metrics That Matter: From Click to Payback" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-marketing" data-i18n="blog.topic.marketing">Marketing</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-12-02">Dec 2, 2026</time> &bull; 7 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.marketing-funnel-metrics-that-matter.t">Marketing Funnel Metrics That Matter: From Click to Payback</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.marketing-funnel-metrics-that-matter.d">Map the exact metrics for every marketing funnel stage, calculate CAC, ROAS, LTV:CAC, and payback period, and spot attribution traps before they distort spend.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/controlled-experiment-product-growth.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/pandu-blog-1.webp" alt="Treating Every Product Release Like a Controlled Experiment (+40% Engagement)" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-product-management" data-i18n="blog.topic.product-management">Product Management</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-12-01">Dec 1, 2026</time> &bull; 5 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.controlled-experiment-product-growth.t">Treating Every Product Release Like a Controlled Experiment (+40% Engagement)</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.controlled-experiment-product-growth.d">How scientific rigor from Food Science &amp; QA translates into structured A/B testing, direct customer feedback loops, and measurable engagement growth at OXO.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/sql-ga4-mixpanel-product-funnel.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/pandu-blog-2.webp" alt="Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel for Funnel Decisions" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-data-analyst" data-i18n="blog.topic.data-analyst">Data Analyst</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-11-20">Nov 20, 2026</time> &bull; 6 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.sql-ga4-mixpanel-product-funnel.t">Building a Clean Product Analytics Stack: SQL, GA4, and Mixpanel for Funnel Decisions</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.sql-ga4-mixpanel-product-funnel.d">A practical Data Analyst &amp; Product Manager playbook for event taxonomy, SQL cohort modeling, GA4 acquisition, and Mixpanel funnel diagnostics.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/food-science-japan-qc-to-data-pm.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/pandu-blog-3.webp" alt="From Food Science &amp; Quality Control in Japan to Data Analytics &amp; Product Management" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-career" data-i18n="blog.topic.career">Career &amp; Craft</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-11-10">Nov 10, 2026</time> &bull; 5 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.food-science-japan-qc-to-data-pm.t">From Food Science &amp; Quality Control in Japan to Data Analytics &amp; Product Management</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.food-science-japan-qc-to-data-pm.d">How B.Sc. Food Science at UNS, -10% QA/QC defect reduction, and 10 months of Quality Control at Hanamaruki in Japan built my data and product discipline.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <a href="blog/voice-of-customer-to-roadmap.html" class="home-blog-card" data-cursor-hover>
+                        <div class="home-blog-thumb">
+                            <img src="assets/images/pandu-blog-4.webp" alt="Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps" width="1280" height="720" loading="lazy" decoding="async">
+                            <span class="home-blog-badge t-product-management" data-i18n="blog.topic.product-management">Product Management</span>
+                        </div>
+                        <div class="home-blog-body">
+                            <div class="home-blog-meta"><time datetime="2026-10-15">Oct 15, 2026</time> &bull; 5 min read</div>
+                            <h3 class="home-blog-title" data-i18n="blog.post.voice-of-customer-to-roadmap.t">Turning Voice-of-Customer Signals Into Prioritized Product Roadmaps</h3>
+                            <p class="home-blog-desc" data-i18n="blog.post.voice-of-customer-to-roadmap.d">Lessons from OXO and Cryptonus Indonesia on combining direct customer discovery with funnel data to prioritize features that drive lasting retention.</p>
+                            <span class="home-blog-cta" data-i18n="home.blog.read">Read article</span>
+                        </div>
+                    </a>
+                    <!-- HOME_BLOG_SLIDER:END -->
+                </div>
+            </div>
+
+            <div class="home-blog-foot gsap-fade">
+                <div class="home-blog-rail" aria-hidden="true">
+                    <div id="homeBlogProgress" class="home-blog-rail-fill"></div>
+                </div>
+                <div class="home-blog-status">
+                    <!-- HOME_BLOG_META:START -->Updated Dec 2, 2026 &middot; 10 articles<!-- HOME_BLOG_META:END -->
+                </div>
             </div>
         </section>
 
@@ -2874,8 +3036,92 @@
     </script>
 
 
+    <script>
+        /* Homepage Latest Writing Horizontal Slider */
+        (function () {
+            var track = document.getElementById('homeBlogTrack');
+            var prevBtn = document.getElementById('homeBlogPrev');
+            var nextBtn = document.getElementById('homeBlogNext');
+            var fill = document.getElementById('homeBlogProgress');
+            if (!track) return;
+
+            function getStep() {
+                var card = track.querySelector('.home-blog-card');
+                if (!card) return 360;
+                var style = window.getComputedStyle(track);
+                var gap = parseFloat(style.columnGap || style.gap) || 20;
+                return card.getBoundingClientRect().width + gap;
+            }
+
+            function syncControls() {
+                var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                var cur = track.scrollLeft;
+                if (prevBtn) prevBtn.disabled = cur <= 2;
+                if (nextBtn) nextBtn.disabled = maxScroll <= 2 || cur >= maxScroll - 2;
+                if (fill) {
+                    var visibleRatio = track.scrollWidth > 0 ? (track.clientWidth / track.scrollWidth) : 1;
+                    var scrollRatio = maxScroll > 0 ? (cur / maxScroll) : 1;
+                    var pct = Math.min(100, Math.max(visibleRatio * 100, (visibleRatio + (1 - visibleRatio) * scrollRatio) * 100));
+                    fill.style.width = pct.toFixed(1) + '%';
+                }
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    track.scrollBy({ left: getStep(), behavior: 'smooth' });
+                });
+            }
+
+            track.addEventListener('scroll', syncControls, { passive: true });
+            window.addEventListener('resize', syncControls);
+
+            /* Subtle desktop pointer drag without hijacking link clicks */
+            var isDown = false;
+            var startX = 0;
+            var startLeft = 0;
+            var moved = false;
+
+            track.addEventListener('mousedown', function (e) {
+                if (e.button !== 0) return;
+                isDown = true;
+                moved = false;
+                startX = e.pageX;
+                startLeft = track.scrollLeft;
+                track.classList.add('is-dragging');
+            });
+
+            window.addEventListener('mousemove', function (e) {
+                if (!isDown) return;
+                var dx = e.pageX - startX;
+                if (Math.abs(dx) > 5) moved = true;
+                track.scrollLeft = startLeft - dx;
+            });
+
+            window.addEventListener('mouseup', function () {
+                if (!isDown) return;
+                isDown = false;
+                track.classList.remove('is-dragging');
+            });
+
+            track.addEventListener('click', function (e) {
+                if (moved) {
+                    e.preventDefault();
+                    moved = false;
+                }
+            }, true);
+
+            syncControls();
+        })();
+    </script>
+
     <!-- GA4-ready Funnel Analytics & Bilingual EN/ID Toggle -->
     <script src="assets/js/analytics.js" defer></script>
+    <script src="assets/js/i18n-blog.js" defer></script>
     <script src="assets/js/i18n-toggle.js" defer></script>
 
 </body>
