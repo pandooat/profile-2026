@@ -26,7 +26,6 @@ function header(page) {
         <div class="header-actions">
             <div class="header-group">
                 <a href="../resume/index.html" class="hdr-btn" data-track="nav_resume" title="ATS Resume &amp; PDF CV" aria-label="Resume and CV">${icons.cv}<span class="hdr-label">CV</span></a>
-                <a href="../rss.xml" class="hdr-btn" title="Subscribe via RSS" aria-label="RSS feed">${icons.rss}<span class="hdr-label">RSS</span></a>
             </div>
             <span class="header-sep" aria-hidden="true"></span>
             <div class="header-group">
