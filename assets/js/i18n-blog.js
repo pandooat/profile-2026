@@ -7,6 +7,8 @@ window.PANDU_I18N_EXTRA = {
   "blog.topic.ebook": "Ebook & Catatan Buku",
   "blog.topic.marketing": "Marketing",
   "blog.topic.career": "Karier & Craft",
+  "blog.post.ai-trends-2026-agentic-workflows-mcp-evals.t": "Tren AI 2026: Agentic Workflows, MCP, Model Routing & Evals di Produksi",
+  "blog.post.ai-trends-2026-agentic-workflows-mcp-evals.d": "Laporan lapangan interaktif tentang lima pergeseran AI engineering akhir 2026: agentic loops, interoperabilitas MCP & A2A, model routing frontier + SLM, trajectory evals, dan guardrail enterprise.",
   "blog.post.book-note-the-mom-test.t": "Catatan Buku: The Mom Test — Bertanya Lebih Baik, Dapat Jawaban Jujur",
   "blog.post.book-note-the-mom-test.d": "Ringkasan dengan kata-kata sendiri dari The Mom Test karya Rob Fitzpatrick: tiga aturan wawancara pelanggan, cara mengenali pujian, basa-basi, dan permintaan fitur, plus mindmap interaktif.",
   "blog.post.product-prioritization-rice-vs-ice.t": "RICE vs ICE: Cara Memilih Model Prioritas yang Benar-Benar Dipakai Tim",

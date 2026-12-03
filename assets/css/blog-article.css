@@ -591,3 +591,254 @@ html {
         padding: 10px 12px;
     }
 }
+
+/* Interactive Article Labs (Trend Explorer + Readiness Audit) */
+.ai-lab {
+    margin: 24px 0 28px;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.024);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.ai-lab-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+}
+.ai-lab-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #fb7185;
+}
+.ai-lab-hint {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #8b8b95;
+}
+.ai-tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ai-tab-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: #a1a1aa;
+    font: 500 12.5px/1 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.ai-tab-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.28);
+}
+.ai-tab-btn[aria-selected="true"] {
+    background: #ffffff;
+    color: #050505;
+    border-color: #ffffff;
+    font-weight: 600;
+}
+.ai-tab-btn:focus-visible,
+.ai-gate-btn:focus-visible,
+.ai-reset-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+.ai-panel[hidden] {
+    display: none;
+}
+.ai-panel-title {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+.ai-shift-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.ai-shift-box {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+}
+.ai-shift-box.is-now {
+    border-color: rgba(251, 113, 133, 0.28);
+    background: rgba(251, 113, 133, 0.04);
+}
+.ai-shift-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #8b8b95;
+    margin-bottom: 6px;
+}
+.ai-shift-box.is-now .ai-shift-label {
+    color: #fb7185;
+}
+.ai-shift-box p {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #d4d4d8;
+    margin: 0;
+}
+.ai-panel-foot {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: #b4b4bc;
+}
+.ai-panel-foot strong {
+    color: #ffffff;
+}
+
+/* Interactive Production Readiness Checklist */
+.ai-gate-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.ai-gate-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.025);
+    color: #d4d4d8;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.ai-gate-btn:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.045);
+}
+.ai-gate-btn[aria-pressed="true"] {
+    border-color: rgba(52, 211, 153, 0.42);
+    background: rgba(16, 185, 129, 0.07);
+}
+.ai-gate-box {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex: none;
+    border-radius: 5px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 11px/1 ui-monospace, monospace;
+    color: transparent;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.ai-gate-btn[aria-pressed="true"] .ai-gate-box {
+    background: #34d399;
+    border-color: #34d399;
+    color: #050505;
+}
+.ai-gate-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+.ai-gate-desc {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #a1a1aa;
+}
+.ai-meter-wrap {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ai-meter-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.ai-meter-score {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+}
+.ai-meter-tier {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #fb7185;
+}
+.ai-meter-tier.is-mid { color: #fbbf24; }
+.ai-meter-tier.is-high { color: #34d399; }
+.ai-meter-rail {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+.ai-meter-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: #fb7185;
+    transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
+}
+.ai-meter-fill.is-mid { background: #fbbf24; }
+.ai-meter-fill.is-high { background: #34d399; }
+.ai-meter-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: #a1a1aa;
+}
+.ai-reset-btn {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: #d4d4d8;
+    font: 500 11.5px/1 'Inter', sans-serif;
+    cursor: pointer;
+}
+.ai-reset-btn:hover {
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+}
+
+@media (max-width: 720px) {
+    .ai-shift-grid,
+    .ai-gate-list {
+        grid-template-columns: 1fr;
+    }
+}

@@ -16,6 +16,27 @@ export const CATEGORIES = [
 
 export const POSTS = [
   {
+    slug: "ai-trends-2026-agentic-workflows-mcp-evals",
+    generated: true,
+    category: "ai-engineer",
+    title: "AI Trends 2026: Agentic Workflows, MCP, Model Routing & Evals in Production",
+    titleId: "Tren AI 2026: Agentic Workflows, MCP, Model Routing & Evals di Produksi",
+    summary: "An interactive field report on the five AI engineering shifts defining late 2026: agentic loops, MCP & A2A interoperability, frontier + SLM model routing, trajectory evals, and enterprise guardrails.",
+    summaryId: "Laporan lapangan interaktif tentang lima pergeseran AI engineering akhir 2026: agentic loops, interoperabilitas MCP & A2A, model routing frontier + SLM, trajectory evals, dan guardrail enterprise.",
+    date: "2026-12-03",
+    readMin: 8,
+    image: "assets/images/blog-ai-trends-2026.webp",
+    section: "AI Engineer · Field Report",
+    keywords: ["AI trends 2026", "agentic AI workflows", "Model Context Protocol MCP", "AI model routing SLM", "evaluation-driven development AI evals", "enterprise AI governance"],
+    howToSteps: [
+      "Replace one-off tool glue code with standardized MCP servers and scoped permissions",
+      "Pair a frontier reasoning model for planning with a fast SLM for high-volume structured subtasks",
+      "Build a versioned golden dataset and track multi-step trajectory pass rates (pass^k) in CI",
+      "Instrument full trace observability across tool calls, token cost, and p95 latency",
+      "Add graduated human-in-the-loop approval checkpoints before destructive or external actions",
+    ],
+  },
+  {
     slug: "book-note-the-mom-test",
     generated: true,
     category: "ebook",
@@ -230,6 +251,301 @@ export const LEGACY_EXTRA_FAQS = {
 // H2/H3 skeleton, styled tables, callouts, copyable code boxes, 5 <50w FAQs).
 // ---------------------------------------------------------------------------
 export const CONTENT = {
+  "ai-trends-2026-agentic-workflows-mcp-evals": {
+    tldr: "Late-2026 <dfn>production AI engineering</dfn> has moved beyond single-turn chat prompts into autonomous infrastructure built on five pillars: bounded agentic loops, standardized <strong>Model Context Protocol (MCP)</strong> tool connectors, tiered frontier-plus-SLM model routing, trajectory-level evaluations (<code>pass^k</code>), and runtime governance with human-in-the-loop checkpoints.",
+    body: `
+<h2>What Changed in AI Engineering in 2026?</h2>
+<p>Over the past year, the gap between impressive AI demos and reliable production software has narrowed around a clear architectural consensus. Teams are no longer competing on who can write the cleverest single prompt inside a chat box. Instead, <dfn>AI engineering</dfn> now looks much closer to distributed systems engineering: designing goal-driven agent loops, standardizing tool boundaries, routing requests across models by cost and latency, and gating every change behind automated evaluations.</p>
+<p>Developer adoption data tells a grounded story too. Industry surveys show engineers actively use AI across <strong>60%+</strong> of their daily workflows, yet fully delegate only <strong>10%–20%</strong> of tasks end-to-end. The winning pattern is not unchecked autonomy—it is <strong>bounded autonomy with crisp human checkpoints</strong>.</p>
+
+<div class="callout-card callout-sky not-typeset">
+    <div class="callout-label">Field Signal · Late 2026 Snapshot</div>
+    <ul>
+        <li><strong>Interoperability won:</strong> Model Context Protocol (MCP) replaced brittle custom API wrappers across IDEs, CLI agents, and internal enterprise data connectors.</li>
+        <li><strong>Economics forced architecture:</strong> Calling a heavy reasoning model for every extraction step breaks unit margins; tiered model routing is now table stakes.</li>
+        <li><strong>Vibe-checking is dead:</strong> Multi-step agents fail silently unless teams run repeatable trajectory evals and inspect full tool-call traces.</li>
+    </ul>
+</div>
+
+<h2>Interactive AI Stack Trend Explorer</h2>
+<p>Use the interactive switcher below to compare how each layer of the AI engineering stack evolved from 2024 prototypes to late-2026 production standards.</p>
+
+<div class="ai-lab not-typeset" aria-label="Interactive AI Stack Trend Explorer">
+    <div class="ai-lab-head">
+        <span class="ai-lab-kicker">INTERACTIVE LAB 01 · TREND EXPLORER</span>
+        <span class="ai-lab-hint">Select a layer to inspect the architecture shift</span>
+    </div>
+    <div class="ai-tab-row" role="tablist" aria-label="AI engineering trend layers">
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="true" data-ai-tab="agents">Agentic Loops</button>
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" data-ai-tab="mcp">MCP &amp; A2A</button>
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" data-ai-tab="routing">Model Routing</button>
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" data-ai-tab="evals">EDD &amp; Evals</button>
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" data-ai-tab="governance">Governance</button>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="agents">
+        <div class="ai-panel-title">From Single-Turn Chatbots to Bounded Agent Loops</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">2024 Prototype Pattern</div>
+                <p>One long prompt generates text in a single shot; humans manually copy-paste outputs into code, SQL, or tickets.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">2026 Production Standard</div>
+                <p>Goal-driven loops (plan → call tools → verify output → recover) plus specialized subagents for coding, testing, and security review.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Reality check:</strong> Engineers use AI on 60%+ of tasks but fully delegate only 10–20%. Keep high-risk steps behind explicit review gates.</div>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="mcp" hidden>
+        <div class="ai-panel-title">Universal Tooling via Model Context Protocol (MCP) &amp; A2A</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">2024 Prototype Pattern</div>
+                <p>Custom JSON schemas and bespoke Python/JS glue code duplicated separately for every model provider and internal tool.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">2026 Production Standard</div>
+                <p>Standardized MCP servers expose databases, repos, and SaaS APIs once; Agent-to-Agent (A2A) manifests allow safe cross-team delegation.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Practical win:</strong> Build one audited MCP server per internal domain (analytics warehouse, CRM, issue tracker) instead of N×M custom connectors.</div>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="routing" hidden>
+        <div class="ai-panel-title">Cost-Aware Routing: Reasoning Models + Fast SLMs</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">2024 Prototype Pattern</div>
+                <p>Route 100% of traffic—classification, formatting, and complex reasoning alike—to the largest flagship model.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">2026 Production Standard</div>
+                <p>Reserve inference-time reasoning models for task decomposition and hard edge cases; route high-volume extraction and validation to low-latency SLMs.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Margin rule:</strong> Track cost per completed workflow—not just price per million tokens—together with p95 end-to-end latency.</div>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="evals" hidden>
+        <div class="ai-panel-title">Evaluation-Driven Development (EDD) &amp; Trajectory Metrics</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">2024 Prototype Pattern</div>
+                <p>Manual spot-checking on 5 happy-path examples and trusting static public leaderboards prone to benchmark contamination.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">2026 Production Standard</div>
+                <p>Domain-specific golden datasets, multi-step trajectory grading, repeated-run reliability (<code>pass^k</code>), and full trace observability in CI/CD.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Deep dive:</strong> Pair this with our <a href="ai-evals-for-llm-features.html">LLM Evals Quality, Cost &amp; Latency Checklist</a> before shipping prompt changes.</div>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="governance" hidden>
+        <div class="ai-panel-title">Runtime Guardrails, Audit Trails &amp; Graduated Autonomy</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">2024 Prototype Pattern</div>
+                <p>System prompt instructions asking the model politely not to leak data or run destructive queries, with no runtime enforcement.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">2026 Production Standard</div>
+                <p>Least-privilege scoped tokens, deterministic policy checks before write/send actions, immutable tool-call audit logs, and human approval thresholds.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Enterprise takeaway:</strong> Autonomous agents scale mistakes as fast as they scale wins—treat agent permissions like production IAM roles.</div>
+    </div>
+</div>
+
+<h2>The Five Shifts Shaping Production AI</h2>
+<p>Looking across engineering teams and enterprise deployments in late 2026, five concrete shifts separate durable AI products from fragile prototypes.</p>
+
+<h3>1. Agentic Workflows and Multi-Agent Orchestration</h3>
+<p>Modern AI systems treat the model as an orchestration loop rather than a text generator. Given an objective—such as diagnosing a funnel drop-off, refactoring a service, or triaging customer escalations—an agent breaks the work into steps, invokes tools, inspects the result, and retries when a check fails. Rather than cramming every instruction into one bloated mega-agent, mature teams separate responsibilities across specialized subagents (research, implementation, verification) with explicit handoff contracts.</p>
+
+<h3>2. Model Context Protocol (MCP) and A2A Standardization</h3>
+<p>Previously, connecting three models to five internal tools required fifteen custom integrations. With the <strong>Model Context Protocol (MCP)</strong> maturing into a universal standard across AI IDEs, CLI coding agents, and enterprise platforms, teams expose data sources and operational actions once behind a single typed interface. Alongside MCP, <strong>Agent-to-Agent (A2A)</strong> capability manifests let specialized agents delegate subtasks safely across service boundaries, while MCP Apps bring structured interactive views directly into agent workflows.</p>
+
+<h3>3. Model Routing: Frontier Reasoning + Fast SLMs</h3>
+<p>Inference-time reasoning models dramatically improved reliability on complex planning, debugging, and multi-constraint logic—but running them on every routine classification or JSON extraction step destroys both p95 latency and unit economics. Production architectures now combine a frontier reasoning model at the planning layer with fast, inexpensive Small Language Models (SLMs) and prompt/KV-cache optimizations for deterministic execution loops.</p>
+
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Practical 2026 Model Routing Matrix by Workload Type</caption>
+        <thead>
+            <tr>
+                <th>Workload Layer</th>
+                <th>Recommended Tier</th>
+                <th>Primary Bottleneck</th>
+                <th>Verification Check</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Architecture &amp; Multi-Step Planning</strong></td>
+                <td>Frontier reasoning model</td>
+                <td>Logic accuracy &amp; edge cases</td>
+                <td>Human plan approval + schema validation</td>
+            </tr>
+            <tr>
+                <td><strong>Tool Execution &amp; Code/SQL Drafting</strong></td>
+                <td>Mid-tier coding/tool model</td>
+                <td>Tool-call precision &amp; context window</td>
+                <td>Automated unit tests, SQL dry-run, linter</td>
+            </tr>
+            <tr>
+                <td><strong>Classification, Tagging &amp; Routing</strong></td>
+                <td>Small Language Model (SLM)</td>
+                <td>p95 latency &amp; cost per 1K calls</td>
+                <td>Deterministic JSON schema + golden set accuracy</td>
+            </tr>
+            <tr>
+                <td><strong>Multimodal Synthesis (Docs, Audio, UI)</strong></td>
+                <td>Native multimodal model</td>
+                <td>Grounding &amp; visual fidelity</td>
+                <td>Citation grounding + screenshot inspection</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3>4. Evaluation-Driven Development (EDD) and Trajectory Evals</h3>
+<p>Because agentic systems compound small errors across multiple turns, single-shot accuracy is no longer sufficient. Engineering teams now measure <strong>trajectory reliability</strong>—tracking whether an agent completes a task cleanly across repeated trials (<code>pass^k</code>), selects the right tool without redundant loops, and stays within token and latency budgets. Trace-level observability (logging every prompt, retrieval chunk, tool argument, and fallback) turns debugging from guesswork into repeatable root-cause analysis.</p>
+
+<h3>5. Enterprise Governance, Audit Trails, and Human-in-the-Loop</h3>
+<p>Organizations moving from isolated pilots to company-wide operating models quickly hit the trust gap. Prompt instructions alone cannot enforce security boundaries. Production deployments pair least-privilege API scopes, deterministic policy filters, full decision audit logs, and graduated autonomy—auto-executing read-only analysis while requiring human sign-off on financial, customer-facing, or production-write actions.</p>
+
+<h2>Interactive Production AI Readiness Audit</h2>
+<p>Toggle the gates your team already enforces in production to calculate your current AI maturity tier and see the highest-leverage next step.</p>
+
+<div class="ai-lab not-typeset" data-ai-readiness
+     data-tier-low="Tier 1 · Prototype (High Regression Risk)"
+     data-tier-mid="Tier 2 · Controlled Pilot (Needs Hardening)"
+     data-tier-high="Tier 3 · Production-Ready AI Architecture"
+     data-next-prefix="Next highest-leverage step: "
+     data-all-done="All 6 production gates active — ready to scale autonomous workflows safely."
+     aria-label="Interactive Production AI Readiness Audit">
+    <div class="ai-lab-head">
+        <span class="ai-lab-kicker">INTERACTIVE LAB 02 · READINESS AUDIT</span>
+        <span class="ai-lab-hint">Toggle each gate your team currently runs</span>
+    </div>
+
+    <div class="ai-gate-list">
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Build a 30–50 case versioned golden dataset before tuning prompts.">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">1. Versioned Golden Eval Suite</span>
+                <span class="ai-gate-desc">Automated pass-rate &amp; trajectory checks run before every release.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Consolidate custom API wrappers behind scoped MCP tool servers.">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">2. Standardized MCP Tool Layer</span>
+                <span class="ai-gate-desc">Typed tool contracts with least-privilege credentials per domain.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Split planning (reasoning model) from high-volume routing/extraction (SLM).">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">3. Tiered Model Routing</span>
+                <span class="ai-gate-desc">Cost and p95 latency budgets enforced via frontier + SLM routing.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Log full multi-step traces (prompts, tool calls, tokens, and fallbacks).">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">4. Trace-Level Observability</span>
+                <span class="ai-gate-desc">Inspectable logs for every tool invocation, retry, and failure mode.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Enforce deterministic runtime policy checks outside the system prompt.">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">5. Deterministic Runtime Guardrails</span>
+                <span class="ai-gate-desc">Code-level validation and permission gates blocking unsafe writes.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Add explicit human-in-the-loop approval for external or irreversible actions.">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">6. Human-in-the-Loop Checkpoints</span>
+                <span class="ai-gate-desc">Clear escalation rules separating auto-executed vs. reviewed actions.</span>
+            </span>
+        </button>
+    </div>
+
+    <div class="ai-meter-wrap" role="status" aria-live="polite">
+        <div class="ai-meter-top">
+            <span class="ai-meter-score" data-ai-score>0 / 6 (0%)</span>
+            <span class="ai-meter-tier" data-ai-tier>Tier 1 · Prototype (High Regression Risk)</span>
+        </div>
+        <div class="ai-meter-rail" aria-hidden="true">
+            <div class="ai-meter-fill" data-ai-fill></div>
+        </div>
+        <div class="ai-meter-foot">
+            <span data-ai-advice>Next highest-leverage step: Build a 30–50 case versioned golden dataset before tuning prompts.</span>
+            <button type="button" class="ai-reset-btn" data-ai-reset>Reset</button>
+        </div>
+    </div>
+</div>
+
+<h2>Practical 30-Day Adoption Plan for Product &amp; Engineering Teams</h2>
+<p>If your team wants to adopt late-2026 AI patterns without getting trapped in framework churn, sequence the work in four weekly milestones:</p>
+<ol>
+    <li><strong>Week 1 — Pick one repeatable workflow and baseline it:</strong> Choose a high-frequency task with measurable cycle time or error rate (for example, funnel anomaly triage or support routing) and collect 30–50 real historical cases as your golden dataset.</li>
+    <li><strong>Week 2 — Expose read-only tools via MCP:</strong> Wrap your analytics warehouse or internal docs behind a clean, read-only MCP server with strict schema validation and query timeouts.</li>
+    <li><strong>Week 3 — Implement tiered routing + trace logging:</strong> Use a reasoning model for multi-step planning, route structured extraction to a fast SLM, and log cost per completed run alongside p95 latency.</li>
+    <li><strong>Week 4 — Gate release with evals and human review:</strong> Require automated eval pass rates in CI and ship first in human-in-the-loop mode before expanding autonomy to low-risk actions.</li>
+</ol>
+
+<h2>Common Mistakes to Avoid</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">2026 AI Engineering Anti-Patterns</div>
+    <ul>
+        <li><strong>Over-engineering multi-agent swarms too early:</strong> Start with a single well-instrumented agent loop and deterministic code; add subagents only when context separation genuinely improves reliability.</li>
+        <li><strong>Relying on prompts as security boundaries:</strong> Prompt wording guides behavior, not access control—enforce permissions and rate limits at the tool/API layer.</li>
+        <li><strong>Chasing weekly model releases without an eval suite:</strong> Without your own domain golden set, switching models every month creates silent regressions disguised as upgrades.</li>
+    </ul>
+</div>
+
+<h2>Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>Late-2026 AI winners focus on <strong>workflow architecture, MCP standardization, and eval discipline</strong>—not clever one-off prompts.</li>
+        <li>Pair frontier reasoning models with fast SLMs through model routing to balance reliability, cost, and p95 latency.</li>
+        <li>Treat autonomy as a dial: start with read-only tools, trace observability, and human checkpoints before automating write actions.</li>
+        <li>Continue with <a href="ai-evals-for-llm-features.html">Evaluating LLM Features: Quality, Cost and Latency</a> or <a href="data-science-for-product-teams.html">Where Data Science Actually Helps a Product Team</a>.</li>
+    </ul>
+</div>
+`,
+    faqs: [
+      {
+        q: "What are the biggest AI engineering trends in late 2026?",
+        a: "The five defining shifts are bounded agentic workflows with multi-agent orchestration, Model Context Protocol (MCP) and A2A tool standardization, tiered model routing (frontier reasoning models + fast SLMs), Evaluation-Driven Development with trajectory metrics, and runtime enterprise governance.",
+      },
+      {
+        q: "Why has Model Context Protocol (MCP) become the default standard for AI agents?",
+        a: "MCP lets teams expose databases, repositories, and internal SaaS APIs once behind a typed, audited protocol instead of building and maintaining separate custom connectors for every AI model or IDE.",
+      },
+      {
+        q: "When should a team use a Small Language Model (SLM) instead of a frontier reasoning model?",
+        a: "Use frontier reasoning models for complex planning, architectural synthesis, and ambiguous edge cases. Route high-volume, structured tasks like classification, extraction, and validation to fast SLMs to cut token cost and p95 latency.",
+      },
+      {
+        q: "How much work do software engineers actually delegate fully to AI agents?",
+        a: "Industry surveys show developers actively use AI across more than 60% of their workflow, while fully delegating only around 10%–20% end-to-end. Collaborative loops with human review remain the most reliable production model.",
+      },
+      {
+        q: "What is the first step to make an AI prototype production-ready?",
+        a: "Build a versioned golden evaluation dataset of 30–50 realistic cases, add trace-level logging for prompts and tool calls, and enforce permissions at the tool API layer rather than inside system prompts.",
+      },
+    ],
+  },
+
   "book-note-the-mom-test": {
     tldr: "<dfn>The Mom Test</dfn> by Rob Fitzpatrick (2013) is a practical playbook for running customer discovery interviews that produce honest evidence instead of polite compliments. Its core rule is simple: talk about the user's real life and past behavior, never pitch your idea early, and validate interest only through concrete commitments.",
     body: `

@@ -9,7 +9,7 @@ import { ARTICLES_ID } from "./blog-data-id.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OLD_ORIGIN = "https://pandooat.github.io/profile-2026";
-const TODAY = "2026-12-02";
+const TODAY = "2026-12-03";
 
 const esc = (s) =>
   String(s)

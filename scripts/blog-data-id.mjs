@@ -3,6 +3,304 @@
 // Compiled by scripts/build-blog.mjs into lean per-article files under assets/js/articles-id/<slug>.js.
 
 export const ARTICLES_ID = {
+  "ai-trends-2026-agentic-workflows-mcp-evals": {
+    catLabel: "AI Engineer",
+    section: "AI Engineer · Laporan Lapangan",
+    readTime: "8 menit baca",
+    tldrLabel: "TL;DR · Jawaban Singkat",
+    tldr: "<dfn>AI engineering produksi</dfn> pada akhir 2026 telah bergeser dari sekadar chat prompt tunggal menjadi infrastruktur otonom berbasis lima pilar: <strong>agentic loops</strong> terukur, konektor standar <strong>Model Context Protocol (MCP)</strong>, model routing berjenjang (frontier + SLM), evaluasi tingkat trajektori (<code>pass^k</code>), serta guardrail runtime dengan checkpoint manusia.",
+    body: `
+<h2 id="what-changed-in-ai-engineering-in-2026">Apa yang Berubah di AI Engineering pada 2026?</h2>
+<p>Sepanjang setahun terakhir, jarak antara demo AI yang memukau dan perangkat lunak produksi yang andal menyempit pada satu konsensus arsitektur yang jelas. Tim tidak lagi berlomba menulis satu prompt paling pintar di kotak chat. Sebaliknya, <dfn>AI engineering</dfn> kini jauh lebih menyerupai rekayasa sistem terdistribusi: merancang loop agen berorientasi tujuan, menstandarkan batas akses tool, merutekan permintaan lintas model berdasarkan biaya dan latensi, serta mengunci setiap perubahan dengan evaluasi otomatis.</p>
+<p>Data adopsi developer juga menunjukkan realitas yang membumi. Survei industri menunjukkan engineer aktif memakai AI pada <strong>60%+</strong> alur kerja harian, namun hanya mendelegasikan penuh sekitar <strong>10%–20%</strong> tugas secara end-to-end. Pola pemenangnya bukan otonomi tanpa batas, melainkan <strong>otonomi terukur dengan checkpoint review manusia yang tegas</strong>.</p>
+
+<div class="callout-card callout-sky not-typeset">
+    <div class="callout-label">Sinyal Lapangan · Ringkasan Akhir 2026</div>
+    <ul>
+        <li><strong>Interoperabilitas menang:</strong> Model Context Protocol (MCP) menggantikan wrapper API kustom yang rapuh di berbagai IDE, CLI agent, dan konektor data internal.</li>
+        <li><strong>Ekonomi unit mendorong arsitektur:</strong> Memanggil model reasoning besar untuk setiap ekstraksi merusak margin; model routing berjenjang kini menjadi standar wajib.</li>
+        <li><strong>Vibe-checking sudah berakhir:</strong> Agen multi-langkah gagal secara diam-diam jika tim tidak menjalankan evaluasi trajektori berulang dan menelusuri trace tool-call secara penuh.</li>
+    </ul>
+</div>
+
+<h2 id="interactive-ai-stack-trend-explorer">Eksplorasi Interaktif Tren AI Stack 2026</h2>
+<p>Gunakan switcher interaktif di bawah ini untuk membandingkan bagaimana setiap lapisan AI engineering berkembang dari prototipe 2024 menuju standar produksi akhir 2026.</p>
+
+<div class="ai-lab not-typeset" aria-label="Eksplorasi Interaktif Tren AI Stack 2026">
+    <div class="ai-lab-head">
+        <span class="ai-lab-kicker">LAB INTERAKTIF 01 · TREND EXPLORER</span>
+        <span class="ai-lab-hint">Pilih lapisan untuk melihat pergeseran arsitektur</span>
+    </div>
+    <div class="ai-tab-row" role="tablist" aria-label="Lapisan tren AI engineering">
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="true" data-ai-tab="agents">Agentic Loops</button>
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" data-ai-tab="mcp">MCP &amp; A2A</button>
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" data-ai-tab="routing">Model Routing</button>
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" data-ai-tab="evals">EDD &amp; Evals</button>
+        <button type="button" class="ai-tab-btn" role="tab" aria-selected="false" data-ai-tab="governance">Governance</button>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="agents">
+        <div class="ai-panel-title">Dari Chatbot Satu Putaran ke Agent Loop Terukur</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">Pola Prototipe 2024</div>
+                <p>Satu prompt panjang menghasilkan teks dalam satu jawaban; manusia menyalin hasilnya secara manual ke kode, SQL, atau tiket.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">Standar Produksi 2026</div>
+                <p>Loop berbasis tujuan (rencana → panggil tool → verifikasi hasil → perbaiki) dengan subagent khusus untuk coding, testing, dan review keamanan.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Realitas lapangan:</strong> Engineer memakai AI di 60%+ pekerjaan, tetapi hanya mendelegasikan penuh 10–20%. Tetap pasang gerbang review pada langkah berisiko tinggi.</div>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="mcp" hidden>
+        <div class="ai-panel-title">Tooling Universal lewat Model Context Protocol (MCP) &amp; A2A</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">Pola Prototipe 2024</div>
+                <p>Skema JSON kustom dan kode penghubung Python/JS ditulis ulang untuk setiap penyedia model dan tool internal.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">Standar Produksi 2026</div>
+                <p>Server MCP terstandar membuka akses database, repo, dan API SaaS sekali saja; protokol Agent-to-Agent (A2A) memungkinkan delegasi aman lintas tim.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Keuntungan praktis:</strong> Bangun satu server MCP teraudit per domain internal (warehouse analitik, CRM, issue tracker) alih-alih N×M konektor kustom.</div>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="routing" hidden>
+        <div class="ai-panel-title">Routing Hemat Biaya: Model Reasoning + SLM Cepat</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">Pola Prototipe 2024</div>
+                <p>Mengirim 100% trafik—mulai dari klasifikasi sederhana hingga penalaran kompleks—ke model flagship terbesar.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">Standar Produksi 2026</div>
+                <p>Model reasoning besar khusus untuk perencanaan dan kasus sulit; ekstraksi terstruktur dan validasi bervolume tinggi diarahkan ke SLM berlatensi rendah.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Aturan margin:</strong> Ukur biaya per workflow selesai—bukan hanya harga per juta token—bersama latensi p95 end-to-end.</div>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="evals" hidden>
+        <div class="ai-panel-title">Evaluation-Driven Development (EDD) &amp; Metrik Trajektori</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">Pola Prototipe 2024</div>
+                <p>Cek manual pada 5 contoh ideal dan mengandalkan leaderboard publik statis yang rentan kontaminasi data.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">Standar Produksi 2026</div>
+                <p>Golden dataset khusus domain, penilaian trajektori multi-langkah, reliabilitas uji berulang (<code>pass^k</code>), dan trace observability di CI/CD.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Bacaan lanjutan:</strong> Padukan dengan <a href="ai-evals-for-llm-features.html">Checklist Evaluasi Fitur LLM: Kualitas, Biaya, dan Latensi</a> sebelum merilis perubahan prompt.</div>
+    </div>
+
+    <div class="ai-panel" data-ai-panel="governance" hidden>
+        <div class="ai-panel-title">Guardrail Runtime, Audit Trail &amp; Otonomi Bertahap</div>
+        <div class="ai-shift-grid">
+            <div class="ai-shift-box">
+                <div class="ai-shift-label">Pola Prototipe 2024</div>
+                <p>Instruksi teks di system prompt agar model tidak membocorkan data atau menjalankan aksi destruktif tanpa pengaman runtime.</p>
+            </div>
+            <div class="ai-shift-box is-now">
+                <div class="ai-shift-label">Standar Produksi 2026</div>
+                <p>Token least-privilege, validasi kebijakan deterministik sebelum aksi tulis/kirim, log audit tool-call permanen, dan batas persetujuan manusia.</p>
+            </div>
+        </div>
+        <div class="ai-panel-foot"><strong>Pelajaran enterprise:</strong> Agen otonom melipatgandakan kesalahan secepat ia melipatgandakan hasil—perlakukan izin agen seperti IAM role produksi.</div>
+    </div>
+</div>
+
+<h2 id="the-five-shifts-shaping-production-ai">Lima Pergeseran Utama yang Membentuk AI Produksi</h2>
+<p>Melihat adopsi tim engineering dan organisasi di akhir 2026, lima pergeseran nyata ini membedakan produk AI yang tangguh dari prototipe rapuh.</p>
+
+<h3 id="1-agentic-workflows-and-multi-agent-orchestration">1. Agentic Workflows dan Orkestrasi Multi-Agen</h3>
+<p>Sistem AI modern memperlakukan model sebagai loop orkestrasi, bukan sekadar pembuat teks. Saat diberi tujuan—misalnya mendiagnosis penurunan funnel, melakukan refactor layanan, atau memilah eskalasi pelanggan—agen memecah pekerjaan menjadi langkah konkret, memanggil tool, memeriksa hasil, dan memperbaiki diri saat ada validasi gagal. Alih-alih menjejali satu agen raksasa dengan semua instruksi, tim matang memisahkan peran ke subagent khusus (riset, implementasi, verifikasi) dengan kontrak handoff yang jelas.</p>
+
+<h3 id="2-model-context-protocol-mcp-and-a2a-standardization">2. Standardisasi Model Context Protocol (MCP) dan A2A</h3>
+<p>Sebelumnya, menghubungkan tiga model ke lima tool internal membutuhkan lima belas integrasi kustom. Dengan matangnya <strong>Model Context Protocol (MCP)</strong> sebagai standar universal di IDE AI, CLI coding agent, dan platform enterprise, tim cukup membuka sumber data dan aksi operasional sekali di balik antarmuka terstruktur. Di samping MCP, protokol <strong>Agent-to-Agent (A2A)</strong> memungkinkan agen khusus mendelegasikan subtugas lintas batas layanan secara aman, sementara MCP Apps menghadirkan komponen UI interaktif langsung di dalam alur kerja agen.</p>
+
+<h3 id="3-model-routing-frontier-reasoning-fast-slms">3. Model Routing: Frontier Reasoning + SLM Cepat</h3>
+<p>Model reasoning inference-time meningkatkan keandalan perencanaan kompleks dan debugging secara drastis—tetapi memakainya untuk setiap klasifikasi rutin atau ekstraksi JSON merusak latensi p95 dan biaya unit. Arsitektur produksi kini memadukan model reasoning frontier di lapisan perencanaan dengan Small Language Model (SLM) yang cepat dan hemat serta optimasi cache untuk loop eksekusi deterministik.</p>
+
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Matriks Praktis Model Routing 2026 Berdasarkan Jenis Beban Kerja</caption>
+        <thead>
+            <tr>
+                <th>Lapisan Beban Kerja</th>
+                <th>Tier Model Disarankan</th>
+                <th>Hambatan Utama</th>
+                <th>Lapisan Verifikasi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Arsitektur &amp; Perencanaan Multi-Langkah</strong></td>
+                <td>Model reasoning frontier</td>
+                <td>Akurasi logika &amp; edge case</td>
+                <td>Persetujuan rencana manusia + validasi skema</td>
+            </tr>
+            <tr>
+                <td><strong>Eksekusi Tool &amp; Penulisan Kode/SQL</strong></td>
+                <td>Model coding/tool kelas menengah</td>
+                <td>Presisi tool-call &amp; konteks</td>
+                <td>Unit test otomatis, SQL dry-run, linter</td>
+            </tr>
+            <tr>
+                <td><strong>Klasifikasi, Tagging &amp; Routing</strong></td>
+                <td>Small Language Model (SLM)</td>
+                <td>Latensi p95 &amp; biaya per 1K panggilan</td>
+                <td>Skema JSON deterministik + akurasi golden set</td>
+            </tr>
+            <tr>
+                <td><strong>Sintesis Multimodal (Dokumen, Audio, UI)</strong></td>
+                <td>Model multimodal native</td>
+                <td>Grounding &amp; ketepatan visual</td>
+                <td>Grounding sitasi + inspeksi screenshot</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="4-evaluation-driven-development-edd-and-trajectory-evals">4. Evaluation-Driven Development (EDD) dan Evaluasi Trajektori</h3>
+<p>Karena kesalahan kecil pada sistem agen bisa menumpuk di banyak putaran, akurasi satu jawaban tidak lagi cukup. Tim engineering kini mengukur <strong>reliabilitas trajektori</strong>—memantau apakah agen menyelesaikan tugas secara konsisten dalam beberapa percobaan berulang (<code>pass^k</code>), memilih tool tepat tanpa loop berlebih, dan tetap dalam anggaran token serta latensi. Trace observability (mencatat setiap prompt, potongan retrieval, argumen tool, dan fallback) mengubah debugging dari tebakan menjadi analisis akar masalah yang dapat diulang.</p>
+
+<h3 id="5-enterprise-governance-audit-trails-and-human-in-the-loop">5. Governance Enterprise, Audit Trail, dan Human-in-the-Loop</h3>
+<p>Organisasi yang beranjak dari pilot terisolasi menuju operasi skala penuh cepat menemui kesenjangan kepercayaan. Instruksi prompt saja tidak dapat menegakkan batas keamanan. Implementasi produksi menggabungkan izin API least-privilege, filter kebijakan deterministik, log audit keputusan penuh, dan otonomi bertahap—menjalankan analisis read-only secara otomatis sambil mewajibkan persetujuan manusia untuk aksi finansial, pesan eksternal, atau perubahan data produksi.</p>
+
+<h2 id="interactive-production-ai-readiness-audit">Audit Interaktif Kesiapan AI Produksi</h2>
+<p>Centang gerbang produksi yang sudah diterapkan tim Anda untuk menghitung tingkat kematangan arsitektur AI saat ini serta prioritas perbaikan berikutnya.</p>
+
+<div class="ai-lab not-typeset" data-ai-readiness
+     data-tier-low="Tier 1 · Prototipe (Risiko Regresi Tinggi)"
+     data-tier-mid="Tier 2 · Pilot Terkendali (Perlu Penguatan)"
+     data-tier-high="Tier 3 · Siap Produksi (Arsitektur AI Matang)"
+     data-next-prefix="Prioritas berdampak terbesar berikutnya: "
+     data-all-done="Keenam gerbang produksi aktif — tim siap menskalakan workflow agen dengan aman."
+     aria-label="Audit Interaktif Kesiapan AI Produksi">
+    <div class="ai-lab-head">
+        <span class="ai-lab-kicker">LAB INTERAKTIF 02 · AUDIT KESIAPAN</span>
+        <span class="ai-lab-hint">Klik setiap gerbang yang sudah berjalan di tim Anda</span>
+    </div>
+
+    <div class="ai-gate-list">
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Bangun 30–50 kasus golden dataset berversi sebelum menyetel prompt.">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">1. Golden Eval Suite Berversi</span>
+                <span class="ai-gate-desc">Cek pass-rate &amp; trajektori otomatis sebelum setiap rilis.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Satukan wrapper API kustom di balik server MCP dengan izin terbatas.">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">2. Lapisan Tool MCP Terstandar</span>
+                <span class="ai-gate-desc">Kontrak tool bertipe kuat dengan kredensial least-privilege per domain.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Pisahkan perencanaan (model reasoning) dari ekstraksi/routing bervolume tinggi (SLM).">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">3. Model Routing Berjenjang</span>
+                <span class="ai-gate-desc">Anggaran biaya &amp; latensi p95 dijaga lewat kombinasi frontier + SLM.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Catat trace multi-langkah penuh (prompt, tool call, token, dan fallback).">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">4. Trace-Level Observability</span>
+                <span class="ai-gate-desc">Log lengkap yang bisa diaudit untuk tiap pemanggilan tool, retry, dan error.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Terapkan validasi kebijakan deterministik di luar system prompt.">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">5. Guardrail Runtime Deterministik</span>
+                <span class="ai-gate-desc">Validasi level kode dan gerbang izin yang memblokir aksi tulis berbahaya.</span>
+            </span>
+        </button>
+        <button type="button" class="ai-gate-btn" aria-pressed="false" data-ai-gate data-ai-next="Tambahkan checkpoint persetujuan manusia untuk aksi eksternal atau permanen.">
+            <span class="ai-gate-box" aria-hidden="true">&#10003;</span>
+            <span>
+                <span class="ai-gate-title">6. Checkpoint Human-in-the-Loop</span>
+                <span class="ai-gate-desc">Aturan eskalasi jelas antara aksi otomatis dan aksi wajib review.</span>
+            </span>
+        </button>
+    </div>
+
+    <div class="ai-meter-wrap" role="status" aria-live="polite">
+        <div class="ai-meter-top">
+            <span class="ai-meter-score" data-ai-score>0 / 6 (0%)</span>
+            <span class="ai-meter-tier" data-ai-tier>Tier 1 · Prototipe (Risiko Regresi Tinggi)</span>
+        </div>
+        <div class="ai-meter-rail" aria-hidden="true">
+            <div class="ai-meter-fill" data-ai-fill></div>
+        </div>
+        <div class="ai-meter-foot">
+            <span data-ai-advice>Prioritas berdampak terbesar berikutnya: Bangun 30–50 kasus golden dataset berversi sebelum menyetel prompt.</span>
+            <button type="button" class="ai-reset-btn" data-ai-reset>Reset</button>
+        </div>
+    </div>
+</div>
+
+<h2 id="practical-30-day-adoption-plan-for-product-engineering-teams">Rencana Adopsi 30 Hari untuk Tim Produk &amp; Engineering</h2>
+<p>Jika tim Anda ingin mengadopsi pola AI akhir 2026 tanpa terjebak gonta-ganti framework, susun eksekusinya dalam empat tonggak mingguan:</p>
+<ol>
+    <li><strong>Minggu 1 — Pilih satu alur kerja berulang dan ukur baseline-nya:</strong> Pilih tugas berfrekuensi tinggi dengan waktu proses atau tingkat error terukur (misalnya triase anomali funnel atau routing tiket) lalu kumpulkan 30–50 kasus historis nyata sebagai golden dataset.</li>
+    <li><strong>Minggu 2 — Buka tool read-only via MCP:</strong> Bungkus data warehouse analitik atau dokumentasi internal di balik server MCP read-only dengan validasi skema dan batas timeout ketat.</li>
+    <li><strong>Minggu 3 — Terapkan model routing + trace logging:</strong> Gunakan model reasoning untuk perencanaan multi-langkah, arahkan ekstraksi terstruktur ke SLM cepat, dan catat biaya per workflow selesai bersama latensi p95.</li>
+    <li><strong>Minggu 4 — Pasang gerbang evals di CI dan review manusia:</strong> Wajibkan ambang lulus evals otomatis sebelum deploy dan luncurkan dulu dalam mode human-in-the-loop sebelum memperluas otonomi pada aksi berisiko rendah.</li>
+</ol>
+
+<h2 id="common-mistakes-to-avoid">Kesalahan Umum yang Harus Dihindari</h2>
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">Anti-Pola AI Engineering 2026</div>
+    <ul>
+        <li><strong>Membangun multi-agent swarm terlalu dini:</strong> Mulai dari satu agent loop terukur dan kode deterministik; tambahkan subagent hanya ketika pemisahan konteks benar-benar meningkatkan reliabilitas.</li>
+        <li><strong>Mengandalkan prompt sebagai batas keamanan:</strong> Kalimat prompt memandu perilaku, bukan kontrol akses—tegakkan izin dan rate limit di lapisan tool/API.</li>
+        <li><strong>Mengejar rilis model mingguan tanpa eval suite:</strong> Tanpa golden set domain sendiri, berganti model tiap bulan hanya memicu regresi senyap berkedok upgrade.</li>
+    </ul>
+</div>
+
+<h2 id="key-takeaways-and-conclusion">Intisari dan Kesimpulan</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Ringkasan · Poin Utama</div>
+    <ul>
+        <li>Pemenang AI akhir 2026 fokus pada <strong>arsitektur workflow, standardisasi MCP, dan disiplin evals</strong>—bukan sekadar prompt sekali pakai.</li>
+        <li>Padukan model reasoning frontier dengan SLM cepat lewat model routing agar kualitas, biaya, dan latensi p95 seimbang.</li>
+        <li>Perlakukan otonomi sebagai kenop bertahap: mulai dari tool read-only, trace observability, dan checkpoint manusia sebelum mengotomatisasi aksi tulis.</li>
+        <li>Lanjutkan ke <a href="ai-evals-for-llm-features.html">Mengevaluasi Fitur LLM: Kualitas, Biaya, dan Latensi</a> atau <a href="data-science-for-product-teams.html">Di Mana Data Science Benar-Benar Membantu Tim Produk</a>.</li>
+    </ul>
+</div>
+`,
+    faqs: [
+      {
+        q: "Apa tren AI engineering terbesar di akhir 2026?",
+        a: "Lima pergeseran utamanya adalah agentic workflow terukur dengan orkestrasi multi-agen, standardisasi Model Context Protocol (MCP) dan A2A, model routing berjenjang (model reasoning frontier + SLM cepat), Evaluation-Driven Development dengan metrik trajektori, serta governance runtime enterprise.",
+      },
+      {
+        q: "Mengapa Model Context Protocol (MCP) menjadi standar utama untuk AI agent?",
+        a: "MCP memungkinkan tim membuka akses database, repositori, dan API SaaS internal sekali saja di balik protokol bertipe dan teraudit, menggantikan konektor kustom yang harus ditulis ulang untuk tiap model atau IDE.",
+      },
+      {
+        q: "Kapan tim sebaiknya memakai Small Language Model (SLM) dibanding model reasoning frontier?",
+        a: "Gunakan model reasoning frontier untuk perencanaan kompleks, sintesis arsitektur, dan kasus sulit. Arahkan tugas terstruktur bervolume tinggi seperti klasifikasi, ekstraksi, dan validasi ke SLM cepat untuk menekan biaya token dan latensi p95.",
+      },
+      {
+        q: "Seberapa besar pekerjaan yang benar-benar didelegasikan penuh oleh software engineer ke AI agent?",
+        a: "Survei industri menunjukkan developer aktif memakai AI di lebih dari 60% alur kerja mereka, tetapi hanya mendelegasikan penuh sekitar 10%–20% secara end-to-end. Kolaborasi dengan checkpoint review manusia tetap menjadi model produksi paling andal.",
+      },
+      {
+        q: "Apa langkah pertama membuat prototipe AI siap masuk produksi?",
+        a: "Bangun golden dataset evaluasi berversi berisi 30–50 kasus nyata, pasang trace logging untuk prompt dan pemanggilan tool, serta tegakkan kontrol izin di lapisan API tool alih-alih hanya lewat system prompt.",
+      },
+    ],
+  },
   "book-note-the-mom-test": {
     catLabel: "Ebook & Catatan Buku",
     section: "Ebook · Customer Discovery",

@@ -30,6 +30,7 @@
 - [UNS Experimental Research & 7 Conferences](https://pandupramana.my.id/projects/uns-conferences.html): Organizing Committee across 7 international conferences (2019–2022), Physics & AgTech Lab Assistant, and 1st Place National Creative Video Competition.
 
 ## Blog Essays & Book Mindmaps
+- [AI Trends 2026: Agentic Workflows, MCP, Model Routing & Evals in Production](https://pandupramana.my.id/blog/ai-trends-2026-agentic-workflows-mcp-evals.html)
 - [Book Note: The Mom Test — Ask Better Questions, Get Honest Answers](https://pandupramana.my.id/blog/book-note-the-mom-test.html)
 - [RICE vs ICE: How to Pick a Prioritization Model Your Team Will Actually Use](https://pandupramana.my.id/blog/product-prioritization-rice-vs-ice.html)
 - [SQL Cohort Retention Analysis, Step by Step (Copy-Paste Query)](https://pandupramana.my.id/blog/sql-cohort-retention-analysis.html)
