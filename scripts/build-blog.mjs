@@ -9,7 +9,7 @@ import { ARTICLES_ID } from "./blog-data-id.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OLD_ORIGIN = "https://pandooat.github.io/profile-2026";
-const TODAY = "2026-12-03";
+const TODAY = "2026-12-04";
 
 const esc = (s) =>
   String(s)
@@ -65,6 +65,11 @@ const fmtRssDate = (iso) => {
 const catMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c]));
 
 const shortTitles = {
+  "defi-2026-rwa-modular-stack-indonesia-regulation": "DeFi 2026, RWA & OJK Rules",
+  "defi-security-dino-mev-logic-bugs": "DeFi Security, MEV & DINO",
+  "how-dex-amm-and-lvr-work": "DEX, AMM & LVR Explained",
+  "what-is-defi-5-layer-stack-tradfi-cefi": "What Is DeFi & 5-Layer Stack",
+  "defi-learning-roadmap-real-portfolio-projects": "DeFi Roadmap & Real Projects",
   "book-note-the-mom-test": "Book Note: The Mom Test",
   "product-prioritization-rice-vs-ice": "RICE vs ICE Prioritization",
   "sql-cohort-retention-analysis": "SQL Cohort Retention",

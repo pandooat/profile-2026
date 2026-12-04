@@ -157,10 +157,134 @@
                 rLab.querySelectorAll('[data-ai-gate]').forEach(function (g) { g.setAttribute('aria-pressed', 'false'); });
                 syncReadinessLab(rLab);
             }
+            return;
+        }
+
+        var rmNode = e.target.closest('[data-rm-node]');
+        if (rmNode) {
+            selectRoadmapNode(rmNode.closest('[data-rm-flow]'), rmNode.getAttribute('data-rm-node'));
+            return;
+        }
+
+        var rmNav = e.target.closest('[data-rm-nav]');
+        if (rmNav) {
+            var flow = rmNav.closest('[data-rm-flow]');
+            if (flow) {
+                var nodes = Array.prototype.slice.call(flow.querySelectorAll('[data-rm-node]'));
+                var curIdx = nodes.findIndex(function (n) { return n.getAttribute('aria-pressed') === 'true'; });
+                if (curIdx < 0) curIdx = 0;
+                var dir = rmNav.getAttribute('data-rm-nav') === 'prev' ? -1 : 1;
+                var target = nodes[curIdx + dir];
+                if (target) selectRoadmapNode(flow, target.getAttribute('data-rm-node'));
+            }
+            return;
+        }
+
+        var copyBtn = e.target.closest('[data-copy-code]');
+        if (copyBtn) {
+            copyCode(copyBtn);
+            return;
+        }
+
+        var presetBtn = e.target.closest('[data-amm-preset]');
+        if (presetBtn) {
+            var sim = presetBtn.closest('[data-amm-sim]');
+            var input = sim && sim.querySelector('[data-amm-input]');
+            if (input) {
+                input.value = presetBtn.getAttribute('data-amm-preset');
+                syncAmmSim(sim);
+            }
         }
     });
 
+    document.addEventListener('input', function (e) {
+        var slider = e.target.closest('[data-amm-input]');
+        if (slider) {
+            syncAmmSim(slider.closest('[data-amm-sim]'));
+        }
+    });
+
+    function syncAmmSim(sim) {
+        if (!sim) return;
+        var input = sim.querySelector('[data-amm-input]');
+        if (!input) return;
+        var dx = parseFloat(input.value) || 10000;
+        var ethReserve = 100;
+        var usdcReserve = 250000;
+        var spotStart = usdcReserve / ethReserve; // 2500
+        var feeRate = 0.003;
+        var feeUsd = dx * feeRate;
+        var dxNet = dx - feeUsd;
+        var k = ethReserve * usdcReserve;
+        var newUsdc = usdcReserve + dxNet;
+        var newEth = k / newUsdc;
+        var ethOut = ethReserve - newEth;
+        var effPrice = dx / ethOut;
+        var impactPct = ((effPrice - spotStart) / spotStart) * 100;
+        var newSpot = newUsdc / newEth;
+
+        var fmtUsd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+        var inEl = sim.querySelector('[data-amm-in]');
+        var outEl = sim.querySelector('[data-amm-out]');
+        var priceEl = sim.querySelector('[data-amm-price]');
+        var impactEl = sim.querySelector('[data-amm-impact]');
+        var spotEl = sim.querySelector('[data-amm-spot]');
+        var noteEl = sim.querySelector('[data-amm-note]');
+
+        if (inEl) inEl.textContent = fmtUsd(dx) + ' USDC';
+        if (outEl) outEl.textContent = ethOut.toFixed(3) + ' ETH';
+        if (priceEl) priceEl.textContent = fmtUsd(effPrice) + ' / ETH';
+        if (impactEl) {
+            impactEl.textContent = '+' + impactPct.toFixed(2) + '%';
+            impactEl.classList.toggle('is-low', impactPct < 2);
+            impactEl.classList.toggle('is-mid', impactPct >= 2 && impactPct < 10);
+            impactEl.classList.toggle('is-high', impactPct >= 10);
+        }
+        if (spotEl) spotEl.textContent = fmtUsd(newSpot) + ' / ETH';
+        if (noteEl) {
+            var tpl = impactPct >= 10
+                ? sim.getAttribute('data-note-high')
+                : (impactPct >= 2 ? sim.getAttribute('data-note-mid') : sim.getAttribute('data-note-low'));
+            if (tpl) {
+                noteEl.textContent = tpl.replace('{fee}', fmtUsd(feeUsd)).replace('{spot}', fmtUsd(newSpot));
+            }
+        }
+    }
+
+    function selectRoadmapNode(flow, key) {
+        if (!flow || !key) return;
+        var nodes = Array.prototype.slice.call(flow.querySelectorAll('[data-rm-node]'));
+        var activeNode = nodes.find(function (n) { return n.getAttribute('data-rm-node') === key; });
+        if (!activeNode) return;
+        var pathSet = {};
+        (activeNode.getAttribute('data-rm-path') || key).split(',').forEach(function (id) {
+            if (id.trim()) pathSet[id.trim()] = true;
+        });
+
+        nodes.forEach(function (n) {
+            var id = n.getAttribute('data-rm-node');
+            var isActive = id === key;
+            n.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            n.classList.toggle('is-visited', !isActive && !!pathSet[id]);
+        });
+
+        flow.querySelectorAll('[data-rm-panel]').forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-rm-panel') !== key;
+        });
+
+        var idx = nodes.indexOf(activeNode);
+        var prevBtn = flow.querySelector('[data-rm-nav="prev"]');
+        var nextBtn = flow.querySelector('[data-rm-nav="next"]');
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (nextBtn) nextBtn.disabled = idx >= nodes.length - 1;
+    }
+
     document.querySelectorAll('[data-ai-readiness]').forEach(syncReadinessLab);
+    document.querySelectorAll('[data-amm-sim]').forEach(syncAmmSim);
+    document.querySelectorAll('[data-rm-flow]').forEach(function (flow) {
+        var initial = flow.querySelector('[data-rm-node][aria-pressed="true"]') || flow.querySelector('[data-rm-node]');
+        if (initial) selectRoadmapNode(flow, initial.getAttribute('data-rm-node'));
+    });
 })();
 
 function copyCode(btn) {

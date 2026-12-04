@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR) | Pandu Pramana</title>
+    <meta name="description" content="Learn how Automated Market Makers price swaps with x * y = k, test price impact in an interactive AMM simulator, and understand Loss-Versus-Rebalancing (LVR) using Q1 finance research.">
+    <meta name="author" content="Pandu Pramana Atmaja">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://pandupramana.my.id/blog/how-dex-amm-and-lvr-work.html">
+    <link rel="alternate" type="application/rss+xml" title="Pandu Pramana — Blog RSS" href="../rss.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)">
+    <meta property="og:description" content="Learn how Automated Market Makers price swaps with x * y = k, test price impact in an interactive AMM simulator, and understand Loss-Versus-Rebalancing (LVR) using Q1 finance research.">
+    <meta property="og:url" content="https://pandupramana.my.id/blog/how-dex-amm-and-lvr-work.html">
+    <meta property="og:site_name" content="Pandu Pramana Atmaja">
+    <meta property="og:image" content="https://pandupramana.my.id/assets/images/blog-defi-amm-lvr.webp">
+    <meta property="article:published_time" content="2026-12-04">
+    <meta property="article:modified_time" content="2026-12-04">
+    <meta property="article:section" content="DeFi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)">
+    <meta name="twitter:description" content="Learn how Automated Market Makers price swaps with x * y = k, test price impact in an interactive AMM simulator, and understand Loss-Versus-Rebalancing (LVR) using Q1 finance research.">
+    <meta name="twitter:image" content="https://pandupramana.my.id/assets/images/blog-defi-amm-lvr.webp">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="../assets/images/favicon-48x48.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/typeset.css">
+    <link rel="stylesheet" href="../assets/css/docs-project.css">
+    <link rel="stylesheet" href="../assets/css/blog-article.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)",
+      "description": "Learn how Automated Market Makers price swaps with x * y = k, test price impact in an interactive AMM simulator, and understand Loss-Versus-Rebalancing (LVR) using Q1 finance research.",
+      "image": "https://pandupramana.my.id/assets/images/blog-defi-amm-lvr.webp",
+      "url": "https://pandupramana.my.id/blog/how-dex-amm-and-lvr-work.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://pandupramana.my.id/blog/how-dex-amm-and-lvr-work.html"
+      },
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "articleSection": "DeFi",
+      "inLanguage": "en",
+      "wordCount": 1808,
+      "keywords": "how AMM works, DEX liquidity pool, Loss-Versus-Rebalancing LVR, Uniswap v4 hooks, impermanent loss vs LVR, constant product formula",
+      "author": {
+        "@type": "Person",
+        "name": "Pandu Pramana Atmaja",
+        "url": "https://pandupramana.my.id/about/",
+        "jobTitle": "Data Analyst & Product Manager",
+        "sameAs": [
+          "https://www.linkedin.com/in/pandupramana/",
+          "https://github.com/pandooat"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Pandu Pramana Atmaja",
+        "url": "https://pandupramana.my.id/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pandupramana.my.id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://pandupramana.my.id/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DeFi",
+          "item": "https://pandupramana.my.id/blog/?topic=defi"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)",
+          "item": "https://pandupramana.my.id/blog/how-dex-amm-and-lvr-work.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the x * y = k formula set prices in an AMM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The pool multiplies the reserves of Token A (x) and Token B (y) to keep a constant invariant k. Buying Token A shrinks its reserve and increases Token B, automatically raising Token A's price for larger swaps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Impermanent Loss and LVR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Impermanent Loss compares pool value to simply holding tokens and disappears if prices return to entry levels. Loss-Versus-Rebalancing (LVR) measures permanent adverse-selection losses extracted continuously by arbitrageurs during volatility."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do many passive liquidity providers lose money even when APR looks high?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Headline APR often reflects temporary token subsidies or gross fees before subtracting LVR. If asset volatility is high, arbitrageurs can extract more value from stale pool prices than LPs collect in swap fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Uniswap v4 Hooks help mitigate LVR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Uniswap v4 Hooks allow developers to plug custom logic directly into a pool's swap lifecycle, such as volatility-based dynamic fees that charge arbitrageurs more during rapid external price swings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can raising swap fees really increase DEX trading volume?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Research in Management Science (Hasbrouck, Rivera, & Saleh, 2026) shows higher fees compensate LPs for LVR, attracting deeper liquidity that lowers price impact and brings in more total trading volume."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)",
+      "description": "Learn how Automated Market Makers price swaps with x * y = k, test price impact in an interactive AMM simulator, and understand Loss-Versus-Rebalancing (LVR) using Q1 finance research.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Understand how a two-asset liquidity pool replaces a traditional order book using x * y = k",
+          "text": "Understand how a two-asset liquidity pool replaces a traditional order book using x * y = k"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Test how trade size relative to pool depth drives price impact in the AMM simulator",
+          "text": "Test how trade size relative to pool depth drives price impact in the AMM simulator"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Compare static impermanent loss against ongoing Loss-Versus-Rebalancing (LVR) extracted by arbitrageurs",
+          "text": "Compare static impermanent loss against ongoing Loss-Versus-Rebalancing (LVR) extracted by arbitrageurs"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Evaluate whether real swap fee revenue exceeds LVR before depositing liquidity",
+          "text": "Evaluate whether real swap fee revenue exceeds LVR before depositing liquidity"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Inspect modern LVR defenses such as Uniswap v4 dynamic-fee hooks and batch auctions",
+          "text": "Inspect modern LVR defenses such as Uniswap v4 dynamic-fee hooks and batch auctions"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <header class="docs-header" id="docs-header">
+        <div class="docs-header-inner">
+            <div class="header-left">
+                <button type="button" class="mobile-menu-btn" id="mobile-sidebar-toggle" aria-label="Toggle articles and table of contents" aria-expanded="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                </button>
+                <a href="index.html" class="btn-back" aria-label="Back to Blog">
+                    <svg class="btn-back-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8L10 3"/></svg>
+                    <span data-i18n="article.back">Back to Blog</span>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="hdr-group">
+                    <a href="mailto:apandoop@gmail.com" class="hdr-pill hdr-pill--icon" aria-label="Email Pandu Pramana" title="Email" data-track="header_email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+                    <a href="https://www.linkedin.com/in/pandupramana/" class="hdr-pill hdr-pill--icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" data-track="header_linkedin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                </div>
+                <span class="hdr-sep" aria-hidden="true"></span>
+                <div class="lang-switch" role="group" aria-label="Language / Bahasa">
+                    <button type="button" data-lang-set="en" aria-pressed="true" title="English">EN</button>
+                    <button type="button" data-lang-set="id" aria-pressed="false" title="Bahasa Indonesia">ID</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="docs-sidebar" id="docs-sidebar" aria-label="Related articles and table of contents">
+            <div class="sidebar-group">
+                <span class="sidebar-group-label">In DeFi</span>
+                <a class="sidebar-link" href="defi-2026-rwa-modular-stack-indonesia-regulation.html">DeFi 2026, RWA &amp; OJK Rules</a>
+                <a class="sidebar-link" href="defi-security-dino-mev-logic-bugs.html">DeFi Security, MEV &amp; DINO</a>
+                <a class="sidebar-link is-active" href="how-dex-amm-and-lvr-work.html" aria-current="page">DEX, AMM &amp; LVR Explained</a>
+                <a class="sidebar-link" href="what-is-defi-5-layer-stack-tradfi-cefi.html">What Is DeFi &amp; 5-Layer Stack</a>
+                <a class="sidebar-link" href="defi-learning-roadmap-real-portfolio-projects.html">DeFi Roadmap &amp; Real Projects</a>
+                <a class="sidebar-more-link" href="index.html?topic=defi">All DeFi &rarr;</a>
+            </div>
+            <div class="sidebar-divider" aria-hidden="true"></div>
+            <nav class="sidebar-group toc-group" aria-label="On this page">
+                <span class="sidebar-group-label" data-i18n="article.toc">On This Page &middot; Daftar Isi</span>
+                <ul class="toc-list">
+                    <li><a class="toc-link" href="#how-does-a-decentralized-exchange-price-assets-without-a-cashier">How Does a Decentralized Exchange Price Assets Without a Cashier?</a></li>
+                    <li><a class="toc-link" href="#interactive-amm-swap-and-price-impact-simulator">Interactive AMM Swap and Price Impact Simulator</a></li>
+                    <li><a class="toc-link" href="#how-automated-market-makers-evolve-from-v2-to-uniswap-v4">How Automated Market Makers Evolve From v2 to Uniswap v4</a></li>
+                    <li><a class="toc-link" href="#why-passive-liquidity-providers-quietly-lose-money-lvr-explained">Why Passive Liquidity Providers Quietly Lose Money: LVR Explained</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#1-the-currency-exchange-booth-analogy-for-lvr">1. The Currency Exchange Booth Analogy for LVR</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#2-impermanent-loss-vs-lvr-vs-predictable-loss">2. Impermanent Loss vs. LVR vs. Predictable Loss</a></li>
+                    <li><a class="toc-link toc-link--sub" href="#3-why-higher-dex-fees-can-actually-increase-volume">3. Why Higher DEX Fees Can Actually Increase Volume</a></li>
+                    <li><a class="toc-link" href="#how-modern-2026-protocols-fight-back-against-lvr">How Modern 2026 Protocols Fight Back Against LVR</a></li>
+                    <li><a class="toc-link" href="#five-checks-before-you-provide-liquidity-to-any-pool">Five Checks Before You Provide Liquidity to Any Pool</a></li>
+                    <li><a class="toc-link" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+                    <li><a class="toc-link" href="#key-takeaways-and-conclusion">Key Takeaways and Conclusion</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="docs-main">
+            <div class="doc-header">
+                <a href="index.html?topic=defi" class="doc-cat-pill t-defi">DeFi</a>
+                <h1 class="doc-title">How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)</h1>
+                <p class="doc-subtitle">Learn how Automated Market Makers price swaps with x * y = k, test price impact in an interactive AMM simulator, and understand Loss-Versus-Rebalancing (LVR) using Q1 finance research.</p>
+                <div class="doc-meta">
+                    <a href="../about/index.html" rel="author" class="doc-meta-strong" style="text-decoration:none;">Pandu Pramana Atmaja</a>
+                    <span>&bull;</span>
+                    <span>DeFi · Market Microstructure</span>
+                    <span>&bull;</span>
+                    <time datetime="2026-12-04">Published Dec 4, 2026</time>
+                    <span>&bull;</span>
+                    <time datetime="2026-12-04">Updated Dec 4, 2026</time>
+                    <span>&bull;</span>
+                    <span>9 min read</span>
+                </div>
+            </div>
+
+            <article class="typeset typeset-docs article-measure">
+                <blockquote class="geo-tldr not-typeset">
+                    <div class="geo-tldr-label">TL;DR &middot; Direct Answer</div>
+                    <p class="geo-tldr-body">An <dfn>Automated Market Maker (AMM)</dfn> lets traders swap tokens directly against a shared pool priced by a simple rule (<code>x * y = k</code>) instead of waiting for a matching buyer or seller. While this keeps decentralized exchanges running 24/7, passive liquidity providers face a steady hidden cost called <strong>Loss-Versus-Rebalancing (LVR)</strong> whenever fast arbitrageurs trade against stale pool prices.</p>
+                </blockquote>
+
+                <div class="evidence-block not-typeset">
+                    <div class="evidence-frame">
+                        <img src="../assets/images/blog-defi-amm-lvr.webp" alt="How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)">
+                    </div>
+                </div>
+                <div id="article-content-flow" class="typeset typeset-docs article-measure">
+<h2 id="how-does-a-decentralized-exchange-price-assets-without-a-cashier">How Does a Decentralized Exchange Price Assets Without a Cashier?</h2>
+<p>Traditional stock and crypto exchanges match orders using a central limit order book (CLOB): buyers post bids, sellers post asks, and a matching engine pairs them. Early blockchains like Ethereum made maintaining a live order book too slow and expensive in gas fees. Decentralized exchanges (DEXs) solved this by introducing <dfn>Automated Market Makers (AMMs)</dfn>.</p>
+<p>Picture a shared currency pool holding two tokens, such as ETH and USDC, inside a transparent smart contract. Instead of waiting for a counterparty to accept your bid, you trade directly with the pool. The pool adjusts its exchange rate automatically using the constant product formula popularized by Uniswap v2:</p>
+
+<div class="formula-box not-typeset">
+    x &times; y = k
+    <span class="formula-note">x = reserve of Token A (ETH), y = reserve of Token B (USDC), k = constant invariant during a swap (before fees).</span>
+</div>
+
+<p>When you buy ETH out of the pool, ETH becomes scarcer inside the contract while USDC grows more abundant. To keep <code>x * y</code> equal to <code>k</code>, the contract charges a higher price for each additional unit of ETH. Small trades relative to pool depth barely move the price, while large trades push the effective price up sharply. In <em>The Journal of Finance</em>, Alfred Lehar and Christine Parlour (2025) proved that this simple algorithmic rule can outperform traditional order books for assets with steady retail flow and moderate volatility.</p>
+
+<h2 id="interactive-amm-swap-and-price-impact-simulator">Interactive AMM Swap and Price Impact Simulator</h2>
+<p>Drag the slider below (or click a preset size) to buy ETH from a pool holding <strong>100 ETH</strong> and <strong>250,000 USDC</strong> (starting spot price: <code>$2,500 / ETH</code>, swap fee: <code>0.30%</code>). Watch how trade size drives effective price and price impact nonlinearly.</p>
+
+<div class="amm-sim not-typeset" data-amm-sim
+     data-note-low="Low price impact: {fee} goes to LPs as swap fee, and the pool spot price nudges to {spot}. Healthy depth for this trade size."
+     data-note-mid="Moderate slippage: {fee} paid in LP fees, while pushing pool spot price to {spot}. Arbitrageurs will quickly trade back toward the external market price."
+     data-note-high="Heavy price impact: this single swap drains a large share of ETH reserves, pushing spot to {spot} ({fee} LP fee). In production, a DEX aggregator would split this order across pools."
+     aria-label="Interactive AMM Swap and Price Impact Simulator">
+    <div class="ai-lab-head">
+        <span class="ai-lab-kicker">INTERACTIVE SIMULATOR · CONSTANT PRODUCT AMM (x * y = k)</span>
+        <span class="ai-lab-hint">Drag slider to test swap size vs. price impact</span>
+    </div>
+
+    <div class="amm-controls">
+        <div class="amm-ctrl-top">
+            <label for="amm-slider-en" class="amm-ctrl-label">Swap Size (USDC paid into pool)</label>
+            <span class="amm-ctrl-val" data-amm-in>$10,000 USDC</span>
+        </div>
+        <input id="amm-slider-en" type="range" class="amm-slider" min="1000" max="100000" step="1000" value="10000" data-amm-input>
+        <div class="amm-presets">
+            <div class="amm-preset-row">
+                <button type="button" class="amm-preset-btn" data-amm-preset="5000">$5k Swap</button>
+                <button type="button" class="amm-preset-btn" data-amm-preset="25000">$25k Swap</button>
+                <button type="button" class="amm-preset-btn" data-amm-preset="75000">$75k Swap</button>
+            </div>
+            <span class="amm-pool-tag">Pool: 100 ETH + 250,000 USDC (0.30% fee)</span>
+        </div>
+    </div>
+
+    <div class="amm-metrics" role="status" aria-live="polite">
+        <div class="amm-metric-card">
+            <div class="amm-metric-label">ETH Received</div>
+            <div class="amm-metric-val" data-amm-out>3.835 ETH</div>
+        </div>
+        <div class="amm-metric-card">
+            <div class="amm-metric-label">Effective Price</div>
+            <div class="amm-metric-val" data-amm-price>$2,608 / ETH</div>
+        </div>
+        <div class="amm-metric-card">
+            <div class="amm-metric-label">Price Impact</div>
+            <div class="amm-metric-val is-mid" data-amm-impact>+4.31%</div>
+        </div>
+        <div class="amm-metric-card">
+            <div class="amm-metric-label">New Spot Price</div>
+            <div class="amm-metric-val" data-amm-spot>$2,704 / ETH</div>
+        </div>
+    </div>
+
+    <div class="amm-foot"><strong>Pool insight:</strong> <span data-amm-note>Moderate slippage: $30 paid in LP fees, while pushing pool spot price to $2,704.</span></div>
+</div>
+
+<h2 id="how-automated-market-makers-evolve-from-v2-to-uniswap-v4">How Automated Market Makers Evolve From v2 to Uniswap v4</h2>
+<p>AMM design has gone through three major generations to improve capital efficiency and reduce gas overhead:</p>
+<ul>
+    <li><strong>Full-Range AMM (Uniswap v2):</strong> Liquidity spreads evenly from price zero to infinity. Simple to manage, but most deposited capital sits idle far away from the current market price.</li>
+    <li><strong>Concentrated Liquidity (Uniswap v3):</strong> Liquidity providers pick a custom price band (for example, $2,200 to $2,800 per ETH) to earn higher fees per dollar deposited. If the price leaves that band, the position stops earning fees and holds 100% of the depreciating asset.</li>
+    <li><strong>Programmable Liquidity (Uniswap v4 Hooks):</strong> All pools live inside one singleton contract with flash accounting to cut multi-hop gas costs. Developers attach custom plugins called Hooks for dynamic volatility fees, on-chain limit orders, or KYC-gated institutional pools. Meanwhile, high-speed app-chains such as Hyperliquid run full on-chain order books for active derivatives traders.</li>
+</ul>
+
+<h2 id="why-passive-liquidity-providers-quietly-lose-money-lvr-explained">Why Passive Liquidity Providers Quietly Lose Money: LVR Explained</h2>
+<p>Many beginners look at a pool advertising 25% APR in trading fees and assume depositing tokens is guaranteed profit. Academic market-microstructure research tells a much more sobering story.</p>
+
+<h3 id="1-the-currency-exchange-booth-analogy-for-lvr">1. The Currency Exchange Booth Analogy for LVR</h3>
+<p>Imagine running a currency exchange booth at a busy market whose rate board only updates every ten minutes, while professional traders outside the booth watch live global exchange rates on their phones. Whenever the dollar jumps on global markets, those fast traders immediately buy dollars from your booth at your outdated cheap rate before you update the board. When the dollar drops, they sell overpriced dollars back to you.</p>
+<p>In DeFi, AMMs cannot pull live off-chain prices on their own; their price only updates when someone executes a trade. Fast arbitrageurs systematically pick off stale AMM prices whenever external markets move. Researchers Jason Milionis, Ciamac Moallemi, Tim Roughgarden, and Anthony Lee Zhang (2022) formalized this steady drain as <strong>Loss-Versus-Rebalancing (LVR)</strong>. Unlike a one-time bookkeeping dip, LVR is a continuous running cost proportional to the square of asset volatility.</p>
+
+<h3 id="2-impermanent-loss-vs-lvr-vs-predictable-loss">2. Impermanent Loss vs. LVR vs. Predictable Loss</h3>
+<p>Liquidity providers often confuse static impermanent loss with LVR. The table below separates the three core metrics used by DeFi researchers:</p>
+
+<div class="geo-table-wrap not-typeset">
+    <table class="geo-table">
+        <caption>Key Cost Metrics for AMM Liquidity Providers</caption>
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>What It Measures</th>
+                <th>Can Price Recovery Erase It?</th>
+                <th>Primary Research Source</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Impermanent Loss (IL)</strong></td>
+                <td>Value difference between holding tokens in a pool vs. holding them untouched in a wallet.</td>
+                <td>Yes, if the token price returns exactly to your entry ratio.</td>
+                <td>Standard AMM baseline</td>
+            </tr>
+            <tr>
+                <td><strong>Loss-Versus-Rebalancing (LVR)</strong></td>
+                <td>Ongoing adverse-selection value extracted by arbitrageurs trading against stale pool prices.</td>
+                <td>No. Arbitrage losses accumulate permanently every time volatility swings.</td>
+                <td>Milionis et al. (2022)</td>
+            </tr>
+            <tr>
+                <td><strong>Predictable Loss (PL)</strong></td>
+                <td>Combined cost of price convexity and narrow range exposure in concentrated liquidity pools.</td>
+                <td>No. Tighter v3 ranges amplify both fee income and predictable losses.</td>
+                <td>Cartea, Drissi, &amp; Monga (2023)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="3-why-higher-dex-fees-can-actually-increase-volume">3. Why Higher DEX Fees Can Actually Increase Volume</h3>
+<p>Beginners often assume cutting DEX swap fees to near zero automatically attracts the most trading volume. A 2026 study in <em>Management Science</em> by Joel Hasbrouck, Thomas Rivera, and Fahad Saleh (2026) found a counterintuitive result: raising swap fees can actually increase total DEX trading volume. Higher fees help LPs offset LVR, which attracts deeper liquidity into the pool. Deeper liquidity shrinks price impact for traders, making large swaps cheaper overall even after the fee.</p>
+
+<h2 id="how-modern-2026-protocols-fight-back-against-lvr">How Modern 2026 Protocols Fight Back Against LVR</h2>
+<p>Because passive LPs only earn a net profit when swap fees from regular traders exceed LVR, modern protocols deploy four main defenses:</p>
+<ul>
+    <li><strong>Volatility-Aware Dynamic Fees (Uniswap v4 Hooks):</strong> Automatically raise swap fees during sharp market moves so arbitrageurs pay back more of the value they extract.</li>
+    <li><strong>Batch Auctions and Solvers (e.g., CoW Swap):</strong> Group trades together off-chain and match opposing orders at a uniform clearing price, reducing sandwich attacks and arbitrage leakage.</li>
+    <li><strong>Order Flow Auctions (OFA) and MEV-Share:</strong> Auction arbitrage opportunities transparently and rebate a share of the proceeds back to liquidity providers or swappers.</li>
+    <li><strong>Correlated-Asset Pools:</strong> Concentrate liquidity on stablecoin pairs (USDC/USDT) or liquid staking pairs (stETH/ETH) where low price volatility keeps LVR minimal.</li>
+</ul>
+
+<h2 id="five-checks-before-you-provide-liquidity-to-any-pool">Five Checks Before You Provide Liquidity to Any Pool</h2>
+<p>Before depositing funds into an AMM pool, run these five checks:</p>
+<ol>
+    <li><strong>Verify fee revenue vs. token incentives:</strong> Open DefiLlama or Dune Analytics to confirm yield comes from real swap fees rather than temporary token emissions.</li>
+    <li><strong>Compare pair volatility to the fee tier:</strong> High-volatility pairs need wider fee tiers (such as 0.30% or 1%) to stand any chance of out-earning LVR.</li>
+    <li><strong>Inspect pool depth and daily volume ratio:</strong> High volume relative to TVL indicates active retail flow; tiny TVL pools carry severe price impact and manipulation risk.</li>
+    <li><strong>Check smart contract audits and admin keys:</strong> Review DeFiSafety and verify whether a custom Hook or vault contract has independent audits and a timelock.</li>
+    <li><strong>Respect local compliance and risk sizing:</strong> Never deposit funds you cannot afford to lose, and remember that in Indonesia digital financial asset oversight sits with OJK under UU P2SK No. 4/2023, POJK 27/2024, and POJK 23/2025.</li>
+</ol>
+
+<div class="callout-card callout-rose not-typeset">
+    <div class="callout-label">Common LP Pitfalls</div>
+    <ul>
+        <li><strong>Chasing headline APR on volatile pairs:</strong> A 40% fee APR can still produce a net loss if LVR and price divergence exceed 50%.</li>
+        <li><strong>Setting ultra-narrow v3 ranges passively:</strong> Narrow ranges multiply fees only while price stays inside the band; once out of range, you earn zero fees and absorb full downside.</li>
+        <li><strong>Ignoring gas costs when rebalancing:</strong> Frequently withdrawing and re-depositing on high-fee networks can wipe out small-account fee profits.</li>
+    </ul>
+</div>
+
+                <section class="geo-faq-section not-typeset" aria-label="Frequently Asked Questions">
+                    <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+                    <div class="geo-faq-list">
+                    <details class="geo-faq-item">
+                        <summary>How does the x * y = k formula set prices in an AMM?</summary>
+                        <p>The pool multiplies the reserves of Token A (x) and Token B (y) to keep a constant invariant k. Buying Token A shrinks its reserve and increases Token B, automatically raising Token A's price for larger swaps.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>What is the difference between Impermanent Loss and LVR?</summary>
+                        <p>Impermanent Loss compares pool value to simply holding tokens and disappears if prices return to entry levels. Loss-Versus-Rebalancing (LVR) measures permanent adverse-selection losses extracted continuously by arbitrageurs during volatility.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>Why do many passive liquidity providers lose money even when APR looks high?</summary>
+                        <p>Headline APR often reflects temporary token subsidies or gross fees before subtracting LVR. If asset volatility is high, arbitrageurs can extract more value from stale pool prices than LPs collect in swap fees.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>How do Uniswap v4 Hooks help mitigate LVR?</summary>
+                        <p>Uniswap v4 Hooks allow developers to plug custom logic directly into a pool's swap lifecycle, such as volatility-based dynamic fees that charge arbitrageurs more during rapid external price swings.</p>
+                    </details>
+                    <details class="geo-faq-item">
+                        <summary>Can raising swap fees really increase DEX trading volume?</summary>
+                        <p>Yes. Research in Management Science (Hasbrouck, Rivera, &amp; Saleh, 2026) shows higher fees compensate LPs for LVR, attracting deeper liquidity that lowers price impact and brings in more total trading volume.</p>
+                    </details>
+                    </div>
+                </section>
+
+<h2 id="key-takeaways-and-conclusion">Key Takeaways and Conclusion</h2>
+<div class="callout-card callout-emerald not-typeset">
+    <div class="callout-label">Summary · Key Takeaways</div>
+    <ul>
+        <li>AMMs replace order books with mathematical liquidity pools (<code>x * y = k</code>), trading continuous 24/7 availability for nonlinear price impact on large orders.</li>
+        <li>Passive LPs only profit net when regular trading fees outpace <strong>LVR</strong>, the ongoing cost extracted by arbitrageurs trading against stale pool prices.</li>
+        <li>Deeper liquidity reduces price impact, which is why moderate fees can attract more total volume than race-to-the-bottom zero-fee pools (Hasbrouck et al., 2026).</li>
+        <li>New to the five DeFi layers? Review <a href="what-is-defi-5-layer-stack-tradfi-cefi.html">What Is DeFi and the 5-Layer Stack</a>, or turn AMM analytics into a real Dune dashboard via our <a href="defi-learning-roadmap-real-portfolio-projects.html">DeFi Learning Roadmap 2026</a>.</li>
+    </ul>
+</div>
+
+<div class="callout-card callout-amber not-typeset">
+    <div class="callout-label">Verified Academic References &amp; Disclaimer</div>
+    <ul>
+        <li>Lehar, A., &amp; Parlour, C. A. (2025). <em>Decentralized Exchange: The Uniswap Automated Market Maker</em>. The Journal of Finance, 80(1), 321–374. <a href="https://doi.org/10.1111/jofi.13405" target="_blank" rel="noopener noreferrer">DOI: 10.1111/jofi.13405</a></li>
+        <li>Milionis, J., Moallemi, C. C., Roughgarden, T., &amp; Zhang, A. L. (2022). <em>Automated Market Making and Loss-Versus-Rebalancing</em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2208.06046" target="_blank" rel="noopener noreferrer">DOI: 10.48550/arXiv.2208.06046</a></li>
+        <li>Hasbrouck, J., Rivera, T. J., &amp; Saleh, F. (2026). <em>The Need for Fees at a DEX: How Increases in Fees Can Increase DEX Trading Volume</em>. Management Science, 72. <a href="https://doi.org/10.1287/mnsc.2023.00726" target="_blank" rel="noopener noreferrer">DOI: 10.1287/mnsc.2023.00726</a></li>
+        <li>Cartea, Á., Drissi, F., &amp; Monga, M. (2023). <em>Predictable Losses of Liquidity Provision in Constant Function Markets and Concentrated Liquidity Markets</em>. Applied Mathematical Finance, 30(2), 69–93. <a href="https://doi.org/10.1080/1350486X.2023.2277957" target="_blank" rel="noopener noreferrer">DOI: 10.1080/1350486X.2023.2277957</a></li>
+        <li>Capponi, A., &amp; Jia, R. (2025). <em>The Adoption of Blockchain-based Decentralized Exchanges: A Market Microstructure Analysis of the Automated Market Maker</em>. The Review of Financial Studies. <a href="https://doi.org/10.1093/rfs/hfae037" target="_blank" rel="noopener noreferrer">DOI: 10.1093/rfs/hfae037</a></li>
+    </ul>
+    <p style="margin-top: 10px;"><em>Disclaimer: This article is research-based educational content and not financial, investment, or legal advice (NFA).</em></p>
+</div>
+                </div>
+
+                <div class="geo-author-card not-typeset">
+                    <div><span data-i18n="article.writtenby">Written by</span> <a href="../about/index.html" rel="author"><strong>Pandu Pramana Atmaja</strong></a></div>
+                    <div>Published <time datetime="2026-12-04">Dec 4, 2026</time> &bull; Updated <time datetime="2026-12-04">Dec 4, 2026</time></div>
+                </div>
+            </article>
+
+            <nav class="doc-bottom-nav" aria-label="Pagination">
+                <a href="defi-security-dino-mev-logic-bugs.html" class="bottom-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>DeFi Security, MEV &amp; DINO</span></a>
+                <a href="what-is-defi-5-layer-stack-tradfi-cefi.html" class="bottom-nav-link bottom-nav-link--next"><span>What Is DeFi &amp; 5-Layer Stack</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+            </nav>
+        </main>
+    </div>
+
+    <script src="../assets/js/docs-shell.js"></script>
+    <script src="../assets/js/articles-id/how-dex-amm-and-lvr-work.js" defer></script>
+    <script src="../assets/js/i18n-toggle.js" defer></script>
+    <script src="../assets/js/analytics.js" defer></script>
+</body>
+</html>

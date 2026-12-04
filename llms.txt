@@ -30,8 +30,13 @@
 - [UNS Experimental Research & 7 Conferences](https://pandupramana.my.id/projects/uns-conferences.html): Organizing Committee across 7 international conferences (2019–2022), Physics & AgTech Lab Assistant, and 1st Place National Creative Video Competition.
 
 ## Blog Essays & Book Mindmaps
+- [DeFi in 2026: Modular Architecture, Tokenized RWA, and Indonesia's OJK Regulations](https://pandupramana.my.id/blog/defi-2026-rwa-modular-stack-indonesia-regulation.html)
+- [DeFi Security Reality Check: DINO, MEV, and Why 89% of Exploits Are Logic Bugs](https://pandupramana.my.id/blog/defi-security-dino-mev-logic-bugs.html)
+- [How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)](https://pandupramana.my.id/blog/how-dex-amm-and-lvr-work.html)
+- [What Is DeFi? Bankless Finance, the 5-Layer Stack & TradFi vs. CeFi vs. DeFi](https://pandupramana.my.id/blog/what-is-defi-5-layer-stack-tradfi-cefi.html)
+- [DeFi Learning Roadmap 2026: From Zero to Real Portfolio Projects](https://pandupramana.my.id/blog/defi-learning-roadmap-real-portfolio-projects.html)
 - [AI Trends 2026: Agentic Workflows, MCP, Model Routing & Evals in Production](https://pandupramana.my.id/blog/ai-trends-2026-agentic-workflows-mcp-evals.html)
-- [Book Note: The Mom Test — Ask Better Questions, Get Honest Answers](https://pandupramana.my.id/blog/book-note-the-mom-test.html)
+- [Book Note: The Mom Test: Ask Better Questions, Get Honest Answers](https://pandupramana.my.id/blog/book-note-the-mom-test.html)
 - [RICE vs ICE: How to Pick a Prioritization Model Your Team Will Actually Use](https://pandupramana.my.id/blog/product-prioritization-rice-vs-ice.html)
 - [SQL Cohort Retention Analysis, Step by Step (Copy-Paste Query)](https://pandupramana.my.id/blog/sql-cohort-retention-analysis.html)
 - [Where Data Science Actually Helps a Product Team (and Where It Doesn't)](https://pandupramana.my.id/blog/data-science-for-product-teams.html)

@@ -6,7 +6,47 @@
     <atom:link href="https://pandupramana.my.id/rss.xml" rel="self" type="application/rss+xml" />
     <description>Practical breakdowns on Product Management, Data Analyst (SQL, GA4, Mixpanel), Data Science, AI Engineering, Marketing funnels, and Ebook mindmap notes by Pandu Pramana Atmaja.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0700</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:00:00 +0700</lastBuildDate>
+    <item>
+      <title>DeFi in 2026: Modular Architecture, Tokenized RWA, and Indonesia's OJK Regulations</title>
+      <link>https://pandupramana.my.id/blog/defi-2026-rwa-modular-stack-indonesia-regulation.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/defi-2026-rwa-modular-stack-indonesia-regulation.html</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0700</pubDate>
+      <category>DeFi</category>
+      <description>How DeFi shifted from 2021 token farming to modular protocols (Uniswap v4, Aave v4, Morpho, Pendle) and institutional RWA, plus global rules (IOSCO, MiCA) and Indonesia's UU P2SK and OJK POJK 27/2024 &amp; 23/2025.</description>
+    </item>
+    <item>
+      <title>DeFi Security Reality Check: DINO, MEV, and Why 89% of Exploits Are Logic Bugs</title>
+      <link>https://pandupramana.my.id/blog/defi-security-dino-mev-logic-bugs.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/defi-security-dino-mev-logic-bugs.html</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0700</pubDate>
+      <category>DeFi</category>
+      <description>Why automated audits miss cross-contract exploits, how MEV acts like a digital scalper, what BIS researchers call the Decentralization Illusion (DINO), plus an interactive 6-dimension DYOR audit.</description>
+    </item>
+    <item>
+      <title>How DEX and AMM Pricing Work (and Why Liquidity Providers Quietly Lose to LVR)</title>
+      <link>https://pandupramana.my.id/blog/how-dex-amm-and-lvr-work.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/how-dex-amm-and-lvr-work.html</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0700</pubDate>
+      <category>DeFi</category>
+      <description>Learn how Automated Market Makers price swaps with x * y = k, test price impact in an interactive AMM simulator, and understand Loss-Versus-Rebalancing (LVR) using Q1 finance research.</description>
+    </item>
+    <item>
+      <title>What Is DeFi? Bankless Finance, the 5-Layer Stack &amp; TradFi vs. CeFi vs. DeFi</title>
+      <link>https://pandupramana.my.id/blog/what-is-defi-5-layer-stack-tradfi-cefi.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/what-is-defi-5-layer-stack-tradfi-cefi.html</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0700</pubDate>
+      <category>DeFi</category>
+      <description>A plain-English, research-backed guide to Decentralized Finance (DeFi): how smart contracts work like vending machines, an interactive 5-Layer DeFi Stack explorer, TradFi vs. CeFi vs. DeFi, and honest risks.</description>
+    </item>
+    <item>
+      <title>DeFi Learning Roadmap 2026: From Zero to Real Portfolio Projects</title>
+      <link>https://pandupramana.my.id/blog/defi-learning-roadmap-real-portfolio-projects.html</link>
+      <guid isPermaLink="true">https://pandupramana.my.id/blog/defi-learning-roadmap-real-portfolio-projects.html</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0700</pubDate>
+      <category>DeFi</category>
+      <description>A structured 4-week DeFi learning roadmap combining peer-reviewed research, Foundry &amp; Dune Analytics workflows, three career tracks, and hire-ready portfolio projects.</description>
+    </item>
     <item>
       <title>AI Trends 2026: Agentic Workflows, MCP, Model Routing &amp; Evals in Production</title>
       <link>https://pandupramana.my.id/blog/ai-trends-2026-agentic-workflows-mcp-evals.html</link>
@@ -16,7 +56,7 @@
       <description>An interactive field report on the five AI engineering shifts defining late 2026: agentic loops, MCP &amp; A2A interoperability, frontier + SLM model routing, trajectory evals, and enterprise guardrails.</description>
     </item>
     <item>
-      <title>Book Note: The Mom Test — Ask Better Questions, Get Honest Answers</title>
+      <title>Book Note: The Mom Test: Ask Better Questions, Get Honest Answers</title>
       <link>https://pandupramana.my.id/blog/book-note-the-mom-test.html</link>
       <guid isPermaLink="true">https://pandupramana.my.id/blog/book-note-the-mom-test.html</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>
